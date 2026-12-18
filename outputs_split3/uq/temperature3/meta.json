@@ -1,0 +1,31 @@
+{
+  "cols": [
+    "De/eV",
+    "D0/eV",
+    "Ves/cm^-1",
+    "Vea/cm^-1",
+    "Veb/cm^-1",
+    "Be_A",
+    "Be_B",
+    "Be_C",
+    "re1/ Å",
+    "re2/ Å",
+    "angle",
+    "M",
+    "EleX",
+    "number1",
+    "number2",
+    "number3",
+    "M1",
+    "M2",
+    "M3",
+    "Ele1",
+    "Ele2",
+    "Ele3",
+    "T/K"
+  ],
+  "n_train": 5198,
+  "n_val": 3180,
+  "n_test": 1749,
+  "conformal_model_match": "same_train_only_model"
+}

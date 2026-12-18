@@ -1,0 +1,2393 @@
+
+==============================================================================
+运行 2026-12-12 22:03:12  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.1 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.5 s
+
+完成，用时 6.5 s
+
+==============================================================================
+运行 2026-12-12 22:03:26  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.8 s
+
+!!! 失败 !!!
+Traceback (most recent call last):
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1215, in main
+    stage_causal_counterfactual(force=a.force)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1113, in stage_causal_counterfactual
+    log(f"  {p}: 主表 {r['rows']} 行 / 网格 {r['grid_rows']} 行，"
+                       ~^^^^^^^^
+KeyError: 'rows'
+
+
+==============================================================================
+运行 2026-12-12 22:03:41  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.0 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.3 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 13.3 s
+
+完成，用时 13.3 s
+
+==============================================================================
+运行 2026-12-12 22:04:04  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.2 s
+
+完成，用时 6.2 s
+
+==============================================================================
+运行 2026-12-12 22:05:09  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.3 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.0 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.3 s
+
+完成，用时 6.4 s
+
+==============================================================================
+运行 2026-12-12 22:05:29  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.3 s
+
+完成，用时 6.3 s
+
+==============================================================================
+运行 2026-12-12 22:08:46  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.3 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.2 s
+
+完成，用时 6.2 s
+
+==============================================================================
+运行 2026-12-12 22:09:08  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.0 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.1 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 13.1 s
+
+完成，用时 13.1 s
+
+==============================================================================
+运行 2026-12-12 22:10:13  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.3 s
+
+完成，用时 6.3 s
+
+==============================================================================
+运行 2026-12-12 22:14:25  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.0 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.4 s
+
+完成，用时 6.4 s
+
+==============================================================================
+运行 2026-12-12 22:15:24  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 5.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.9 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 9.3 s
+
+完成，用时 9.3 s
+
+==============================================================================
+运行 2026-12-12 22:17:26  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.4 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.4 s
+
+完成，用时 6.4 s
+
+==============================================================================
+运行 2026-12-12 22:17:34  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.9 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.6 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 13.5 s
+
+完成，用时 13.5 s
+
+==============================================================================
+运行 2026-12-12 22:43:07  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.6 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.1 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.8 s
+
+完成，用时 6.8 s
+
+==============================================================================
+运行 2026-12-12 22:43:16  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.6 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.2 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.8 s
+
+完成，用时 6.8 s
+
+==============================================================================
+运行 2026-12-12 22:47:54  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，全池 ρ=0.085
+  [失败] rank_cf_vs_grad: 'feature'
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 0.0%，MoBr2 0.0%，BO2 0.0%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+
+==============================================================================
+运行 2026-12-12 22:54:37  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  [失败] rank_cf_vs_grad: 'feature'
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，要把 MDE 压到 0.25（δ_alt=0.15）约需 1 个测试分子
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  [失败] 绘图：name 'plt' is not defined
+
+!!! 失败 !!!
+Traceback (most recent call last):
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1251, in main
+    stage_causal_robustness(force=a.force)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1142, in stage_causal_robustness
+    r = CR.run_robustness(p, force=force, logger=log)
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 1024, in run_robustness
+    rep = _report(protocol, out, tax, gsh, ds_fit if ds_fit is not None else pd.DataFrame(),
+                  support if support is not None else pd.DataFrame(),
+    ...<6 lines>...
+                  conf if conf is not None else pd.DataFrame(),
+                  valid, pd.DataFrame(errors), elapsed)
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 820, in _report
+    L.append(f"- 在有 SHAP 的 **{n}** 个点上，$\\mathrm{SHAP}$ 与 $A_j\\sigma_j$ 的秩相关 "
+                                                        ^^^^
+NameError: name 'SHAP' is not defined
+
+
+==============================================================================
+运行 2026-12-12 22:55:11  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  [失败] rank_cf_vs_grad: 'feature'
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，要把 MDE 压到 0.25（δ_alt=0.15）约需 1 个测试分子
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  [失败] 绘图：name 'plt' is not defined
+  报告 report_robustness.md（20.8 s），图 0 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 2（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  [失败] rank_cf_vs_grad: 'feature'
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，要把 MDE 压到 0.25（δ_alt=0.15）约需 1 个测试分子
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  [失败] 绘图：name 'plt' is not defined
+  报告 report_robustness.md（22.5 s），图 0 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 2（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 43.4 s
+
+完成，用时 43.4 s
+
+==============================================================================
+运行 2026-12-12 22:56:16  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  [失败] 绘图：['#1F8A70', '#C0392B', '#1F8A70', '#C0392B', '#C0392B', '#C0392B'] is not a valid value for color: supported inputs are (r, g, b) and (r, g, b, a) 0-1 float tuples; '#rrggbb', '#rrggbbaa', '#rgb', '#rgba' strings; named color strings; string reprs of 0-1 floats for grayscale values; 'C0', 'C1', ... strings for colors of the color cycle; and pairs combining one of the above with an alpha value
+  报告 report_robustness.md（20.4 s），图 0 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 1（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  [失败] 绘图：['#1F8A70', '#C0392B', '#C0392B', '#C0392B', '#C0392B', '#C0392B'] is not a valid value for color: supported inputs are (r, g, b) and (r, g, b, a) 0-1 float tuples; '#rrggbb', '#rrggbbaa', '#rgb', '#rgba' strings; named color strings; string reprs of 0-1 floats for grayscale values; 'C0', 'C1', ... strings for colors of the color cycle; and pairs combining one of the above with an alpha value
+  报告 report_robustness.md（21.5 s），图 0 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 1（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 42.0 s
+
+完成，用时 42.0 s
+
+==============================================================================
+运行 2026-12-12 22:57:13  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（23.2 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.8 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 48.0 s
+
+完成，用时 48.1 s
+
+==============================================================================
+运行 2026-12-12 22:58:40  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（21.8 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（23.1 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 45.0 s
+
+完成，用时 45.0 s
+
+==============================================================================
+运行 2026-12-12 22:59:36  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+
+!!! 失败 !!!
+Traceback (most recent call last):
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1251, in main
+    stage_causal_robustness(force=a.force)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1142, in stage_causal_robustness
+    r = CR.run_robustness(p, force=force, logger=log)
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 1078, in run_robustness
+    rep = _report(protocol, out, tax, gsh, ds_fit if ds_fit is not None else pd.DataFrame(),
+                  support if support is not None else pd.DataFrame(),
+    ...<6 lines>...
+                  conf if conf is not None else pd.DataFrame(),
+                  valid, pd.DataFrame(errors), elapsed)
+  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 871, in _report
+    L.append("\n支撑域 = 同构型类（线性/弯曲 × 含/不含 H）分子间 $\\nu_1$ 的 5%–95% "
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ...<2 lines>...
+             "落在观测支撑域内。\n"
+             ~~~~~~~~~~~~~~~~~~~~~~
+             % "、".join(f"{r.molecule} {100 * float(r.delta_star):.1f}%"
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                        for r in support.itertuples()))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: unsupported format character '?' (0x2013) at index 43
+
+
+==============================================================================
+运行 2026-12-12 23:00:06  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（23.6 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.2 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 48.8 s
+
+完成，用时 48.8 s
+
+==============================================================================
+运行 2026-12-12 23:01:18  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（23.9 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.9 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 48.8 s
+
+完成，用时 48.9 s
+
+==============================================================================
+运行 2026-12-12 23:02:22  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 2 s
+  报告 report_robustness.md（23.9 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.8 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 49.8 s
+
+完成，用时 49.8 s
+
+==============================================================================
+运行 2026-12-12 23:03:27  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.9 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（26.5 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 51.4 s
+
+完成，用时 51.5 s
+
+==============================================================================
+运行 2026-12-12 23:04:30  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：207 个配对点，其中平坦区 95（46%），平坦点中位 |SHAP|=0.147；非平坦点 ρ=0.312（n=112）
+  rank_cf↔rank_grad：中位 ρ=0.556（8 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.7 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：69 个配对点，其中平坦区 19（28%），平坦点中位 |SHAP|=0.030；非平坦点 ρ=0.321（n=50）
+  rank_cf↔rank_grad：中位 ρ=0.388（8 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，BO2 88.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（26.1 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 50.8 s
+
+完成，用时 50.9 s
+
+==============================================================================
+运行 2026-12-12 23:07:37  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.1 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 8.3 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 14.4 s
+
+完成，用时 14.4 s
+
+==============================================================================
+运行 2026-12-12 23:07:57  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'MoBr2', 'KOH']
+  代表分子（测试段/网格）：['BaBr2', 'MoBr2', 'KOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：368 个配对点，其中平坦区 190（52%），平坦点中位 |SHAP|=0.096；非平坦点 ρ=0.369（n=178）
+  rank_cf↔rank_grad：中位 ρ=0.617（12 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，KOH 69.6%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.2 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
+  代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：184 个配对点，其中平坦区 69（38%），平坦点中位 |SHAP|=0.047；非平坦点 ρ=0.482（n=115）
+  rank_cf↔rank_grad：中位 ρ=0.341（12 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，BO2 88.2%，NaOH 71.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.5 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 49.8 s
+
+完成，用时 49.8 s
+
+==============================================================================
+运行 2026-12-12 23:09:34  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'MoBr2', 'KOH']
+  代表分子（测试段/网格）：['BaBr2', 'MoBr2', 'KOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：368 个配对点，其中平坦区 190（52%），平坦点中位 |SHAP|=0.096；非平坦点 ρ=0.369（n=178）
+  rank_cf↔rank_grad：中位 ρ=0.617（12 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，KOH 69.6%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 2 s
+  报告 report_robustness.md（25.0 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
+  代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：184 个配对点，其中平坦区 69（38%），平坦点中位 |SHAP|=0.047；非平坦点 ρ=0.482（n=115）
+  rank_cf↔rank_grad：中位 ρ=0.341（12 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，BO2 88.2%，NaOH 71.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.5 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 50.5 s
+
+完成，用时 50.5 s
+
+==============================================================================
+运行 2026-12-12 23:10:57  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'MoBr2', 'KOH']
+  代表分子（测试段/网格）：['BaBr2', 'MoBr2', 'KOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：368 个配对点，其中平坦区 190（52%），平坦点中位 |SHAP|=0.096；非平坦点 ρ=0.369（n=178）
+  rank_cf↔rank_grad：中位 ρ=0.617（12 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，KOH 69.6%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.1 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
+  代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：184 个配对点，其中平坦区 69（38%），平坦点中位 |SHAP|=0.047；非平坦点 ρ=0.482（n=115）
+  rank_cf↔rank_grad：中位 ρ=0.341（12 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，BO2 88.2%，NaOH 71.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.8 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 50.0 s
+
+完成，用时 50.0 s
+
+==============================================================================
+运行 2026-12-12 23:11:53  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'MoBr2', 'KOH']
+  代表分子（测试段/网格）：['BaBr2', 'MoBr2', 'KOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：368 个配对点，其中平坦区 190（52%），平坦点中位 |SHAP|=0.096；非平坦点 ρ=0.369（n=178）
+  rank_cf↔rank_grad：中位 ρ=0.617（12 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，KOH 69.6%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（23.9 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
+  代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：184 个配对点，其中平坦区 69（38%），平坦点中位 |SHAP|=0.047；非平坦点 ρ=0.482（n=115）
+  rank_cf↔rank_grad：中位 ρ=0.341（12 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，BO2 88.2%，NaOH 71.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.6 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 49.6 s
+
+完成，用时 49.6 s
+
+==============================================================================
+运行 2026-12-12 23:17:17  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=xgboost, fH=gradient_boosting, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.6 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=neural_network, -[G-H(Tr)]/T=neural_network, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.1 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 6.7 s
+
+完成，用时 6.7 s
+
+==============================================================================
+运行 2026-12-12 23:17:26  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.2 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 8.2 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 14.3 s
+
+完成，用时 14.3 s
+
+==============================================================================
+运行 2026-12-12 23:17:42  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'MoBr2', 'KOH']
+  代表分子（测试段/网格）：['BaBr2', 'MoBr2', 'KOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：368 个配对点，其中平坦区 190（52%），平坦点中位 |SHAP|=0.096；非平坦点 ρ=0.369（n=178）
+  rank_cf↔rank_grad：中位 ρ=0.617（12 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，KOH 69.6%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（24.0 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
+  代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：184 个配对点，其中平坦区 69（38%），平坦点中位 |SHAP|=0.047；非平坦点 ρ=0.482（n=115）
+  rank_cf↔rank_grad：中位 ρ=0.341（12 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，BO2 88.2%，NaOH 71.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.3 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 49.4 s
+
+完成，用时 49.4 s
+
+==============================================================================
+运行 2026-12-13 11:30:36  阶段=causal_robustness
+==============================================================================
+
+==============================================================================
+[因果-C] 稳健性审计：干预合法性 / 梯度覆盖 / δ 线性度 / 阈值校准 / 功效
+==============================================================================
+== 稳健性审计：molecule3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'MoBr2', 'KOH']
+  代表分子（测试段/网格）：['BaBr2', 'MoBr2', 'KOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  梯度↔SHAP：368 个配对点，其中平坦区 190（52%），平坦点中位 |SHAP|=0.096；非平坦点 ρ=0.369（n=178）
+  rank_cf↔rank_grad：中位 ρ=0.617（12 组）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，MoBr2 58.6%，KOH 69.6%
+  wild-t：161 格，判定翻转 62 格，区间宽度中位 1.626 → 2.657
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  平坦残差：1/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 2 s
+  报告 report_robustness.md（25.2 s），图 6 个
+  molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+== 稳健性审计：temperature3 ==
+  代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
+  代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
+  干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  梯度↔SHAP：184 个配对点，其中平坦区 69（38%），平坦点中位 |SHAP|=0.047；非平坦点 ρ=0.482（n=115）
+  rank_cf↔rank_grad：中位 ρ=0.341（12 组）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  支撑域 δ*：BaBr2 28.5%，BO2 88.2%，NaOH 71.2%
+  wild-t：161 格，判定翻转 83 格，区间宽度中位 0.511 → 1.820
+  功效：SE(24)=0.0003，现有 24 个测试分子即达 80% 功效（k_needed≤24，点估计 0.0 不向外报告）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  平坦残差：0/3 个分子的 ĝ(T) 为常数（这些分子的 Δb/Δg 分解不可读）
+  模型集合：random_forest 拟合完成 2 s
+  模型集合：gradient_boosting 拟合完成 1 s
+  模型集合：xgboost 拟合完成 1 s
+  报告 report_robustness.md（25.1 s），图 6 个
+  temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+  阶段用时 50.3 s
+
+完成，用时 50.4 s
+
+==============================================================================
+运行 2026-12-13 11:32:42  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.7 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.3 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 12.9 s
+
+完成，用时 13.0 s
+
+==============================================================================
+运行 2026-12-13 11:33:09  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 -0.046（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.133（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-2.275, 1.434] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.170（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-2.345, 1.773] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.7 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.098（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.190（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.555, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.352（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.521, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.5 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 12.2 s
+
+完成，用时 12.3 s
+
+==============================================================================
+运行 2026-12-13 13:29:13  阶段=train
+==============================================================================
+
+==============================================================================
+[2/7] 随机 8:2 划分训练（分子内插值）
+==============================================================================
+  训练 8101 行 / 测试 2026 行；测试集含 159 个分子、64 个温度档
+  分子重叠 159 / 159 → 同一分子的温度点两侧都有，这是插值口径
+
+               Cp | random_forest      R²=+0.9991  RMSE=   0.207  MAE=  0.047  SS=+0.993    1.2s
+               Cp | gradient_boosting  R²=+0.9988  RMSE=   0.237  MAE=  0.096  SS=+0.991    1.2s
+               Cp | xgboost            R²=+0.9989  RMSE=   0.228  MAE=  0.093  SS=+0.992    1.0s
+               Cp | neural_network     R²=+0.9988  RMSE=   0.235  MAE=  0.073  SS=+0.991   27.0s
+                S | random_forest      R²=+1.0000  RMSE=   0.181  MAE=  0.034  SS=+1.000    0.9s
+                S | gradient_boosting  R²=+1.0000  RMSE=   0.277  MAE=  0.119  SS=+0.999    1.4s
+                S | xgboost            R²=+1.0000  RMSE=   0.252  MAE=  0.098  SS=+0.999    0.8s
+                S | neural_network     R²=+1.0000  RMSE=   0.325  MAE=  0.192  SS=+0.999   15.2s
+     -[G-H(Tr)]/T | random_forest      R²=+0.9989  RMSE=   1.882  MAE=  0.947    1.1s
+     -[G-H(Tr)]/T | gradient_boosting  R²=+0.9997  RMSE=   0.989  MAE=  0.663    1.3s
+     -[G-H(Tr)]/T | xgboost            R²=+0.9998  RMSE=   0.747  MAE=  0.524    0.6s
+     -[G-H(Tr)]/T | neural_network     R²=+0.9981  RMSE=   2.437  MAE=  1.141   47.7s
+          H-H(Tr) | random_forest      R²=+0.9995  RMSE=   2.333  MAE=  1.439    2.4s
+          H-H(Tr) | gradient_boosting  R²=+0.9999  RMSE=   0.820  MAE=  0.491    8.5s
+          H-H(Tr) | xgboost            R²=+0.9999  RMSE=   0.838  MAE=  0.511    0.9s
+          H-H(Tr) | neural_network     R²=+0.9997  RMSE=   1.834  MAE=  1.303    5.2s
+               fH | random_forest      R²=+0.9906  RMSE=  33.935  MAE=  7.617    0.8s
+               fH | gradient_boosting  R²=+0.9947  RMSE=  25.462  MAE=  9.957    1.4s
+               fH | xgboost            R²=+0.9954  RMSE=  23.884  MAE=  9.190    0.8s
+               fH | neural_network     R²=+0.9846  RMSE=  43.550  MAE= 22.246   20.7s
+               fG | random_forest      R²=+0.9988  RMSE=   9.478  MAE=  4.310    1.4s
+               fG | gradient_boosting  R²=+0.9986  RMSE=  10.077  MAE=  6.138    5.4s
+               fG | xgboost            R²=+0.9986  RMSE=  10.068  MAE=  5.486    2.3s
+               fG | neural_network     R²=+0.9984  RMSE=  11.013  MAE=  7.650   16.5s
+            logKf | random_forest      R²=+0.8860  RMSE=   9.218  MAE=  1.448    0.9s
+            logKf | gradient_boosting  R²=+0.8860  RMSE=   9.217  MAE=  1.546    1.4s
+            logKf | xgboost            R²=+0.9251  RMSE=   7.470  MAE=  1.232    0.6s
+            logKf | neural_network     R²=+0.8839  RMSE=   9.303  MAE=  2.622   17.0s
+
+  已保存 7 个最优模型到 models/；全表预测 70889 行 → predictions_full_table.csv
+
+  重复随机划分 5 次 × 3 个模型 × 7 个目标 …
+               Cp | random_forest      R² = 0.9990 ± 0.0000 [0.9989, 0.9991]
+               Cp | gradient_boosting  R² = 0.9988 ± 0.0001 [0.9987, 0.9989]
+               Cp | xgboost            R² = 0.9988 ± 0.0001 [0.9987, 0.9989]
+                S | random_forest      R² = 1.0000 ± 0.0000 [1.0000, 1.0000]
+                S | gradient_boosting  R² = 1.0000 ± 0.0000 [0.9999, 1.0000]
+                S | xgboost            R² = 1.0000 ± 0.0000 [1.0000, 1.0000]
+     -[G-H(Tr)]/T | random_forest      R² = 0.9990 ± 0.0002 [0.9988, 0.9992]
+     -[G-H(Tr)]/T | gradient_boosting  R² = 0.9997 ± 0.0000 [0.9997, 0.9997]
+     -[G-H(Tr)]/T | xgboost            R² = 0.9998 ± 0.0000 [0.9998, 0.9998]
+          H-H(Tr) | random_forest      R² = 0.9995 ± 0.0000 [0.9994, 0.9995]
+          H-H(Tr) | gradient_boosting  R² = 0.9999 ± 0.0000 [0.9999, 0.9999]
+          H-H(Tr) | xgboost            R² = 0.9999 ± 0.0000 [0.9999, 0.9999]
+               fH | random_forest      R² = 0.9930 ± 0.0013 [0.9906, 0.9943]
+               fH | gradient_boosting  R² = 0.9960 ± 0.0007 [0.9947, 0.9969]
+               fH | xgboost            R² = 0.9963 ± 0.0006 [0.9954, 0.9972]
+               fG | random_forest      R² = 0.9987 ± 0.0001 [0.9984, 0.9988]
+               fG | gradient_boosting  R² = 0.9985 ± 0.0001 [0.9983, 0.9987]
+               fG | xgboost            R² = 0.9986 ± 0.0001 [0.9984, 0.9987]
+            logKf | random_forest      R² = 0.9203 ± 0.0248 [0.8860, 0.9556]
+            logKf | gradient_boosting  R² = 0.9217 ± 0.0233 [0.8860, 0.9540]
+            logKf | xgboost            R² = 0.9472 ± 0.0168 [0.9251, 0.9649]
+  已保存 repeat_random_split.csv（21 行）
+
+  测试集 R²：
+model         gradient_boosting  neural_network  random_forest  xgboost
+target                                                                 
+Cp                        0.999           0.999          0.999    0.999
+S                         1.000           1.000          1.000    1.000
+-[G-H(Tr)]/T              1.000           0.998          0.999    1.000
+H-H(Tr)                   1.000           1.000          1.000    1.000
+fH                        0.995           0.985          0.991    0.995
+fG                        0.999           0.998          0.999    0.999
+logKf                     0.886           0.884          0.886    0.925
+
+==============================================================================
+[残差] 逐目标 L0 对照与负结果清单
+==============================================================================
+source       target             model baseline_col  rmse_l0      rmse  skill_score       verdict
+ 随机8:2           Cp     random_forest  cp_harmonic 2.495754  0.207309     0.993100           正增益
+ 随机8:2           Cp gradient_boosting  cp_harmonic 2.495754  0.236805     0.990997           正增益
+ 随机8:2           Cp           xgboost  cp_harmonic 2.495754  0.227617     0.991682           正增益
+ 随机8:2           Cp    neural_network  cp_harmonic 2.495754  0.235344     0.991108           正增益
+ 随机8:2            S     random_forest   s_harmonic 8.582563  0.181160     0.999554           正增益
+ 随机8:2            S gradient_boosting   s_harmonic 8.582563  0.277114     0.998957           正增益
+ 随机8:2            S           xgboost   s_harmonic 8.582563  0.252153     0.999137           正增益
+ 随机8:2            S    neural_network   s_harmonic 8.582563  0.324506     0.998570           正增益
+ 随机8:2 -[G-H(Tr)]/T     random_forest          NaN      NaN  1.881917          NaN 无解析基线（保持直接回归）
+ 随机8:2 -[G-H(Tr)]/T gradient_boosting          NaN      NaN  0.988603          NaN 无解析基线（保持直接回归）
+ 随机8:2 -[G-H(Tr)]/T           xgboost          NaN      NaN  0.746710          NaN 无解析基线（保持直接回归）
+ 随机8:2 -[G-H(Tr)]/T    neural_network          NaN      NaN  2.436536          NaN 无解析基线（保持直接回归）
+ 随机8:2      H-H(Tr)     random_forest          NaN      NaN  2.333439          NaN 无解析基线（保持直接回归）
+ 随机8:2      H-H(Tr) gradient_boosting          NaN      NaN  0.819973          NaN 无解析基线（保持直接回归）
+ 随机8:2      H-H(Tr)           xgboost          NaN      NaN  0.838411          NaN 无解析基线（保持直接回归）
+ 随机8:2      H-H(Tr)    neural_network          NaN      NaN  1.833701          NaN 无解析基线（保持直接回归）
+ 随机8:2           fH     random_forest          NaN      NaN 33.934569          NaN 无解析基线（保持直接回归）
+ 随机8:2           fH gradient_boosting          NaN      NaN 25.461853          NaN 无解析基线（保持直接回归）
+ 随机8:2           fH           xgboost          NaN      NaN 23.884093          NaN 无解析基线（保持直接回归）
+ 随机8:2           fH    neural_network          NaN      NaN 43.550033          NaN 无解析基线（保持直接回归）
+ 随机8:2           fG     random_forest          NaN      NaN  9.478046          NaN 无解析基线（保持直接回归）
+ 随机8:2           fG gradient_boosting          NaN      NaN 10.076551          NaN 无解析基线（保持直接回归）
+ 随机8:2           fG           xgboost          NaN      NaN 10.067557          NaN 无解析基线（保持直接回归）
+ 随机8:2           fG    neural_network          NaN      NaN 11.012749          NaN 无解析基线（保持直接回归）
+ 随机8:2        logKf     random_forest          NaN      NaN  9.217805          NaN 无解析基线（保持直接回归）
+ 随机8:2        logKf gradient_boosting          NaN      NaN  9.216569          NaN 无解析基线（保持直接回归）
+ 随机8:2        logKf           xgboost          NaN      NaN  7.470015          NaN 无解析基线（保持直接回归）
+ 随机8:2        logKf    neural_network          NaN      NaN  9.302522          NaN 无解析基线（保持直接回归）
+
+# 残差学习逐目标诊断
+
+基线 `b(X)` 取 `cp_harmonic` / `s_harmonic`，只由光谱常数与 T 算出，不含目标值，测试行可算，不构成标签泄漏。
+模型拟合 `y − b(X)`，预测时加回 `b(X)`；`SS = 1 − MSE_ML / MSE_L0`，L0 为解析基线直接当预测。
+SS > 0 才算模型学到了解析式给不了的东西。
+
+## Cp（基线 `cp_harmonic`）
+
+| 口径 | 模型 | RMSE_L0 | RMSE_ML | SS | 判定 |
+|---|---|---:|---:|---:|---|
+| 随机8:2 | random_forest | 2.496 | 0.207 | +0.9931 | 正增益 |
+| 随机8:2 | gradient_boosting | 2.496 | 0.237 | +0.9910 | 正增益 |
+| 随机8:2 | xgboost | 2.496 | 0.228 | +0.9917 | 正增益 |
+| 随机8:2 | neural_network | 2.496 | 0.235 | +0.9911 | 正增益 |
+
+## S（基线 `s_harmonic`）
+
+| 口径 | 模型 | RMSE_L0 | RMSE_ML | SS | 判定 |
+|---|---|---:|---:|---:|---|
+| 随机8:2 | random_forest | 8.583 | 0.181 | +0.9996 | 正增益 |
+| 随机8:2 | gradient_boosting | 8.583 | 0.277 | +0.9990 | 正增益 |
+| 随机8:2 | xgboost | 8.583 | 0.252 | +0.9991 | 正增益 |
+| 随机8:2 | neural_network | 8.583 | 0.325 | +0.9986 | 正增益 |
+
+## 未启用残差的目标（保持直接回归）
+
+这些目标没有对应的解析基线列，逐个判定后不迁移：
+
+- `-[G-H(Tr)]/T`
+- `H-H(Tr)`
+- `fH`
+- `fG`
+- `logKf`
+
+## 负结果（SS ≤ 0）
+
+本次无负结果。
+
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs\metrics\residual_baseline_report.csv
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs\metrics\residual_baseline_report.md
+
+完成，用时 306.0 s
+
+==============================================================================
+运行 2026-12-13 13:34:21  阶段=control
+==============================================================================
+
+==============================================================================
+[3/7] 分子分组 5 折（整分子留出）→ outputs_group/
+==============================================================================
+               Cp | random_forest      R²=+0.8821 ±0.040  RMSE=   2.264  MAE=  1.284  SS=+0.206    5.7s
+               Cp | gradient_boosting  R²=+0.8739 ±0.047  RMSE=   2.328  MAE=  1.310  SS=+0.157    8.3s
+               Cp | xgboost            R²=+0.8753 ±0.048  RMSE=   2.314  MAE=  1.312  SS=+0.165    4.5s
+               Cp | neural_network     R²=+0.8678 ±0.040  RMSE=   2.410  MAE=  1.230  SS=+0.115  101.1s
+                S | random_forest      R²=+0.9905 ±0.006  RMSE=   6.495  MAE=  4.127  SS=+0.336    4.6s
+                S | gradient_boosting  R²=+0.9912 ±0.006  RMSE=   6.213  MAE=  4.061  SS=+0.373   11.1s
+                S | xgboost            R²=+0.9918 ±0.006  RMSE=   5.955  MAE=  3.973  SS=+0.425    3.5s
+                S | neural_network     R²=+0.9899 ±0.007  RMSE=   6.725  MAE=  4.371  SS=+0.286   71.5s
+     -[G-H(Tr)]/T | random_forest      R²=+0.9731 ±0.005  RMSE=   8.982  MAE=  7.092    5.5s
+     -[G-H(Tr)]/T | gradient_boosting  R²=+0.9738 ±0.009  RMSE=   8.744  MAE=  6.755   16.6s
+     -[G-H(Tr)]/T | xgboost            R²=+0.9751 ±0.006  RMSE=   8.607  MAE=  6.653    3.8s
+     -[G-H(Tr)]/T | neural_network     R²=+0.9570 ±0.056  RMSE=   9.555  MAE=  5.877  110.6s
+          H-H(Tr) | random_forest      R²=+0.9981 ±0.000  RMSE=   4.604  MAE=  2.630    6.2s
+          H-H(Tr) | gradient_boosting  R²=+0.9981 ±0.000  RMSE=   4.729  MAE=  2.731   20.3s
+          H-H(Tr) | xgboost            R²=+0.9980 ±0.000  RMSE=   4.821  MAE=  2.906    3.2s
+          H-H(Tr) | neural_network     R²=+0.9959 ±0.001  RMSE=   6.831  MAE=  4.589   41.6s
+               fH | random_forest      R²=+0.7636 ±0.050  RMSE= 166.117  MAE=125.061    4.9s
+               fH | gradient_boosting  R²=+0.7647 ±0.039  RMSE= 166.535  MAE=126.268   23.4s
+               fH | xgboost            R²=+0.7913 ±0.040  RMSE= 156.786  MAE=117.980    3.1s
+               fH | neural_network     R²=+0.6925 ±0.055  RMSE= 189.860  MAE=132.748  150.4s
+               fG | random_forest      R²=+0.7416 ±0.050  RMSE= 136.193  MAE= 99.837    6.2s
+               fG | gradient_boosting  R²=+0.7308 ±0.084  RMSE= 138.701  MAE=101.657   35.7s
+               fG | xgboost            R²=+0.7352 ±0.051  RMSE= 138.198  MAE=102.082    3.4s
+               fG | neural_network     R²=+0.6984 ±0.129  RMSE= 142.968  MAE= 99.824  161.8s
+            logKf | random_forest      R²=+0.7968 ±0.037  RMSE=  12.555  MAE=  4.838    9.3s
+            logKf | gradient_boosting  R²=+0.7965 ±0.036  RMSE=  12.468  MAE=  4.908   22.2s
+            logKf | xgboost            R²=+0.8206 ±0.024  RMSE=  11.794  MAE=  4.746    4.3s
+            logKf | neural_network     R²=+0.6067 ±0.073  RMSE=  17.185  MAE=  6.881  339.9s
+
+  训练完成 1198.0 s；每目标代表模型 7 个；拼接指标已另存
+
+  分组口径下各目标最优模型（折均）：
+      target         model    r2    rmse
+     H-H(Tr) random_forest 0.998   4.604
+           S       xgboost 0.992   5.955
+-[G-H(Tr)]/T       xgboost 0.975   8.607
+          Cp random_forest 0.882   2.264
+       logKf       xgboost 0.821  11.794
+          fH       xgboost 0.791 156.786
+          fG random_forest 0.742 136.193
+
+完成，用时 1202.0 s
+
+==============================================================================
+运行 2026-12-15 23:58:23  阶段=data
+==============================================================================
+==============================================================================
+[1/7] 数据读取与清洗
+==============================================================================
+                         item                                             value               verdict
+                         数据文件                       JANAF_triatomic_master.xlsx                     —
+                          工作表                                                数据                     —
+                         样本行数                                             10128                     —
+                          分子数                                               159                     —
+                         温度点数                                                64            100–6000 K
+                      每分子温度点数                                             61–64                     —
+                        完全重复行                                                 0                    OK
+              文本型数值（含不间断空格）修复                                               384                  已转数值
+                 从「分子常数」表补回的列                                       无需补（数据表已自带）                     —
+                     两表分子名不一致 常数表独有 FeBr2, FeI2, O2F, OAlH, PSF；数据表独有 FOO, HAlO  不自动改名/不合并；缺的元数据留 NaN
+                     目标列缺失值合计                                                 0                    OK
+                    Cp ≤ 0 的行                                                 0                    OK
+                     S ≤ 0 的行                                                 0                    OK
+                  振动频率 ≤ 0 的行                                                 0                    OK
+                  摩尔质量 ≤ 0 的行                                                 0                    OK
+                 键角越界 (0,180]                                                 0                    OK
+                   缺 D_e 的分子数                                                 0                    OK
+                   缺 D_0 的分子数                                                 0                    OK
+           D_e < D_0 的行（应为 0）                                                 0                    OK
+                     非谐常数 WeX                                          最终数据表已删除            不纳入 23 维特征
+          电子态列（Q_el/g0/E1/g1）                                     本表未提供（34 列主表）               跳过电子态检查
+          M 与 M1+M2+M3 不一致的分子                                                 0                    OK
+               线性分子的 A/C 常数非零                                                 0                    OK
+     恒等式 Φ=S−(H−H(Tr))/T 最大残差                                          3.54e+01                    异常
+恒等式 lgK_f=−Δ_fG/(RTln10) 最大残差                                          6.91e-02                    OK
+              22 维分子常数完全重复的分子                                        CN2, CN2_2          需披露并做去重敏感性检验
+                键角为 5° 整数倍分子数                                   119/159 (74.8%)     含大量线性(180°)与编者估计角
+          三频率全为 5 cm⁻¹ 整数倍分子数                                    44/159 (27.7%)   任一频率为 5 的倍数：121/159
+             奇数电子开壳层分子数（g0≥2）                                            43/159 缺失 R ln g0 将造成熵基线系统偏低
+
+              step  removed
+ 删除定义式矛盾行（S3@298K）        1
+合计 10128 → 10127 行        1
+
+  清洗后：10127 行 / 159 分子 / 64 个温度点
+  特征矩阵：10127 × 23（仅原始光谱常数 22 列；解析派生量 44 列只作残差基线，不进特征）
+  解析近似（谐振子–刚性转子）对实测的还原能力：
+       S  R²=+0.9864  MAE=4.716  偏差=-3.857 J·mol$^{-1}$·K$^{-1}$
+      Cp  R²=+0.8528  MAE=1.091  偏差=-0.986 J·mol$^{-1}$·K$^{-1}$
+
+  数据真实性核查（详见 docs/data_audit.md）：
+    [OK] Cp 不超过经典上限（8R / 8.5R，低温段，容差 2%）：0 行越界；另 6 行贴着上限（MoI2，最大超出 0.84%），落在两位小数舍入与低频谱和误差的量级内
+    [OK] 高温（≥2000 K）超越经典上限的行：221 行，最大比值 1.201；归因于低能电子激发（Schottky 峰）与非谐，不作删行处理
+    [OK] 高温 Cp 不超过理论上限 ×1.25（含电子激发余量）：最大比值 1.201（S3）
+    [OK] S 沿温度单调不减（实质下降 >0.05）：实质违例 0 处
+    [OK] Cp 沿温度单调不减（仅低温段，高温可因非谐下降）：全温区实质下降 152 处（高温非谐峰，属真实物理）
+    [OK] 转动常数次序：0 个分子不符
+    [OK] 解析复算的温度结构（低温吻合、高温略高）：Cp 相对偏差 100–500 K +0.07%，4000 K 以上 +2.72%
+    [需复核] 逐行异常点（Cp/解析 稳健 z>4 且偏差>0.05，或实质下降）：50 行，集中在 BO2, CoCl2, FeF2, MoBr2, MoF2, MoI2, N3, NCO, OBCl, WCl2
+    [OK] 298.15 K 与文献值比对（抽检）：27 项中 0 项超差
+    [OK] D_e ≥ D_0 且 ΔZPE 落在 (0.1, 1.0)×½Σν：D_e<D_0 0 个；缺 D_e 0 个；ΔZPE/½Σν<0.1 的 3 个（ZrI2, CF2, BeClF）；>1 的 6 个（ClO2, Cl2O, MgBr2, HgBr2, CoCl2, HO2）—— 按定义不可能，两列疑非同源
+    [OK] 两条定义式逐行成立（Φ 与 lg K_f）：最大残差 Φ 0.005、lg K_f 0.069（两位小数舍入的传播量级）
+    [OK] dΔfH/dT 与 Cp 自洽（比值中位数落在 ±1 内）：159 个分子的中位比值在 -0.48…+0.27
+
+完成，用时 5.1 s
+
+==============================================================================
+运行 2026-12-16 00:02:34  阶段=split3
+==============================================================================
+
+==============================================================================
+[三段划分] 整分子 70/15/15 + 整温区 3000/5000 K
+==============================================================================
+
+------------------------------------------------------------------------------
+协议 molecule3：整分子 70/15/15
+------------------------------------------------------------------------------
+  行数 train/val/test = 7064/1533/1530；分子 111/24/24
+  分子重叠 train-val/train-test/val-test = 0/0/0（必须全 0）
+  温度范围 train [100, 6000]  val [100, 6000]  test [100, 6000]
+               Cp | random_forest      val RMSE=   2.104 | norefit RMSE=   1.781 | test RMSE=   1.859 (R²=+0.9173)  53.7s
+               Cp | gradient_boosting  val RMSE=   1.978 | norefit RMSE=   2.042 | test RMSE=   2.105 (R²=+0.8939) 221.6s
+               Cp | xgboost            val RMSE=   1.955 | norefit RMSE=   1.789 | test RMSE=   1.921 (R²=+0.9116)  15.1s
+               Cp | neural_network     val RMSE=   1.922 | norefit RMSE=   1.445 | test RMSE=   1.656 (R²=+0.9343)  47.8s
+                S | random_forest      val RMSE=   9.782 | norefit RMSE=   5.538 | test RMSE=   5.264 (R²=+0.9947)  55.6s
+                S | gradient_boosting  val RMSE=   9.909 | norefit RMSE=   5.958 | test RMSE=   6.030 (R²=+0.9931) 223.9s
+                S | xgboost            val RMSE=   9.477 | norefit RMSE=   4.729 | test RMSE=   4.861 (R²=+0.9955)  15.8s
+
+==============================================================================
+运行 2026-12-16 00:15:56  阶段=split3
+==============================================================================
+
+==============================================================================
+[三段划分] 整分子 70/15/15 + 整温区 3000/5000 K
+==============================================================================
+
+------------------------------------------------------------------------------
+协议 molecule3：整分子 70/15/15
+------------------------------------------------------------------------------
+  行数 train/val/test = 7064/1533/1530；分子 111/24/24
+  分子重叠 train-val/train-test/val-test = 0/0/0（必须全 0）
+  温度范围 train [100, 6000]  val [100, 6000]  test [100, 6000]
+               Cp | random_forest      val RMSE=   2.098 | norefit RMSE=   1.816 | test RMSE=   1.936 (R²=+0.9102)  34.4s
+               Cp | gradient_boosting  val RMSE=   1.940 | norefit RMSE=   1.988 | test RMSE=   1.927 (R²=+0.9111)   8.8s
+               Cp | xgboost            val RMSE=   2.028 | norefit RMSE=   1.941 | test RMSE=   1.896 (R²=+0.9139)   7.5s
+               Cp | neural_network     val RMSE=   1.755 | norefit RMSE=   1.550 | test RMSE=   1.668 (R²=+0.9334)  35.6s
+                S | random_forest      val RMSE=   9.761 | norefit RMSE=   5.387 | test RMSE=   5.250 (R²=+0.9948)  27.8s
+                S | gradient_boosting  val RMSE=   9.956 | norefit RMSE=   5.791 | test RMSE=   5.918 (R²=+0.9934)  10.0s
+                S | xgboost            val RMSE=   9.809 | norefit RMSE=   5.554 | test RMSE=   5.193 (R²=+0.9949)   6.6s
+                S | neural_network     val RMSE=  10.337 | norefit RMSE=   5.720 | test RMSE=   4.999 (R²=+0.9953)  49.0s
+     -[G-H(Tr)]/T | random_forest      val RMSE=   9.032 | norefit RMSE=   4.947 | test RMSE=   4.697 (R²=+0.9935)  29.0s
+     -[G-H(Tr)]/T | gradient_boosting  val RMSE=   8.877 | norefit RMSE=   5.668 | test RMSE=   4.962 (R²=+0.9927)   7.5s
+     -[G-H(Tr)]/T | xgboost            val RMSE=   8.777 | norefit RMSE=   5.536 | test RMSE=   5.594 (R²=+0.9907)   6.9s
+     -[G-H(Tr)]/T | neural_network     val RMSE=   9.599 | norefit RMSE=   5.391 | test RMSE=   5.819 (R²=+0.9900)  29.6s
+          H-H(Tr) | random_forest      val RMSE=   3.937 | norefit RMSE=   4.386 | test RMSE=   4.783 (R²=+0.9980)  34.2s
+          H-H(Tr) | gradient_boosting  val RMSE=   3.839 | norefit RMSE=   3.796 | test RMSE=   4.341 (R²=+0.9984)   8.6s
+          H-H(Tr) | xgboost            val RMSE=   3.437 | norefit RMSE=   4.496 | test RMSE=   4.312 (R²=+0.9984)   6.7s
+          H-H(Tr) | neural_network     val RMSE=   3.338 | norefit RMSE=   3.151 | test RMSE=   2.843 (R²=+0.9993)  34.5s
+               fH | random_forest      val RMSE= 160.973 | norefit RMSE= 180.505 | test RMSE= 186.766 (R²=+0.6954)  25.5s
+               fH | gradient_boosting  val RMSE= 149.272 | norefit RMSE= 158.066 | test RMSE= 145.713 (R²=+0.8146)  11.0s
+               fH | xgboost            val RMSE= 137.661 | norefit RMSE= 138.246 | test RMSE= 137.816 (R²=+0.8341)   7.9s
+               fH | neural_network     val RMSE= 165.736 | norefit RMSE= 144.453 | test RMSE= 133.954 (R²=+0.8433)  42.4s
+               fG | random_forest      val RMSE= 133.190 | norefit RMSE= 117.062 | test RMSE= 123.615 (R²=+0.7645)  24.2s
+               fG | gradient_boosting  val RMSE= 121.621 | norefit RMSE= 114.571 | test RMSE= 108.580 (R²=+0.8183)  10.8s
+               fG | xgboost            val RMSE= 121.152 | norefit RMSE= 113.437 | test RMSE= 110.910 (R²=+0.8104)   7.4s
+               fG | neural_network     val RMSE= 126.128 | norefit RMSE= 117.733 | test RMSE= 116.614 (R²=+0.7904)  32.3s
+            logKf | random_forest      val RMSE=  10.544 | norefit RMSE=  12.103 | test RMSE=  13.593 (R²=+0.7577)  32.1s
+            logKf | gradient_boosting  val RMSE=   9.920 | norefit RMSE=  11.461 | test RMSE=  10.854 (R²=+0.8455)  11.2s
+            logKf | xgboost            val RMSE=   9.635 | norefit RMSE=  11.949 | test RMSE=  13.270 (R²=+0.7691)   7.7s
+            logKf | neural_network     val RMSE=  14.413 | norefit RMSE=  13.992 | test RMSE=  13.431 (R²=+0.7635)  64.4s
+  训练完成 614.8 s；每目标按验证 RMSE 选参后落盘 7 个模型（同时保存无重拟合预测）
+  测试集 R²：
+model         gradient_boosting  neural_network  random_forest  xgboost
+target                                                                 
+Cp                        0.911           0.933          0.910    0.914
+S                         0.993           0.995          0.995    0.995
+-[G-H(Tr)]/T              0.993           0.990          0.993    0.991
+H-H(Tr)                   0.998           0.999          0.998    0.998
+fH                        0.815           0.843          0.695    0.834
+fG                        0.818           0.790          0.764    0.810
+logKf                     0.846           0.764          0.758    0.769
+    01_Cp                    完成（molecule3）
+    02_Entropy               完成（molecule3）
+    03_Gibbs_function        完成（molecule3）
+    04_Enthalpy_increment    完成（molecule3）
+    05_Formation_enthalpy    完成（molecule3）
+    06_Formation_Gibbs       完成（molecule3）
+    07_logKf                 完成（molecule3）
+
+------------------------------------------------------------------------------
+协议 temperature3：整温区 <3000 / 3000–5000 / ≥5000 K
+------------------------------------------------------------------------------
+  行数 train/val/test = 5198/3180/1749；分子 159/159/159
+  分子重叠 train-val/train-test/val-test = 159/159/159（温度协议：同一分子跨温区，预期非 0；行不重叠）
+  温度范围 train [100, 2900]  val [3000, 4900]  test [5000, 6000]
+               Cp | random_forest      val RMSE=   1.261 | norefit RMSE=   2.423 | test RMSE=   0.656 (R²=+0.9728)  27.0s
+               Cp | gradient_boosting  val RMSE=   1.273 | norefit RMSE=   2.434 | test RMSE=   0.649 (R²=+0.9733)   9.7s
+               Cp | xgboost            val RMSE=   1.212 | norefit RMSE=   2.375 | test RMSE=   0.604 (R²=+0.9769)   6.8s
+               Cp | neural_network     val RMSE=   1.352 | norefit RMSE=   2.636 | test RMSE=   0.775 (R²=+0.9621)  39.2s
+                S | random_forest      val RMSE=   0.883 | norefit RMSE=   1.880 | test RMSE=   0.514 (R²=+0.9999)  24.8s
+                S | gradient_boosting  val RMSE=   0.861 | norefit RMSE=   1.856 | test RMSE=   0.566 (R²=+0.9999)  11.4s
+                S | xgboost            val RMSE=   0.852 | norefit RMSE=   1.847 | test RMSE=   0.480 (R²=+0.9999)   6.6s
+                S | neural_network     val RMSE=   1.024 | norefit RMSE=   2.024 | test RMSE=   0.683 (R²=+0.9998)  35.4s
+     -[G-H(Tr)]/T | random_forest      val RMSE=   0.465 | norefit RMSE=   0.931 | test RMSE=   0.260 (R²=+1.0000)  25.4s
+     -[G-H(Tr)]/T | gradient_boosting  val RMSE=   0.499 | norefit RMSE=   0.966 | test RMSE=   0.297 (R²=+1.0000)   7.4s
+     -[G-H(Tr)]/T | xgboost            val RMSE=   0.445 | norefit RMSE=   0.909 | test RMSE=   0.245 (R²=+1.0000)   6.9s
+     -[G-H(Tr)]/T | neural_network     val RMSE=   0.792 | norefit RMSE=   1.714 | test RMSE=   0.550 (R²=+0.9999)  34.6s
+          H-H(Tr) | random_forest      val RMSE=   3.221 | norefit RMSE=   7.921 | test RMSE=   2.724 (R²=+0.9886)  29.5s
+          H-H(Tr) | gradient_boosting  val RMSE=   3.197 | norefit RMSE=   7.895 | test RMSE=   2.718 (R²=+0.9887)   7.8s
+          H-H(Tr) | xgboost            val RMSE=   3.143 | norefit RMSE=   7.835 | test RMSE=   2.590 (R²=+0.9897)   6.9s
+          H-H(Tr) | neural_network     val RMSE=   2.466 | norefit RMSE=   6.283 | test RMSE=   1.944 (R²=+0.9942)  29.8s
+               fH | random_forest      val RMSE= 192.174 | norefit RMSE= 294.106 | test RMSE= 113.508 (R²=+0.9177)  23.3s
+               fH | gradient_boosting  val RMSE= 192.164 | norefit RMSE= 295.212 | test RMSE= 119.169 (R²=+0.9093)  12.8s
+               fH | xgboost            val RMSE= 192.266 | norefit RMSE= 295.237 | test RMSE= 112.278 (R²=+0.9195)   7.7s
+               fH | neural_network     val RMSE= 160.856 | norefit RMSE= 231.677 | test RMSE= 132.984 (R²=+0.8871)  52.4s
+               fG | random_forest      val RMSE=  93.253 | norefit RMSE= 217.090 | test RMSE=  71.143 (R²=+0.9255)  21.8s
+               fG | gradient_boosting  val RMSE=  91.583 | norefit RMSE= 215.682 | test RMSE=  67.910 (R²=+0.9321)  12.6s
+               fG | xgboost            val RMSE=  90.644 | norefit RMSE= 214.797 | test RMSE=  66.976 (R²=+0.9340)   9.7s
+               fG | neural_network     val RMSE=  59.758 | norefit RMSE= 131.118 | test RMSE=  39.718 (R²=+0.9768)  39.1s
+            logKf | random_forest      val RMSE=   2.270 | norefit RMSE=   4.053 | test RMSE=   0.766 (R²=+0.9049)  25.9s
+            logKf | gradient_boosting  val RMSE=   2.202 | norefit RMSE=   3.979 | test RMSE=   0.734 (R²=+0.9126)  13.7s
+            logKf | xgboost            val RMSE=   2.175 | norefit RMSE=   3.953 | test RMSE=   0.707 (R²=+0.9190)   8.4s
+            logKf | neural_network     val RMSE=   1.909 | norefit RMSE=   3.052 | test RMSE=   2.936 (R²=-0.3967)  42.0s
+  训练完成 580.6 s；每目标按验证 RMSE 选参后落盘 7 个模型（同时保存无重拟合预测）
+  测试集 R²：
+model         gradient_boosting  neural_network  random_forest  xgboost
+target                                                                 
+Cp                        0.973           0.962          0.973    0.977
+S                         1.000           1.000          1.000    1.000
+-[G-H(Tr)]/T              1.000           1.000          1.000    1.000
+H-H(Tr)                   0.989           0.994          0.989    0.990
+fH                        0.909           0.887          0.918    0.920
+fG                        0.932           0.977          0.926    0.934
+logKf                     0.913          -0.397          0.905    0.919
+    01_Cp                    完成（temperature3）
+    02_Entropy               完成（temperature3）
+    03_Gibbs_function        完成（temperature3）
+    04_Enthalpy_increment    完成（temperature3）
+    05_Formation_enthalpy    完成（temperature3）
+    06_Formation_Gibbs       完成（temperature3）
+    07_logKf                 完成（temperature3）
+
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_split3.md
+
+[基线] 随 split3 生成 RRHO / RRHO+锚 / NASA-7
+  molecule3: 14 行指标 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\baselines
+  temperature3: 21 行指标 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\baselines
+
+完成，用时 1369.5 s
+
+==============================================================================
+运行 2026-12-16 00:38:50  阶段=uq
+==============================================================================
+
+==============================================================================
+[UQ] conformal + OOD + 拒答
+==============================================================================
+  molecule3: conformal 49 行，OOD 14 行
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\uq\molecule3
+  temperature3: conformal 49 行，OOD 14 行
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\uq\temperature3
+
+完成，用时 11.8 s
+
+==============================================================================
+运行 2026-12-16 00:39:03  阶段=diagnostics
+==============================================================================
+
+==============================================================================
+[诊断] 误差分解
+==============================================================================
+  molecule3: {'by_temperature': 70, 'by_family': 35, 'by_element': 154, 'by_molecule': 168}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\diagnostics\molecule3
+  temperature3: {'by_temperature': 14, 'by_family': 56, 'by_element': 210, 'by_molecule': 1113}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\diagnostics\temperature3
+
+完成，用时 12.4 s
+
+==============================================================================
+运行 2026-12-16 00:39:18  阶段=causal_invariance
+==============================================================================
+
+==============================================================================
+[因果-A] 不变特征选择：Δβ 跨段漂移 + 分子聚类 bootstrap
+==============================================================================
+[causal] 不变性分析 协议=molecule3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_molecule3.csv）：train 7064 / val 1533 / test 1530 行
+  最优模型：Cp=neural_network, S=random_forest, -[G-H(Tr)]/T=xgboost, H-H(Tr)=neural_network, fH=xgboost, fG=xgboost, logKf=xgboost
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}，用时 3.2 s
+[causal] 不变性分析 协议=temperature3 阈值=0.25 bootstrap=1000 seed=42
+  划分（读盘 split_temperature3.csv）：train 5198 / val 3180 / test 1749 行
+  最优模型：Cp=xgboost, S=xgboost, -[G-H(Tr)]/T=xgboost, H-H(Tr)=neural_network, fH=neural_network, fG=neural_network, logKf=neural_network
+  分子簇 159 个；组内有变异的特征 4/23 个
+              Cp: 23/23 格
+               S: 23/23 格
+    -[G-H(Tr)]/T: 23/23 格
+         H-H(Tr): 23/23 格
+              fH: 23/23 格
+              fG: 23/23 格
+           logKf: 23/23 格
+  图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
+  报告 → report_invariance.md
+  不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.7 s
+[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+  molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+  temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+  阶段用时 5.9 s
+
+完成，用时 5.9 s
+
+==============================================================================
+运行 2026-12-16 00:39:26  阶段=causal_counterfactual
+==============================================================================
+
+==============================================================================
+[因果-B] 结构反事实：do(ν₁→ν₁(1+δ)) 的 Cp 效应 vs SHAP 归因
+==============================================================================
+[causal] 反事实分析 协议=molecule3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 neural_network（model_Cp_neural_network.joblib），基线列 cp_harmonic
+  [提示] 建议分子 BO2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 5 个温度点
+  · MoBr2：测试段 SHAP 覆盖 4 个温度点
+  · KOH：测试段 SHAP 覆盖 7 个温度点
+  分子：['BaBr2', 'MoBr2', 'KOH']
+    BaBr2: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.101（n=10 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.109, 0.942] J·mol$^{-1}$·K$^{-1}$
+    MoBr2: SHAP 行匹配 8/128（有缺失）；逐行 Spearman ρ 中位数 0.114（n=8 行）
+    MoBr2: 128 行主表，3072 行网格，CE 范围 [-1.536, 1.589] J·mol$^{-1}$·K$^{-1}$
+    KOH: SHAP 行匹配 14/128（有缺失）；逐行 Spearman ρ 中位数 0.241（n=14 行）
+    KOH: 128 行主表，3072 行网格，CE 范围 [-1.617, 1.356] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_MoBr2.png', 'fig_counterfactual_MoBr2.pdf']
+    图 → ['fig_counterfactual_KOH.png', 'fig_counterfactual_KOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.1 s
+  molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+[causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
+  模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
+  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
+  · BaBr2：测试段 SHAP 覆盖 2 个温度点
+  · BO2：测试段 SHAP 覆盖 1 个温度点
+  · NaOH：测试段 SHAP 覆盖 5 个温度点
+  分子：['BaBr2', 'BO2', 'NaOH']
+    BaBr2: SHAP 行匹配 4/128（有缺失）；逐行 Spearman ρ 中位数 0.359（n=4 行）
+    BaBr2: 128 行主表，3072 行网格，CE 范围 [-1.108, 0.941] J·mol$^{-1}$·K$^{-1}$
+    BO2: SHAP 行匹配 2/128（有缺失）；逐行 Spearman ρ 中位数 0.235（n=2 行）
+    BO2: 128 行主表，3072 行网格，CE 范围 [-1.743, 1.514] J·mol$^{-1}$·K$^{-1}$
+    NaOH: SHAP 行匹配 10/128（有缺失）；逐行 Spearman ρ 中位数 0.481（n=10 行）
+    NaOH: 128 行主表，3072 行网格，CE 范围 [-1.616, 1.361] J·mol$^{-1}$·K$^{-1}$
+    图 → ['fig_counterfactual_BaBr2.png', 'fig_counterfactual_BaBr2.pdf']
+    图 → ['fig_counterfactual_BO2.png', 'fig_counterfactual_BO2.pdf']
+    图 → ['fig_counterfactual_NaOH.png', 'fig_counterfactual_NaOH.pdf']
+  报告 → report_counterfactual.md
+  反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.1 s
+  temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
+    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+  阶段用时 13.3 s
+
+完成，用时 13.3 s
+
+==============================================================================
+运行 2026-12-16 00:39:52  阶段=nested_cv
+==============================================================================
+
+==============================================================================
+运行 2026-12-16 01:01:07  阶段=nested_cv
+==============================================================================
+  nested_cv 全阶段用时 2943.8 s
+
+完成，用时 2943.9 s
+
+==============================================================================
+运行 2026-12-16 01:50:13  阶段=public_benchmarks
+==============================================================================
+  public_benchmarks 全阶段用时 2514.1 s
+
+完成，用时 2514.2 s
+
+==============================================================================
+运行 2026-12-16 10:29:40  阶段=mtl
+==============================================================================
+
+==============================================================================
+[MTL] 物理约束多任务原型
+==============================================================================
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\mtl\molecule3
+
+完成，用时 378.7 s
+
+==============================================================================
+运行 2026-12-16 11:35:47  阶段=benchmark
+==============================================================================
+
+==============================================================================
+[基准] random / group / molecule3 / temperature3
+==============================================================================
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\benchmark_summary.csv
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_benchmark.md
+
+完成，用时 0.2 s
+
+==============================================================================
+运行 2026-12-16 11:35:50  阶段=integrate
+==============================================================================
+
+==============================================================================
+[集成] 三段划分 + 基准/诊断/SHAP/UQ/5-seed/MTL
+==============================================================================
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_integrated.md
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\README.md
+
+完成，用时 0.0 s
+
+==============================================================================
+运行 2026-12-16 11:37:01  阶段=benchmark
+==============================================================================
+
+==============================================================================
+[基准] random / group / molecule3 / temperature3
+==============================================================================
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\benchmark_summary.csv
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_benchmark.md
+
+完成，用时 0.0 s
+
+==============================================================================
+运行 2026-12-16 12:14:44  阶段=integrate
+==============================================================================
+
+==============================================================================
+[集成] 三段划分 + 基准/诊断/SHAP/UQ/5-seed/MTL
+==============================================================================
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_integrated.md
+  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\README.md
+
+完成，用时 0.0 s

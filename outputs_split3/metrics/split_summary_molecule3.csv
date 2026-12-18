@@ -1,0 +1,2 @@
+﻿protocol,n_train,n_val,n_test,n_mol_train,n_mol_val,n_mol_test,n_mol_overlap_train_val,n_mol_overlap_train_test,n_mol_overlap_val_test,train_T_min,train_T_max,val_T_min,val_T_max,test_T_min,test_T_max,n_T_train,n_T_val,n_T_test
+molecule3,7064,1533,1530,111,24,24,0,0,0,100.0,6000.0,100.0,6000.0,100.0,6000.0,64,64,64

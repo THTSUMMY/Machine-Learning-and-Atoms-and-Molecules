@@ -1,0 +1,1126 @@
+{
+  "HOBr": {
+    "mol": "HOBr",
+    "cas": "13517-11-8",
+    "hill": "BrHO",
+    "checked": true,
+    "found": true,
+    "via": "cas:13517118",
+    "title": "Experimental data for HOBr (Hypobromous acid)",
+    "exp_xyz": [
+      {
+        "atom": "H",
+        "label": "H1",
+        "x": -0.9176,
+        "y": 1.6589,
+        "z": 0.0
+      },
+      {
+        "atom": "O",
+        "label": "O2",
+        "x": 0.0213,
+        "y": 1.4542,
+        "z": 0.0
+      },
+      {
+        "atom": "Br",
+        "label": "Br3",
+        "x": 0.0213,
+        "y": -0.3798,
+        "z": 0.0
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "HPO": {
+    "mol": "HPO",
+    "cas": "13817-06-6",
+    "hill": "HOP",
+    "checked": true,
+    "found": true,
+    "via": "cas:13817066",
+    "title": "Experimental data for HPO (Hydrogen phosphorus oxide)",
+    "exp_xyz": [
+      {
+        "atom": "P",
+        "label": "P1",
+        "x": 0.0578,
+        "y": -0.4888,
+        "z": 0.0
+      },
+      {
+        "atom": "O",
+        "label": "O2",
+        "x": 0.0578,
+        "y": 1.0232,
+        "z": 0.0
+      },
+      {
+        "atom": "H",
+        "label": "H3",
+        "x": -1.3283,
+        "y": -0.8525,
+        "z": 0.0
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "SiH2": {
+    "mol": "SiH2",
+    "cas": "13825-90-6",
+    "hill": "H2Si",
+    "checked": true,
+    "found": true,
+    "via": "cas:13825906",
+    "title": "Experimental data for SiH 2 (silicon dihydride)",
+    "exp_xyz": [
+      {
+        "atom": "Si",
+        "label": "Si1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "atom": "H",
+        "label": "H2",
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.5141
+      },
+      {
+        "atom": "H",
+        "label": "H3",
+        "x": 0.0,
+        "y": 1.5132,
+        "z": 0.0528
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "AlH2": {
+    "mol": "AlH2",
+    "cas": "14457-65-9",
+    "hill": "AlH2",
+    "checked": true,
+    "found": true,
+    "via": "cas:14457659",
+    "title": "Experimental data for AlH 2 (aluminum dihydride)",
+    "exp_xyz": [
+      {
+        "atom": "Al",
+        "label": "Al1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "atom": "H",
+        "label": "H2",
+        "x": 0.0,
+        "y": 1.37,
+        "z": 0.807
+      },
+      {
+        "atom": "H",
+        "label": "H3",
+        "x": 0.0,
+        "y": -1.37,
+        "z": 0.807
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "BrOO": {
+    "mol": "BrOO",
+    "cas": "67177-47-3",
+    "hill": "BrO2",
+    "checked": true,
+    "found": true,
+    "via": "cas:67177473",
+    "title": "Experimental data for BrOO (Bromine dioxide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for (Bromine dioxide) 2 A \" CS",
+      "xyz": [
+        {
+          "atom": "Br",
+          "label": "Br1",
+          "x": 0.0,
+          "y": 0.7157,
+          "z": 0.0
+        },
+        {
+          "atom": "O",
+          "label": "O2",
+          "x": 0.485,
+          "y": -1.1643,
+          "z": 0.0
+        },
+        {
+          "atom": "O",
+          "label": "O3",
+          "x": -0.485,
+          "y": -1.9669,
+          "z": 0.0
+        }
+      ]
+    }
+  },
+  "OBrO": {
+    "mol": "OBrO",
+    "cas": "21255-83-4",
+    "hill": "BrO2",
+    "checked": true,
+    "found": true,
+    "via": "cas:21255834",
+    "title": "Experimental data for OBrO (Bromine dioxide radical)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for (Bromine dioxide radical) 2 B 1 C2V",
+      "xyz": [
+        {
+          "atom": "Br",
+          "label": "Br1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.2815
+        },
+        {
+          "atom": "O",
+          "label": "O2",
+          "x": 0.0,
+          "y": 1.3803,
+          "z": -0.6157
+        },
+        {
+          "atom": "O",
+          "label": "O3",
+          "x": 0.0,
+          "y": -1.3803,
+          "z": -0.6157
+        }
+      ]
+    }
+  },
+  "BrOBr": {
+    "mol": "BrOBr",
+    "cas": "21308-80-5",
+    "hill": "Br2O",
+    "checked": true,
+    "found": true,
+    "via": "cas:21308805",
+    "title": "Experimental data for BrOBr (Bromine oxide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for (Bromine oxide) 1 A 1 C2V",
+      "xyz": [
+        {
+          "atom": "O",
+          "label": "O1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.9134
+        },
+        {
+          "atom": "Br",
+          "label": "Br2",
+          "x": 0.0,
+          "y": 1.5366,
+          "z": -0.1044
+        },
+        {
+          "atom": "Br",
+          "label": "Br3",
+          "x": 0.0,
+          "y": -1.5366,
+          "z": -0.1044
+        }
+      ]
+    }
+  },
+  "BrBrO": {
+    "mol": "BrBrO",
+    "cas": "68322-97-4",
+    "hill": "Br2O",
+    "checked": true,
+    "found": true,
+    "via": "formula:Br2O",
+    "title": "Experimental data for BrOBr (Bromine oxide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for BrOBr (Bromine oxide) 1 A 1 C2V",
+      "xyz": [
+        {
+          "atom": "O",
+          "label": "O1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.9134
+        },
+        {
+          "atom": "Br",
+          "label": "Br2",
+          "x": 0.0,
+          "y": 1.5366,
+          "z": -0.1044
+        },
+        {
+          "atom": "Br",
+          "label": "Br3",
+          "x": 0.0,
+          "y": -1.5366,
+          "z": -0.1044
+        }
+      ]
+    }
+  },
+  "CFCl": {
+    "mol": "CFCl",
+    "cas": "1691-88-9",
+    "hill": "CClF",
+    "checked": true,
+    "found": true,
+    "via": "cas:1691889",
+    "title": "Experimental data for CFCl (chlorofluoromethylene)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "19",
+      "header": "Geometry for BrOBr (chlorofluoromethylene) 1 A ' CS",
+      "xyz": [
+        {
+          "atom": "C",
+          "label": "C1",
+          "x": 0.0,
+          "y": 0.9085,
+          "z": 0.0
+        },
+        {
+          "atom": "F",
+          "label": "F2",
+          "x": 1.2826,
+          "y": 0.7612,
+          "z": 0.0
+        },
+        {
+          "atom": "Cl",
+          "label": "Cl3",
+          "x": -0.679,
+          "y": -0.7236,
+          "z": 0.0
+        }
+      ]
+    }
+  },
+  "CHBr": {
+    "mol": "CHBr",
+    "cas": "17141-28-5",
+    "hill": "CHBr",
+    "checked": true,
+    "found": true,
+    "via": "cas:17141285",
+    "title": "Experimental data for CHBr (bromomethylene)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for BrOBr (bromomethylene) 1 A ' CS",
+      "xyz": [
+        {
+          "atom": "C",
+          "label": "C1",
+          "x": 0.0259,
+          "y": 1.5449,
+          "z": 0.0
+        },
+        {
+          "atom": "Br",
+          "label": "Br2",
+          "x": 0.0259,
+          "y": -0.315,
+          "z": 0.0
+        },
+        {
+          "atom": "H",
+          "label": "H3",
+          "x": -1.0635,
+          "y": 1.7572,
+          "z": 0.0
+        }
+      ]
+    }
+  },
+  "HCS": {
+    "mol": "HCS",
+    "cas": "36058-28-3",
+    "hill": "CHS",
+    "checked": true,
+    "found": true,
+    "via": "cas:36058283",
+    "title": "Experimental data for HCS (Thioformyl radical)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "21",
+      "header": "Geometry for BrOBr (Thioformyl radical) 2 A ' CS",
+      "xyz": []
+    }
+  },
+  "C2Br": {
+    "mol": "C2Br",
+    "cas": "749252-44-6",
+    "hill": "C2Br",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "C2Cl": {
+    "mol": "C2Cl",
+    "cas": "90894-95-4",
+    "hill": "C2Cl",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "C2F": {
+    "mol": "C2F",
+    "cas": "22533-50-2",
+    "hill": "C2F",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "CCN": {
+    "mol": "CCN",
+    "cas": "4120-02-9",
+    "hill": "C2N",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "CNC": {
+    "mol": "CNC",
+    "cas": "53590-27-5",
+    "hill": "C2N",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "C2O": {
+    "mol": "C2O",
+    "cas": "12071-23-7",
+    "hill": "C2O",
+    "checked": true,
+    "found": true,
+    "via": "cas:12071237",
+    "title": "Experimental data for CCO (Dicarbon monoxide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for C 2 N (Dicarbon monoxide) 3 &Sigma; C*V",
+      "xyz": [
+        {
+          "atom": "C",
+          "label": "C1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.4259
+        },
+        {
+          "atom": "C",
+          "label": "C2",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0543
+        },
+        {
+          "atom": "O",
+          "label": "O3",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.1101
+        }
+      ]
+    }
+  },
+  "C3": {
+    "mol": "C3",
+    "cas": "12075-35-3",
+    "hill": "C3",
+    "checked": true,
+    "found": true,
+    "via": "cas:12075353",
+    "title": "Experimental data for C 3 (carbon trimer)",
+    "exp_xyz": [
+      {
+        "atom": "C",
+        "label": "C1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "atom": "C",
+        "label": "C2",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.277
+      },
+      {
+        "atom": "C",
+        "label": "C3",
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.277
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "B2H": {
+    "mol": "B2H",
+    "cas": "12505-79-2",
+    "hill": "B2H",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "AlC2": {
+    "mol": "AlC2",
+    "cas": "37297-57-7",
+    "hill": "C2Al",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "HOI": {
+    "mol": "HOI",
+    "cas": "14332-21-9",
+    "hill": "HIO",
+    "checked": true,
+    "found": true,
+    "via": "cas:14332219",
+    "title": "Experimental data for HOI (Hypoiodous acid)",
+    "exp_xyz": [
+      {
+        "atom": "O",
+        "label": "O1",
+        "x": 0.0151,
+        "y": 1.7009,
+        "z": 0.0
+      },
+      {
+        "atom": "I",
+        "label": "I2",
+        "x": 0.0151,
+        "y": -0.2932,
+        "z": 0.0
+      },
+      {
+        "atom": "H",
+        "label": "H3",
+        "x": -0.9236,
+        "y": 1.933,
+        "z": 0.0
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "HSO": {
+    "mol": "HSO",
+    "cas": "62470-71-7",
+    "hill": "HOS",
+    "checked": true,
+    "found": true,
+    "via": "formula:HOS",
+    "title": "Experimental data for SOH (Sulfur Hydroxide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "19",
+      "header": "Geometry for SOH (Sulfur Hydroxide) 1 A ' CS",
+      "xyz": [
+        {
+          "atom": "S",
+          "label": "S1",
+          "x": 0.0369,
+          "y": -0.6042,
+          "z": 0.0
+        },
+        {
+          "atom": "O",
+          "label": "O2",
+          "x": 0.0369,
+          "y": 1.0425,
+          "z": 0.0
+        },
+        {
+          "atom": "H",
+          "label": "H3",
+          "x": -0.8858,
+          "y": 1.3264,
+          "z": 0.0
+        }
+      ]
+    }
+  },
+  "HS2": {
+    "mol": "HS2",
+    "cas": "14541-24-3",
+    "hill": "HS2",
+    "checked": true,
+    "found": true,
+    "via": "cas:14541243",
+    "title": "Experimental data for HS 2 (Thiosulfeno radical)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for SOH (Thiosulfeno radical) 2 A \" CS",
+      "xyz": [
+        {
+          "atom": "S",
+          "label": "S1",
+          "x": 0.0402,
+          "y": 1.0344,
+          "z": 0.0
+        },
+        {
+          "atom": "S",
+          "label": "S2",
+          "x": 0.0402,
+          "y": -0.9585,
+          "z": 0.0
+        },
+        {
+          "atom": "H",
+          "label": "H3",
+          "x": -1.2879,
+          "y": -1.2133,
+          "z": 0.0
+        }
+      ]
+    }
+  },
+  "NHF": {
+    "mol": "NHF",
+    "cas": "13824-71-0",
+    "hill": "FHN",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "N2H": {
+    "mol": "N2H",
+    "cas": "36882-13-0",
+    "hill": "HN2",
+    "checked": true,
+    "found": true,
+    "via": "cas:36882130",
+    "title": "Experimental data for NNH (Dinitrogen monohydride)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "21",
+      "header": "Geometry for FHN (Dinitrogen monohydride) 2 A ' CS",
+      "xyz": []
+    }
+  },
+  "PClF": {
+    "mol": "PClF",
+    "cas": "195069-33-1",
+    "hill": "ClFP",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "POCl": {
+    "mol": "POCl",
+    "cas": "21295-50-1",
+    "hill": "ClOP",
+    "checked": true,
+    "found": true,
+    "via": "cas:21295501",
+    "title": "Experimental data for OPCl (Phosphorus oxychloride)",
+    "exp_xyz": [
+      {
+        "atom": "P",
+        "label": "P1",
+        "x": 0.0,
+        "y": 0.822,
+        "z": 0.0
+      },
+      {
+        "atom": "O",
+        "label": "O2",
+        "x": 1.4619,
+        "y": 0.8351,
+        "z": 0.0
+      },
+      {
+        "atom": "Cl",
+        "label": "Cl3",
+        "x": -0.688,
+        "y": -1.1183,
+        "z": 0.0
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "P2H": {
+    "mol": "P2H",
+    "cas": "87454-24-8",
+    "hill": "HP2",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "PCl2": {
+    "mol": "PCl2",
+    "cas": "20762-58-7",
+    "hill": "Cl2P",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "Br2S": {
+    "mol": "Br2S",
+    "cas": "14312-20-0",
+    "hill": "Br2S",
+    "checked": true,
+    "found": true,
+    "via": "cas:14312200",
+    "title": "Experimental data for SBr 2 (Sulfur dibromide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "19",
+      "header": "Geometry for Cl 2 P (Sulfur dibromide) 1 A 1 C2V",
+      "xyz": [
+        {
+          "atom": "S",
+          "label": "S1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.1078
+        },
+        {
+          "atom": "Br",
+          "label": "Br2",
+          "x": 0.0,
+          "y": 1.7047,
+          "z": -0.2532
+        },
+        {
+          "atom": "Br",
+          "label": "Br3",
+          "x": 0.0,
+          "y": -1.7047,
+          "z": -0.2532
+        }
+      ]
+    }
+  },
+  "CBr2": {
+    "mol": "CBr2",
+    "cas": "4371-77-1",
+    "hill": "CBr2",
+    "checked": true,
+    "found": true,
+    "via": "cas:4371771",
+    "title": "Experimental data for CBr 2 (dibromomethylene)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "19",
+      "header": "Geometry for Cl 2 P (dibromomethylene) 1 A 1 C2V",
+      "xyz": [
+        {
+          "atom": "C",
+          "label": "C1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.9949
+        },
+        {
+          "atom": "Br",
+          "label": "Br2",
+          "x": 0.0,
+          "y": 1.537,
+          "z": -0.0853
+        },
+        {
+          "atom": "Br",
+          "label": "Br3",
+          "x": 0.0,
+          "y": -1.537,
+          "z": -0.0853
+        }
+      ]
+    }
+  },
+  "SiC2": {
+    "mol": "SiC2",
+    "cas": "108549-59-3",
+    "hill": "C2Si",
+    "checked": true,
+    "found": true,
+    "via": "formula:C2Si",
+    "title": "Experimental data for SiC 2 (Silicon dicarbide)",
+    "exp_xyz": [
+      {
+        "atom": "Si",
+        "label": "Si1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.7956
+      },
+      {
+        "atom": "C",
+        "label": "C2",
+        "x": 0.0,
+        "y": 0.6324,
+        "z": -0.9282
+      },
+      {
+        "atom": "C",
+        "label": "C3",
+        "x": 0.0,
+        "y": -0.6324,
+        "z": -0.9282
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "AlB2": {
+    "mol": "AlB2",
+    "cas": "12041-50-8",
+    "hill": "AlB2",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "MgB2": {
+    "mol": "MgB2",
+    "cas": "12007-25-9",
+    "hill": "B2Mg",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "GeCl2": {
+    "mol": "GeCl2",
+    "cas": "10060-11-4",
+    "hill": "Cl2Ge",
+    "checked": true,
+    "found": true,
+    "via": "cas:10060114",
+    "title": "Experimental data for GeCl 2 (Germanium dichloride)",
+    "exp_xyz": [
+      {
+        "atom": "Ge",
+        "label": "Ge1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.7208
+      },
+      {
+        "atom": "Cl",
+        "label": "Cl2",
+        "x": 0.0,
+        "y": 1.6795,
+        "z": -0.6784
+      },
+      {
+        "atom": "Cl",
+        "label": "Cl3",
+        "x": 0.0,
+        "y": -1.6795,
+        "z": -0.6784
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "GeBr2": {
+    "mol": "GeBr2",
+    "cas": "24415-00-7",
+    "hill": "Br2Ge",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "GeS2": {
+    "mol": "GeS2",
+    "cas": "12025-34-5",
+    "hill": "GeS2",
+    "checked": true,
+    "found": true,
+    "via": "formula:GeS2",
+    "title": "Experimental data for GeS 2 (Germanium disulfide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "18",
+      "header": "Geometry for GeS 2 (Germanium disulfide) 1 &Sigma; g D*H",
+      "xyz": [
+        {
+          "atom": "Ge",
+          "label": "Ge1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "atom": "S",
+          "label": "S2",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0106
+        },
+        {
+          "atom": "S",
+          "label": "S3",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -2.0106
+        }
+      ]
+    }
+  },
+  "AlBr2": {
+    "mol": "AlBr2",
+    "cas": "136684-48-5",
+    "hill": "AlBr2",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "KrF2": {
+    "mol": "KrF2",
+    "cas": "13773-81-4",
+    "hill": "F2Kr",
+    "checked": true,
+    "found": true,
+    "via": "cas:13773814",
+    "title": "Experimental data for KrF 2 (Krypton difluoride)",
+    "exp_xyz": [
+      {
+        "atom": "Kr",
+        "label": "Kr1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "atom": "F",
+        "label": "F2",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.875
+      },
+      {
+        "atom": "F",
+        "label": "F3",
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.875
+      }
+    ],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": ""
+  },
+  "ZnCl2": {
+    "mol": "ZnCl2",
+    "cas": "7646-85-7",
+    "hill": "Cl2Zn",
+    "checked": true,
+    "found": true,
+    "via": "cas:7646857",
+    "title": "Experimental data for ZnCl 2 (Zinc dichloride)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "1",
+      "header": "Geometry for AlBr 2 (Zinc dichloride) 1 &Sigma; g D*H",
+      "xyz": [
+        {
+          "atom": "Zn",
+          "label": "Zn1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "atom": "Cl",
+          "label": "Cl2",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0793
+        },
+        {
+          "atom": "Cl",
+          "label": "Cl3",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -2.0793
+        }
+      ]
+    }
+  },
+  "CI2": {
+    "mol": "CI2",
+    "cas": "4371-79-3",
+    "hill": "CI2",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  },
+  "Na2O": {
+    "mol": "Na2O",
+    "cas": "1313-59-3",
+    "hill": "Na2O",
+    "checked": true,
+    "found": true,
+    "via": "cas:1313593",
+    "title": "Experimental data for Na 2 O (disodium monoxide)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "calc_geom": {
+      "method": "12",
+      "basis": "19",
+      "header": "Geometry for CI 2 (disodium monoxide) 1 &Sigma; g D*H",
+      "xyz": [
+        {
+          "atom": "O",
+          "label": "O1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "atom": "Na",
+          "label": "Na2",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0148
+        },
+        {
+          "atom": "Na",
+          "label": "Na3",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -2.0148
+        }
+      ]
+    }
+  },
+  "K2O": {
+    "mol": "K2O",
+    "cas": "12136-45-7",
+    "hill": "K2O",
+    "checked": true,
+    "found": false,
+    "formula_cands": []
+  }
+}

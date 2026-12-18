@@ -1,0 +1,6 @@
+﻿fold,n_train,n_test,n_mol_test,molecules
+0,8088,2039,32,"AlF2, BaCl2, CS2, Cs2O, FNO, FeF2, H2O, HBO, HNO, HgCl2, LiOF, LiON, MgI2, N2O, NbO2, OF2, PbBr2, PbCl2, PbF2, PbI2, S2O, SO2, SiF2, SrBr2, SrCl2, SrI2, TaO2, TiBr2, TiCl2, TiF2, TiO2, WCl2"
+1,8092,2035,32,"Al2O, AlCl2, AlClF, AlOH, BClF, BH2, BaOH, BeC2, CF2, CHCl, CN2_2, CO2, COCl, CaCl2, CaI2, Cl2O, ClO2, FCN, HAlO, HOCl, MoBr2, N3, O3, ONI, OTiF, PF2, S3, SCl2, SF2, SiCl2, VO2, ZrO2"
+2,8091,2036,32,"B2O, BCl2, BF2, BeCl2, BeF2, BrCN, BrNO, C2H, CN2, ClCN, ClNO, CrO2, H2S, HO2, HOF, HgI2, LiOH, MoI2, MoO2, NCO, NaOH, OAlCl, OBBr, OBCl, OBF, OTiCl, S2Cl, SrF2, SrOH, TiI2, WO2, ZrF2"
+3,8082,2045,32,"BBr2, BBrCl, BaBr2, BaF2, BeBr2, CCl2, CHF, CaF2, CoCl2, CuF2, FOO, HBS, HgF2, ICN, KCN, LiOCl, LiONa, MgBr2, MgCl2, MgF2, NF2, NH2, NO2, NaCN, NiCl2, OAlF, PO2, Si2C, Si3, SiBr2, SiO2, ZrI2"
+4,8155,1972,31,"AlO2, BBrF, BI2, BO2, BaI2, Be2O, BeClF, BeH2, BeI2, BeOH, CH2, COF, CaBr2, CaOH, CoF2, CsOH, FeCl2, HCN, HCO, HCP, HgBr2, KOH, Li2O, MgClF, MgOH, MoF2, OCS, PH2, Si2N, SiI2, ZrBr2"

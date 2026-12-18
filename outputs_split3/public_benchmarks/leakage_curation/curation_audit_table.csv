@@ -1,0 +1,160 @@
+﻿molecule,n_rows,family,elements,has_metal,has_H,is_linear,angle,total_electrons,is_odd_electron,g0_parity,angle_mult5,all_freq_mult5,any_freq_mult5,constant_provenance,imputed_de_vs_const_sheet,imputed_vib_vs_const_sheet,absent_in_const_sheet,duplicate_22d_input,dS_298_rrho,dCp_298_rrho,Cp_298,S_298,fH_298,constant_audit_suspect
+Al2O,64,metal oxide,Al;O,True,False,1,180.0,34,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.024359172016403363,0.004469743606193788,52.032,252.332,-145.185,False
+AlCl2,64,metal halide,Al;Cl,True,False,0,120.0,47,1,2.0,True,True,True,estimated,True,True,False,False,5.787200367671176,0.0043074026024996215,51.635,289.42,-280.328,False
+AlClF,64,metal halide,Al;Cl;F,True,False,0,120.0,39,1,2.0,True,True,True,estimated,False,False,False,False,5.785319272823301,0.005516176527457617,48.806,282.895,-489.528,False
+AlF2,64,metal halide,Al;F,True,False,0,120.0,31,1,2.0,True,True,True,estimated,False,False,False,False,5.784013093178032,0.0059512098299450145,45.857,264.209,-694.544,False
+AlO2,64,metal oxide,Al;O,True,False,1,180.0,29,1,2.0,True,True,True,estimated,False,False,False,False,11.550077482352037,0.006266300161357208,49.892,251.832,-86.19,False
+AlOH,64,metal oxide,Al;H;O,True,True,1,180.0,22,0,1.0,True,True,True,estimated,True,True,False,False,0.014450964075535921,0.00519979191815878,31.918,216.43,-179.912,False
+B2O,64,oxide,B;O,False,False,0,150.0,18,0,1.0,True,True,True,estimated,False,False,False,False,0.0165487596048024,0.003954517169532323,38.41,227.744,96.232,False
+BBr2,64,halide,B;Br,False,False,0,120.0,75,1,2.0,True,True,True,estimated,False,False,False,False,5.785043945347184,0.0050376527383591,48.056,294.662,62.76,False
+BBrCl,64,halide,B;Br;Cl,False,False,0,120.0,57,1,2.0,True,True,True,estimated,False,False,False,False,5.7844510411559895,0.0052321378881643454,46.846,289.033,-10.46,False
+BBrF,64,halide,B;Br;F,False,False,0,120.0,49,1,2.0,True,True,True,estimated,True,True,False,False,5.783096357713532,0.005167991060289978,43.546,275.77,-240.58,False
+BCl2,64,halide,B;Cl,False,False,0,112.0,39,1,2.0,False,True,True,estimated,False,False,False,False,5.784844731176804,0.006441003019396874,47.375,272.677,-79.496,False
+BClF,64,halide,B;Cl;F,False,False,0,120.0,31,1,2.0,True,True,True,estimated,False,False,False,False,5.78242369761108,0.00579476756344377,42.547,264.65,-313.8,False
+BF2,64,halide,B;F,False,False,0,112.0,23,1,2.0,False,False,True,spectroscopic,False,False,False,False,5.201472830158508,-1.4642600289267094,40.555,247.157,-589.944,False
+BH2,64,hydride,B;H,False,True,1,180.0,7,1,2.0,True,True,True,estimated,True,False,False,False,5.778357451855925,0.005288691515652033,34.026,180.195,200.832,False
+BI2,64,halide,B;I,False,False,0,120.0,111,1,2.0,True,True,True,estimated,True,False,False,False,5.7855233970462905,0.005404343752402951,49.083,309.56,242.672,False
+BO2,64,oxide,B;O,False,False,1,180.0,21,1,2.0,True,False,False,spectroscopic,True,True,False,False,11.041317968673127,0.9545995223907724,43.276,229.814,-284.512,False
+BaBr2,64,metal halide,Ba;Br,True,False,0,150.0,126,0,1.0,True,False,True,estimated,False,False,False,False,0.025976563842789346,0.0005270055324615441,57.029,342.067,-424.676,False
+BaCl2,64,metal halide,Ba;Cl,True,False,0,100.0,90,0,1.0,True,False,True,estimated,True,False,False,False,0.026625970161546775,0.0019408700826346603,56.16,325.736,-498.733,False
+BaF2,64,metal halide,Ba;F,True,False,0,95.0,74,0,1.0,True,False,True,estimated,False,False,False,False,0.02536668194613867,0.00316511317689816,53.78,301.297,-803.746,False
+BaI2,64,metal halide,Ba;I,True,False,0,170.0,162,0,1.0,True,False,True,estimated,True,True,False,False,0.026827826134535826,0.0002525493637364207,57.463,348.139,-302.922,False
+BaOH,64,metal oxide,Ba;H;O,True,True,1,180.0,65,1,2.0,True,False,True,spectroscopic,True,False,False,False,5.784661824295,0.005607176600598507,46.356,252.893,-226.44,False
+Be2O,64,metal oxide,Be;O,True,False,1,180.0,16,0,1.0,True,True,True,estimated,True,True,False,False,9.153012343505793,0.00720542488415532,40.952,220.827,-62.76,False
+BeBr2,64,metal halide,Be;Br,True,False,1,180.0,74,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.025277197799823625,0.003904090567218077,53.315,273.909,-229.283,False
+BeC2,64,metal other,Be;C,True,False,1,180.0,16,0,1.0,True,False,True,spectroscopic,True,False,False,False,0.019675042724742298,0.00446794568425446,41.282,218.643,564.84,False
+BeCl2,64,metal halide,Be;Cl,True,False,1,180.0,38,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.023855480553862662,0.005087367474473581,51.622,252.232,-360.242,False
+BeClF,64,metal halide,Be;Cl;F,True,False,1,180.0,30,0,1.0,True,True,True,estimated,False,False,False,False,0.02288856072851786,0.005170471274389854,49.413,246.486,-573.208,False
+BeF2,64,metal halide,Be;F,True,False,1,180.0,22,0,1.0,True,True,True,estimated,False,False,False,False,0.022119532778020812,0.006558745584008818,46.364,227.556,-796.006,False
+BeH2,64,metal other,Be;H,True,True,1,180.0,6,0,1.0,True,True,True,estimated,False,False,False,False,0.01437253037667574,0.0032774105873087933,30.37,173.115,125.52,False
+BeI2,64,metal halide,Be;I,True,False,1,180.0,110,0,1.0,True,False,True,spectroscopic,False,False,False,False,-4.529170101623265,-0.26572690778200325,54.939,291.524,-64.015,True
+BeOH,64,metal oxide,Be;H;O,True,True,1,180.0,13,1,2.0,True,False,True,spectroscopic,False,False,False,False,5.7805749757696105,0.00678341857103959,38.321,209.594,-114.642,False
+BrCN,61,halide,Br;C;N,False,False,1,180.0,48,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.058595752556385605,0.15009992460107213,47.124,248.363,186.188,False
+BrNO,64,halide,Br;N;O,False,False,0,117.0,50,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.02109371287548356,0.0032456244768965803,45.473,273.525,82.132,False
+C2H,64,carbide,C;H,False,True,1,180.0,13,1,2.0,True,False,False,spectroscopic,True,False,False,False,0.027335732116085865,-4.891582414376593,37.104,207.444,476.976,True
+CCl2,64,halide,C;Cl,False,False,0,100.0,40,0,1.0,True,False,True,estimated,False,False,False,False,0.02169562948682824,0.006902391569177269,46.249,265.346,238.488,False
+CF2,64,halide,C;F,False,False,0,104.9,24,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.018461121284502724,0.0055865563980788124,38.948,240.833,-182.004,False
+CH2,61,carbide,C;H,False,True,0,136.0,8,0,1.0,False,False,True,spectroscopic,False,False,False,False,9.008136421932676,-0.41312563037585903,34.6,193.931,386.392,False
+CHCl,64,halide,C;Cl;H,False,True,0,103.4,24,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.017547283626043964,0.006513116684310205,36.737,234.912,334.72,False
+CHF,64,halide,C;F;H,False,True,0,101.6,16,0,1.0,False,False,False,spectroscopic,False,False,False,False,-5.308366712247221,-8.369668709431934,34.604,223.348,125.52,True
+CN2,64,nitride,C;N,False,False,1,180.0,20,0,1.0,True,False,True,spectroscopic,False,False,False,True,5.804790352854496,-6.756276741011156,42.281,231.716,584.505,True
+CN2_2,64,nitride,C;N,False,False,1,180.0,20,0,1.0,True,False,True,spectroscopic,False,False,False,True,0.2917903528544912,-6.845276741011155,42.192,226.203,472.792,True
+CO2,61,oxide,C;O,False,False,1,180.0,22,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.07723401828067722,0.08268022779716944,37.129,213.795,-393.522,False
+COCl,64,halide,C;Cl;O,False,False,0,120.0,31,1,2.0,True,False,True,estimated,False,False,False,False,5.784266477738299,0.003738338814919473,45.072,265.965,-62.76,False
+COF,64,halide,C;F;O,False,False,0,135.0,23,1,2.0,True,False,True,estimated,False,False,False,False,5.781579486784494,0.005074649417409205,38.93,248.479,-171.544,False
+CS2,61,chalcogenide,C;S,False,False,1,180.0,38,0,1.0,True,False,False,spectroscopic,False,False,False,False,-6.515561823846866,-4.520694072240687,45.664,237.977,116.943,True
+CaBr2,64,metal halide,Br;Ca,True,False,1,180.0,90,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.028756729286897098,0.0009007046674014418,60.387,314.752,-384.928,False
+CaCl2,64,metal halide,Ca;Cl,True,False,1,180.0,54,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.028458777437947447,0.002119735671072931,59.325,290.265,-471.537,False
+CaF2,64,metal halide,Ca;F,True,False,0,135.0,38,0,1.0,True,False,False,estimated,False,False,False,False,0.02412428614422879,0.00513414897537956,51.267,273.798,-784.5,False
+CaI2,64,metal halide,Ca;I,True,False,1,180.0,126,0,1.0,True,False,True,spectroscopic,True,True,False,False,0.028753702560777583,0.001522809431172334,60.636,327.569,-258.153,False
+CaOH,64,metal oxide,Ca;H;O,True,True,1,180.0,29,1,2.0,True,False,True,spectroscopic,False,False,False,False,5.782841523109056,0.006717152252925018,44.625,235.47,-193.877,False
+Cl2O,64,halide,Cl;O,False,False,0,110.89,42,0,1.0,False,False,False,spectroscopic,False,False,False,False,-3.7355109160425286,-0.09253750616699818,47.81,267.959,87.864,True
+ClCN,61,halide,C;Cl;N,False,False,1,180.0,30,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.1645471335833406,0.3334401949411543,45.271,236.334,137.946,False
+ClNO,61,halide,Cl;N;O,False,False,0,113.0,32,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.05131260335531351,0.12120869784010324,44.589,261.68,51.714,False
+ClO2,61,halide,Cl;O,False,False,0,117.6,33,1,2.0,False,False,False,spectroscopic,False,False,False,False,6.174844612497253,0.048917026705446176,41.995,257.229,104.6,False
+CoCl2,64,metal halide,Cl;Co,True,False,1,180.0,61,1,2.0,True,False,True,spectroscopic,True,False,False,False,19.63492036814,2.086574559333279,59.623,298.5,-93.722,False
+CoF2,64,metal halide,Co;F,True,False,0,165.0,45,1,2.0,True,False,True,estimated,True,False,False,False,15.595665737299157,2.69160908864972,51.21,278.042,-356.477,True
+CrO2,64,metal oxide,Cr;O,True,False,0,110.0,40,0,1.0,True,False,True,estimated,False,False,False,False,9.154471762623189,0.005839413037804775,43.39,269.241,-75.312,False
+Cs2O,64,metal oxide,Cs;O,True,False,0,105.0,118,0,1.0,True,True,True,estimated,True,False,False,False,0.02538153033276558,0.0022508881489144983,55.388,318.088,-92.048,False
+CsOH,64,metal oxide,Cs;H;O,True,True,1,180.0,64,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.02364471281708802,0.0031191807305930297,49.723,254.778,-259.408,False
+CuF2,64,metal halide,Cu;F,True,False,0,165.0,47,1,2.0,True,False,True,estimated,True,True,False,False,5.7849859403725645,0.00562105422977055,47.987,267.086,-266.939,False
+FCN,64,halide,C;F;N,False,False,1,180.0,22,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.01952855058749492,0.005805480244390537,42.312,225.403,35.982,False
+FNO,64,halide,F;N;O,False,False,0,110.2,24,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.00989929708836712,-0.0028835176866408574,41.348,248.082,-65.689,False
+FOO,64,halide,F;O,False,False,0,111.2,25,1,2.0,False,False,False,spectroscopic,False,False,True,False,5.3907553789365465,-0.05068906843322196,44.397,259.114,12.552,False
+FeCl2,64,metal halide,Cl;Fe,True,False,1,180.0,60,0,1.0,True,False,False,spectroscopic,False,False,False,False,16.677154792286785,-1.4778125180240735,57.57,299.283,-141.001,False
+FeF2,64,metal halide,F;Fe,True,False,1,180.0,44,0,1.0,True,False,True,spectroscopic,False,False,False,False,14.17186984332622,3.014735122840875,55.747,265.205,-389.53,True
+H2O,61,oxide,H;O,False,True,0,104.4776,10,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.1327054280730522,0.10852455023459129,33.59,188.834,-241.826,False
+H2S,61,chalcogenide,H;S,False,True,0,92.2,18,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.2894298035486145,0.021753422431444847,34.192,205.757,-20.502,False
+HAlO,64,metal oxide,Al;H;O,True,True,1,180.0,22,0,1.0,True,True,True,estimated,False,False,True,False,0.015847762421799416,0.007493681776352901,34.569,215.256,33.472,False
+HBO,64,oxide,B;H;O,False,True,1,180.0,14,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.0156675082612594,0.005540408620859694,35.26,202.617,-198.322,False
+HBS,64,chalcogenide,B;H;S,False,True,1,180.0,22,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.017126015739535205,0.007337232646108305,36.789,214.964,50.208,False
+HCN,61,nitride,C;H;N,False,True,1,180.0,14,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.06141383822478019,0.00307358027102822,35.857,201.828,135.143,False
+HCO,64,oxide,C;H;O,False,True,0,123.8,15,1,2.0,False,False,False,spectroscopic,False,False,False,False,5.779045152480535,0.008464149201991233,34.597,224.649,43.514,False
+HCP,61,nitride,C;H;P,False,True,1,180.0,22,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.060405734161491864,0.056185298289989305,37.166,215.062,149.9,False
+HNO,64,oxide,H;N;O,False,True,0,114.42,16,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.21576357457672657,0.8188625995075824,34.64,220.722,99.579,False
+HO2,64,oxide,H;O,False,True,0,104.1,17,1,2.0,False,True,True,estimated,False,False,False,False,5.779067626493003,0.002601022216566662,34.905,229.106,2.092,False
+HOCl,64,halide,Cl;H;O,False,True,0,102.5,26,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.017610075259625546,0.0037970851318718246,37.285,236.504,-74.475,False
+HOF,64,halide,F;H;O,False,True,0,96.78,18,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.017116545589743737,0.0031288914620049013,35.929,226.772,-98.324,False
+HgBr2,64,metal halide,Br;Hg,True,False,1,180.0,150,0,1.0,True,False,True,spectroscopic,True,False,False,False,0.0969564855716385,0.001432907046726939,60.276,320.223,-85.454,False
+HgCl2,64,metal halide,Cl;Hg,True,False,1,180.0,114,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.027440870616942448,0.003186471423845205,58.11,294.793,-146.294,False
+HgF2,64,metal halide,F;Hg,True,False,1,180.0,98,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.025456644196367506,0.004882848098780812,53.968,271.737,-293.654,False
+HgI2,64,metal halide,Hg;I,True,False,1,180.0,186,0,1.0,True,False,False,spectroscopic,True,False,False,False,0.028642966413940485,0.0008412730925257961,61.118,336.206,-16.129,False
+ICN,64,halide,C;I;N,False,False,1,180.0,66,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.022434114657187365,0.004040078361050803,48.42,257.34,225.936,False
+KCN,64,metal other,C;K;N,True,False,1,180.0,32,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.023537950040179112,0.002158733597219964,50.857,253.146,79.496,False
+KOH,64,metal oxide,H;K;O,True,True,1,180.0,28,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.02277916425006765,0.0047225394393279885,48.531,236.379,-232.63,False
+Li2O,64,metal oxide,Li;O,True,False,1,180.0,14,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.02336889318212343,0.005856956271962588,49.758,229.108,-166.942,False
+LiOCl,64,metal oxide,Cl;Li;O,True,False,0,115.0,28,0,1.0,True,True,True,estimated,True,True,False,False,0.019640941302043302,0.0069253207628676705,42.961,256.417,-14.226,False
+LiOF,64,metal oxide,F;Li;O,True,False,0,104.0,20,0,1.0,False,True,True,estimated,True,True,False,False,0.019768803826053727,0.006846126400454011,43.031,246.022,-92.048,False
+LiOH,64,metal oxide,H;Li;O,True,True,1,180.0,12,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.021837991073965668,0.0055745220151024455,46.129,210.659,-234.304,False
+LiON,64,metal oxide,Li;N;O,True,False,0,100.0,18,0,1.0,True,True,True,estimated,False,False,False,False,0.020925160703058054,0.005247590302062122,44.424,245.332,179.912,False
+LiONa,64,metal oxide,Li;Na;O,True,False,0,105.0,22,0,1.0,True,True,True,estimated,True,True,False,False,0.020051017150422012,0.006404585930575024,43.079,256.459,-104.6,False
+MgBr2,64,metal halide,Br;Mg,True,False,1,180.0,82,0,1.0,True,False,True,spectroscopic,True,False,False,False,0.027721351390653126,0.0024771594229875404,58.711,301.038,-302.922,False
+MgCl2,64,metal halide,Cl;Mg,True,False,1,180.0,46,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.02690966550420626,0.0033724778853994053,57.097,277.027,-392.459,False
+MgClF,64,metal halide,Cl;F;Mg,True,False,0,170.0,38,0,1.0,True,False,True,estimated,True,True,False,False,-5.739320866318906,0.00507128289736869,49.911,260.227,-569.024,True
+MgF2,64,metal halide,F;Mg,True,False,0,158.0,30,0,1.0,False,False,True,spectroscopic,True,False,False,False,0.02289637166131797,0.005184105042360443,48.259,256.508,-726.761,False
+MgI2,64,metal halide,I;Mg,True,False,1,180.0,118,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.027588814849593746,0.0023499129749566805,59.623,317.489,-160.247,False
+MgOH,64,metal oxide,H;Mg;O,True,True,1,180.0,21,1,2.0,True,False,True,spectroscopic,False,False,False,False,5.783103114237946,0.007145185430474044,43.036,226.458,-164.755,False
+MoBr2,64,metal halide,Br;Mo,True,False,1,180.0,112,0,1.0,True,True,True,estimated,False,False,False,False,13.538958653887278,9.674247327624322,69.291,320.96,167.36,True
+MoF2,64,metal halide,F;Mo,True,False,1,180.0,60,0,1.0,True,True,True,estimated,True,False,False,False,13.487652873299737,5.266328790004202,57.221,271.932,-162.758,True
+MoI2,64,metal halide,I;Mo,True,False,1,180.0,148,0,1.0,True,True,True,estimated,True,False,False,False,13.539865403985686,9.673074330493115,70.717,339.29,257.734,True
+MoO2,64,metal oxide,Mo;O,True,False,0,116.0,58,0,1.0,False,True,True,estimated,True,False,False,False,9.15431529370619,0.006358239983420333,44.174,276.99,-8.314,False
+N2O,64,oxide,N;O,False,False,1,180.0,22,0,1.0,True,False,False,spectroscopic,True,False,False,False,0.017937943232226417,0.0063890910043440385,38.617,219.957,82.048,False
+N3,64,nitride,N,False,False,1,180.0,21,1,2.0,True,True,True,estimated,True,False,False,False,11.403102095267684,0.2448277980474174,40.762,226.469,414.216,False
+NCO,64,oxide,C;N;O,False,False,1,180.0,21,1,2.0,True,False,True,spectroscopic,False,False,False,False,11.329425669158525,0.42545461044305455,40.053,232.248,159.41,False
+NF2,64,halide,F;N,False,False,0,104.2,25,1,2.0,False,False,False,spectroscopic,True,False,False,False,5.7821583029698616,0.006872142855165464,41.005,249.95,42.258,False
+NH2,61,nitride,H;N,False,True,0,103.0,9,1,2.0,False,False,True,spectroscopic,False,False,False,False,5.873870376332093,-0.002298274696244107,33.572,194.707,190.372,False
+NO2,64,oxide,N;O,False,False,0,134.25,23,1,2.0,False,False,False,spectroscopic,False,False,False,False,5.780700731951782,0.004640705974651382,36.974,240.034,33.095,False
+NaCN,64,metal other,C;N;Na,True,False,1,180.0,24,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.023660492225189955,0.002700546708524598,50.178,243.367,94.266,False
+NaOH,64,metal oxide,H;Na;O,True,True,1,180.0,20,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.02224765435869358,0.004057880824440474,48.371,228.443,-197.757,False
+NbO2,64,metal oxide,Nb;O,True,False,0,110.0,57,1,2.0,True,True,True,estimated,False,False,False,False,5.79788969821368,0.005816937424086177,43.907,272.921,-199.995,False
+NiCl2,64,metal halide,Cl;Ni,True,False,1,180.0,62,0,1.0,True,False,True,spectroscopic,False,False,False,False,15.236415333391221,1.0721483418648177,58.077,294.233,-73.931,False
+O3,61,oxide,O,False,False,0,116.8,24,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.03659579976252303,0.03054052852583311,39.238,238.932,142.674,False
+OAlCl,64,metal oxide,Al;Cl;O,True,False,1,180.0,38,0,1.0,True,True,True,estimated,False,False,False,False,0.02365063519724231,0.007208467739815205,50.068,248.931,-348.109,False
+OAlF,64,metal oxide,Al;F;O,True,False,1,180.0,30,0,1.0,True,False,True,spectroscopic,False,False,False,False,0.02183549465812007,0.008331979089547303,46.806,237.316,-581.576,False
+OBBr,64,halide,B;Br;O,False,False,1,180.0,48,0,1.0,True,True,True,estimated,False,False,False,False,0.021837130161287632,0.005846114446484307,46.81,248.895,-251.04,False
+OBCl,64,halide,B;Cl;O,False,False,1,180.0,30,0,1.0,True,False,True,spectroscopic,False,False,False,False,-16.14147170298554,-4.684548642122046,45.04,237.417,-316.31,True
+OBF,64,halide,B;F;O,False,False,1,180.0,22,0,1.0,True,True,True,estimated,True,True,False,False,0.018606776510438294,0.0072048952624541585,40.996,224.803,-602.496,False
+OCS,61,oxide,C;O;S,False,False,1,180.0,30,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.024423039528841173,0.013404326955551937,41.497,231.581,-138.407,False
+OF2,64,halide,F;O,False,False,0,103.17,26,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.020660118989894727,0.006984168051346273,43.301,247.457,24.518,False
+ONI,64,halide,I;N;O,False,False,0,120.0,68,0,1.0,True,True,True,estimated,True,True,False,False,0.021642568589470557,0.00274106527114526,46.856,282.96,112.131,False
+OTiCl,64,metal oxide,Cl;O;Ti,True,False,1,180.0,47,1,2.0,True,True,True,estimated,True,False,False,False,5.789408062833218,0.006006441103195925,51.654,263.661,-244.262,False
+OTiF,64,metal oxide,F;O;Ti,True,False,1,180.0,39,1,2.0,True,True,True,estimated,True,False,False,False,5.787761131786596,0.007594459368270634,48.472,250.667,-433.211,False
+PF2,64,halide,F;P,False,False,0,99.0,33,1,2.0,False,False,False,spectroscopic,False,False,False,False,5.784247167907324,0.006348785202007434,44.717,262.957,-488.256,False
+PH2,64,nitride,H;P,False,True,0,93.7,17,1,2.0,False,False,True,spectroscopic,False,False,False,False,5.778726428254458,0.0016589934769939418,34.774,212.652,125.938,False
+PO2,64,oxide,O;P,False,False,0,134.07,31,1,2.0,False,False,True,spectroscopic,False,False,False,False,5.782106892894944,0.006219981866756541,41.407,253.685,-314.524,False
+PbBr2,64,metal halide,Br;Pb,True,False,0,95.0,152,0,1.0,True,False,False,estimated,False,False,False,False,0.02585198705764924,0.001189591979873228,56.918,339.386,-104.391,False
+PbCl2,64,metal halide,Cl;Pb,True,False,0,96.0,116,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.02510074730054157,0.0018794202606216004,55.184,317.205,-174.054,False
+PbF2,64,metal halide,F;Pb,True,False,0,90.0,100,0,1.0,True,False,True,estimated,False,False,False,False,0.02330513006580759,0.004725430946066922,50.95,292.692,-435.136,False
+PbI2,64,metal halide,I;Pb,True,False,0,95.0,188,0,1.0,True,True,True,estimated,True,True,False,False,0.026363890331992934,0.0006255655649241021,57.615,359.552,-3.18,False
+S2Cl,64,halide,Cl;S,False,False,0,105.0,49,1,2.0,True,True,True,estimated,False,False,False,False,5.783858515682539,0.005082490890572444,50.954,291.686,78.559,False
+S2O,64,oxide,O;S,False,False,0,118.0,40,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.019734043714208838,0.0064325114105301395,44.114,267.02,-56.484,False
+S3,60,chalcogenide,S,False,False,0,117.36,48,0,1.0,False,False,True,spectroscopic,False,False,False,False,,,,,,False
+SCl2,64,halide,Cl;S,False,False,0,102.73,50,0,1.0,False,False,True,spectroscopic,False,False,False,False,0.024010081112407988,0.005186101393185538,50.895,281.628,-17.573,False
+SF2,64,halide,F;S,False,False,0,98.2,34,0,1.0,False,False,True,spectroscopic,False,False,False,False,-0.00788803650476666,0.007258564853792393,44.906,257.703,-296.646,False
+SO2,61,oxide,O;S,False,False,0,119.53,32,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.04474640634336424,0.0561205635452211,39.878,248.212,-296.842,False
+Si2C,64,carbide,C;Si,False,False,1,180.0,34,0,1.0,True,True,True,estimated,True,False,False,False,0.02220106517319209,0.005343917569824441,47.424,242.286,535.552,False
+Si2N,64,nitride,N;Si,False,False,1,180.0,35,1,2.0,True,True,True,estimated,True,True,False,False,11.549865229887473,0.0062269097151528285,49.884,256.487,397.48,False
+Si3,64,carbide,Si,False,False,1,180.0,42,0,1.0,True,False,True,spectroscopic,False,False,False,False,26.990339359094094,15.301190325953087,55.055,267.898,635.968,True
+SiBr2,64,halide,Br;Si,False,False,0,109.0,84,0,1.0,False,False,True,spectroscopic,True,False,False,False,0.02505478346478185,0.0032468782576131616,53.637,305.225,-52.3,False
+SiCl2,64,halide,Cl;Si,False,False,0,105.0,48,0,1.0,True,False,False,estimated,True,True,False,False,0.023395454414526284,0.005268602243489795,51.248,281.333,-168.615,False
+SiF2,64,halide,F;Si,False,False,0,100.0,32,0,1.0,True,False,True,estimated,False,False,False,False,0.02052812830396533,0.006425520166573051,44.509,256.579,-587.852,False
+SiI2,64,halide,I;Si,False,False,0,113.0,120,0,1.0,False,True,True,estimated,True,True,False,False,0.02554762992178894,0.002614733829908289,54.624,320.972,92.466,False
+SiO2,64,oxide,O;Si,False,False,1,180.0,30,0,1.0,True,True,True,estimated,False,False,False,False,0.02041803044269841,0.006113241580287365,44.007,228.976,-305.432,False
+SrBr2,64,metal halide,Br;Sr,True,False,1,180.0,108,0,1.0,True,False,False,spectroscopic,False,False,False,False,0.027844838281794182,0.0011712669827517175,60.896,323.413,-407.103,False
+SrCl2,64,metal halide,Cl;Sr,True,False,0,120.0,72,0,1.0,True,False,True,estimated,False,False,False,False,0.02533305904887584,0.0016695388600211913,55.775,316.339,-473.21,False
+SrF2,64,metal halide,F;Sr,True,False,0,108.0,56,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.02461845090550696,0.004180010383805666,52.991,291.715,-766.09,False
+SrI2,64,metal halide,I;Sr,True,False,1,180.0,144,0,1.0,True,False,False,spectroscopic,True,True,False,False,0.02840881603026446,0.0008917357711055729,61.399,339.554,-274.889,False
+SrOH,64,metal oxide,H;O;Sr,True,True,1,180.0,47,1,2.0,True,False,True,spectroscopic,False,False,False,False,5.780730651185252,0.005817423376100805,45.958,246.511,-205.518,False
+TaO2,64,metal oxide,O;Ta,True,False,0,110.0,89,1,2.0,True,False,True,estimated,True,True,False,False,5.783872517337045,0.0053416051951558075,44.0,280.306,-200.832,False
+TiBr2,64,metal halide,Br;Ti,True,False,1,180.0,92,0,1.0,True,False,True,spectroscopic,True,False,False,False,9.163446050522225,0.0018444975823044274,60.026,308.685,-179.075,False
+TiCl2,64,metal halide,Cl;Ti,True,False,1,180.0,56,0,1.0,True,False,False,spectroscopic,False,False,False,False,9.162731391910597,0.003773929236601248,57.503,278.338,-237.233,False
+TiF2,64,metal halide,F;Ti,True,False,1,180.0,40,0,1.0,True,False,False,spectroscopic,False,False,False,False,9.17601995867011,0.00705335176373012,52.878,255.69,-688.268,False
+TiI2,64,metal halide,I;Ti,True,False,1,180.0,128,0,1.0,True,False,True,spectroscopic,False,False,False,False,9.162784957131578,0.0011747751222728198,60.57,323.673,-19.665,False
+TiO2,64,metal oxide,O;Ti,True,False,0,110.0,38,0,1.0,True,False,True,estimated,True,False,False,False,0.02254780047985605,0.005654054662514341,44.149,260.148,-305.432,False
+VO2,64,metal oxide,O;V,True,False,0,110.0,39,1,2.0,True,True,True,estimated,False,False,False,False,5.783620325885352,0.005816937424086177,43.907,265.269,-232.63,False
+WCl2,64,metal halide,Cl;W,True,False,1,180.0,108,0,1.0,True,False,True,spectroscopic,False,False,False,False,13.409416344453973,0.002795395701888026,58.06,309.416,-12.552,False
+WO2,64,metal oxide,O;W,True,False,0,110.0,90,0,1.0,True,False,True,estimated,False,False,False,False,9.154816957591493,0.005376610100690016,43.812,285.499,76.567,False
+ZrBr2,64,metal halide,Br;Zr,True,False,1,180.0,110,0,1.0,True,False,True,spectroscopic,False,False,False,False,9.162482333679918,0.0011087457243519339,60.685,316.777,-174.473,False
+ZrF2,64,metal halide,F;Zr,True,False,0,125.0,58,0,1.0,True,True,True,estimated,False,False,False,False,9.156249712310796,0.006579193089010005,48.652,283.434,-558.146,False
+ZrI2,64,metal halide,I;Zr,True,False,0,120.0,146,0,1.0,True,False,True,estimated,True,False,False,False,8.569124514386601,7.604212557263992,57.238,344.782,-66.643,True
+ZrO2,64,metal oxide,O;Zr,True,False,0,109.0,56,0,1.0,False,False,False,spectroscopic,False,False,False,False,0.020770898959483475,0.005075760428340459,46.061,273.746,-286.186,False

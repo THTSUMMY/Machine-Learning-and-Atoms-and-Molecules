@@ -1,0 +1,8 @@
+﻿target,model,protocol,selection,val_r2,r2,rmse,path
+Cp,random_forest,group,r2,,0.8821186456221817,2.2640173940667747,models\model_Cp_random_forest.joblib
+S,xgboost,group,r2,,0.9918311805093254,5.95545841354787,models\model_S_xgboost.joblib
+-[G-H(Tr)]/T,xgboost,group,r2,,0.9750812077988013,8.60662427628596,models\model_Phi_xgboost.joblib
+H-H(Tr),random_forest,group,r2,,0.9981469110166374,4.604379012367842,models\model_dH_random_forest.joblib
+fH,xgboost,group,r2,,0.7912770167833735,156.78637434243777,models\model_fH_xgboost.joblib
+fG,random_forest,group,r2,,0.7415899318119825,136.1928429777084,models\model_fG_random_forest.joblib
+logKf,xgboost,group,r2,,0.8205879730254226,11.79440863769512,models\model_logKf_xgboost.joblib

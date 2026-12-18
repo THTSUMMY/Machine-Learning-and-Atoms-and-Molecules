@@ -1,0 +1,2133 @@
+[
+  {
+    "burcat_name": "AlB2",
+    "stoich": "Al,B,B",
+    "cas": "12041-50-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T10/15",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "12041-50-8",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "ALBr2",
+    "stoich": "Al,Br,Br",
+    "cas": "136684-48-5",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis96",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "136684-48-5",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "ALC2",
+    "stoich": "Al,C,C",
+    "cas": "37297-57-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis96",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "37297-57-7",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "ALH2",
+    "stoich": "Al,H,H",
+    "cas": "14457-65-9",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis96",
+    "cccbdb_ok": true,
+    "n_xyz": 3,
+    "n_freq": 3,
+    "has_ang": true,
+    "hf0": 279.69,
+    "hf298": 276.77,
+    "data": {
+      "ok": true,
+      "cas": "14457-65-9",
+      "title": "AlH2 (aluminum dihydride)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          1770.0,
+          ""
+        ],
+        [
+          2,
+          "A1",
+          760.0,
+          ""
+        ],
+        [
+          3,
+          "B2",
+          1807.0,
+          ""
+        ]
+      ],
+      "xyz": [
+        [
+          "Al",
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          "H",
+          0.0,
+          1.37,
+          0.807
+        ],
+        [
+          "H",
+          0.0,
+          -1.37,
+          0.807
+        ]
+      ],
+      "angle": [
+        "H2",
+        "Al1",
+        "H3",
+        119.0
+      ],
+      "bonds": [
+        [
+          "Al1",
+          "H2"
+        ],
+        [
+          "Al1",
+          "H3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": 279.69,
+      "hf298": 276.77,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "B2H",
+    "stoich": "B,B,H",
+    "cas": "12505-79-2",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "g 4/00",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "12505-79-2",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "MgB2  MgDiboride",
+    "stoich": "B,B,Mg",
+    "cas": "12007-25-9",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T10/15",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "12007-25-9",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "BiCl2",
+    "stoich": "Bi,Cl,Cl",
+    "cas": "14899-70-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T03/09",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "14899-70-8",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "BiF2",
+    "stoich": "Bi,F,F",
+    "cas": "15978-96-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T03/09",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "15978-96-8",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "CBr2  RADICAL",
+    "stoich": "Br,Br,C",
+    "cas": "4371-77-1",
+    "tmin": 200.0,
+    "tmax": 5000.0,
+    "src": "T 4/04",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 3,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": true,
+      "cas": "4371-77-1",
+      "title": "CBr2 (dibromomethylene)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          598.0,
+          ""
+        ],
+        [
+          2,
+          "A1",
+          194.0,
+          ""
+        ],
+        [
+          3,
+          "B2",
+          660.0,
+          ""
+        ]
+      ],
+      "xyz": [],
+      "angle": null,
+      "bonds": [
+        [
+          "C1",
+          "Br2"
+        ],
+        [
+          "C1",
+          "Br3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": null,
+      "hf298": null,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "GeBr2",
+    "stoich": "Br,Br,Ge",
+    "cas": "24415-00-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "Rus 91",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "24415-00-7",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "BrBrO",
+    "stoich": "Br,Br,O",
+    "cas": "68322-97-4",
+    "tmin": 2500.0,
+    "tmax": 5000.0,
+    "src": "ATcT/C",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "68322-97-4",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "BrOBr",
+    "stoich": "Br,Br,O",
+    "cas": "13550-31-7",
+    "tmin": 2500.0,
+    "tmax": 5000.0,
+    "src": "ATcT/C",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "13550-31-7",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "Br2S",
+    "stoich": "Br,Br,S",
+    "cas": "10031-22-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T12/12",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "10031-22-8",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "C2BR",
+    "stoich": "Br,C,C",
+    "cas": "749252-44-6",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T04/04",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 6,
+    "has_ang": true,
+    "hf0": -104.86,
+    "hf298": -108.7,
+    "data": {
+      "ok": true,
+      "cas": "749252-44-6",
+      "title": "H2CO (Formaldehyde)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          2782.0,
+          "CH2 s-stretch"
+        ],
+        [
+          2,
+          "A1",
+          1746.0,
+          "CO stretch"
+        ],
+        [
+          3,
+          "A1",
+          1500.0,
+          "CH2 scissors"
+        ],
+        [
+          4,
+          "B1",
+          1167.0,
+          "CH2 wag"
+        ],
+        [
+          5,
+          "B2",
+          2843.0,
+          "CH2 a-str"
+        ],
+        [
+          6,
+          "B2",
+          1249.0,
+          "CH2 rock"
+        ]
+      ],
+      "xyz": [],
+      "angle": [
+        "H3",
+        "C2",
+        "H4",
+        116.134
+      ],
+      "bonds": [
+        [
+          "O1",
+          "C2"
+        ],
+        [
+          "C2",
+          "H3"
+        ],
+        [
+          "C2",
+          "H4"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -104.86,
+      "hf298": -108.7,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "CHBR",
+    "stoich": "Br,C,H",
+    "cas": "17141-28-5",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 2/04",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 3,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": true,
+      "cas": "17141-28-5",
+      "title": "CHBr (bromomethylene)",
+      "freqs": [
+        [
+          1,
+          "A'",
+          2902.0,
+          ""
+        ],
+        [
+          2,
+          "A'",
+          1118.0,
+          ""
+        ],
+        [
+          3,
+          "A'",
+          676.0,
+          ""
+        ]
+      ],
+      "xyz": [],
+      "angle": null,
+      "bonds": [
+        [
+          "C1",
+          "Br2"
+        ],
+        [
+          "C1",
+          "H3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": null,
+      "hf298": null,
+      "pg": "CS"
+    }
+  },
+  {
+    "burcat_name": "HOBr Hypobromous",
+    "stoich": "Br,H,O",
+    "cas": "13517-11-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "ATcT/C",
+    "cccbdb_ok": true,
+    "n_xyz": 3,
+    "n_freq": 3,
+    "has_ang": true,
+    "hf0": -47.7,
+    "hf298": null,
+    "data": {
+      "ok": true,
+      "cas": "13517-11-8",
+      "title": "HOBr (Hypobromous acid)",
+      "freqs": [
+        [
+          1,
+          "A'",
+          3615.0,
+          "OH stretch"
+        ],
+        [
+          2,
+          "A'",
+          1163.0,
+          "bend"
+        ],
+        [
+          3,
+          "A'",
+          620.0,
+          "OBr stretch"
+        ]
+      ],
+      "xyz": [
+        [
+          "H",
+          -0.9176,
+          1.6589,
+          0.0
+        ],
+        [
+          "O",
+          0.0213,
+          1.4542,
+          0.0
+        ],
+        [
+          "Br",
+          0.0213,
+          -0.3798,
+          0.0
+        ]
+      ],
+      "angle": [
+        "H1",
+        "O2",
+        "Br3",
+        102.3
+      ],
+      "bonds": [
+        [
+          "H1",
+          "O2"
+        ],
+        [
+          "O2",
+          "Br3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -47.7,
+      "hf298": null,
+      "pg": "CS"
+    }
+  },
+  {
+    "burcat_name": "BrO2 OBrO",
+    "stoich": "Br,O,O",
+    "cas": "21255-83-4",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "ATcT/C",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 3,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": true,
+      "cas": "21255-83-4",
+      "title": "OBrO (Bromine dioxide radical)",
+      "freqs": [
+        [
+          1,
+          "A1",
+          799.0,
+          ""
+        ],
+        [
+          2,
+          "A1",
+          312.0,
+          ""
+        ],
+        [
+          3,
+          "B2",
+          849.0,
+          ""
+        ]
+      ],
+      "xyz": [],
+      "angle": null,
+      "bonds": [
+        [
+          "Br1",
+          "O2"
+        ],
+        [
+          "Br1",
+          "O3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": null,
+      "hf298": null,
+      "pg": "C2V"
+    }
+  },
+  {
+    "burcat_name": "BrOO BrOO",
+    "stoich": "Br,O,O",
+    "cas": "67177-47-3",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "ATcT/C",
+    "cccbdb_ok": true,
+    "n_xyz": 0,
+    "n_freq": 1,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": true,
+      "cas": "67177-47-3",
+      "title": "BrOO (Bromine dioxide)",
+      "freqs": [
+        [
+          1,
+          "A'",
+          1487.0,
+          "OO stretch"
+        ]
+      ],
+      "xyz": [],
+      "angle": null,
+      "bonds": [
+        [
+          "Br1",
+          "O2"
+        ],
+        [
+          "O2",
+          "O3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": null,
+      "hf298": null,
+      "pg": "CS"
+    }
+  },
+  {
+    "burcat_name": "C3 singlet",
+    "stoich": "C,C,C",
+    "cas": "12075-35-3",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T04/09",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "C2CL",
+    "stoich": "C,C,Cl",
+    "cas": "90894-95-4",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis91",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "C2F",
+    "stoich": "C,C,F",
+    "cas": "22533-50-2",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis91",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "C2N   N(CC) cy",
+    "stoich": "C,C,N",
+    "cas": "439586-06-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 8/12",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "CCN  Radical",
+    "stoich": "C,C,N",
+    "cas": "4120-02-9",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "ATcT/A",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "CNC  Radical",
+    "stoich": "C,C,N",
+    "cas": "53590-27-5",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "ATcT/A",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "C2O    CCO",
+    "stoich": "C,C,O",
+    "cas": "12071-23-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 8/11",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "CCO  singlet",
+    "stoich": "C,C,O",
+    "cas": "12074-23-1",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 2/14",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "COC singlet",
+    "stoich": "C,C,O",
+    "cas": "1031883-92-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 4/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "SiC2",
+    "stoich": "C,C,Si",
+    "cas": "12070-06-3",
+    "tmin": 200.0,
+    "tmax": 5000.0,
+    "src": "tpis91",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "CFCL",
+    "stoich": "C,Cl,F",
+    "cas": "1691-88-9",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "g 9/99",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "HCS Radical G3B3",
+    "stoich": "C,H,S",
+    "cas": "36058-28-3",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T03/10",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "CI2",
+    "stoich": "C,I,I",
+    "cas": "4371-79-3",
+    "tmin": 200.0,
+    "tmax": 5000.0,
+    "src": "tpis91",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "CrCl2",
+    "stoich": "Cl,Cl,Cr",
+    "cas": "12715-99-0",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 5/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "GeCl2    singlet",
+    "stoich": "Cl,Cl,Ge",
+    "cas": "10060-11-4",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "A 1/05",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "PCl2 radical",
+    "stoich": "Cl,Cl,P",
+    "cas": "20762-58-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 9/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "SbCl2",
+    "stoich": "Cl,Cl,Sb",
+    "cas": "21432-78-0",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T02/09",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "ZnCl2",
+    "stoich": "Cl,Cl,Zn",
+    "cas": "7646-85-7",
+    "tmin": 298.15,
+    "tmax": 5000.0,
+    "src": "T 2/03",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "ZrCl2        GAS",
+    "stoich": "Cl,Cl,Zr",
+    "cas": "13762-26-0",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T04/09",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "PCLF",
+    "stoich": "Cl,F,P",
+    "cas": "195069-33-1",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 9/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "POCL  CLP=O",
+    "stoich": "Cl,O,P",
+    "cas": "21295-50-1",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 8/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "KrF2",
+    "stoich": "F,F,Kr",
+    "cas": "13773-81-4",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 2/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "NHF",
+    "stoich": "F,H,N",
+    "cas": "13824-71-0",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "RUS 89",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "FeO2  average OF",
+    "stoich": "Fe,O,O",
+    "cas": "12411-15-3",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 7/13",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "GeS2 linear   HF",
+    "stoich": "Ge,S,S",
+    "cas": "12025-34-5",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T10/12",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "SiH2 singlette",
+    "stoich": "H,H,Si",
+    "cas": "13825-90-6",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T12/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "HOI Hypoiodous a",
+    "stoich": "H,I,O",
+    "cas": "14332-21-9",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 6/17",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "N2H",
+    "stoich": "H,N,N",
+    "cas": "36882-13-0",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 8/11",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "HPO",
+    "stoich": "H,O,P",
+    "cas": "13817-06-6",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T11/12",
+    "cccbdb_ok": true,
+    "n_xyz": 3,
+    "n_freq": 3,
+    "has_ang": true,
+    "hf0": -53.0,
+    "hf298": -56.87,
+    "data": {
+      "ok": true,
+      "cas": "13817-06-6",
+      "title": "HPO (Hydrogen phosphorus oxide)",
+      "freqs": [
+        [
+          1,
+          "A'",
+          2095.0,
+          ""
+        ],
+        [
+          2,
+          "A'",
+          1188.0,
+          ""
+        ],
+        [
+          3,
+          "A'",
+          986.0,
+          ""
+        ]
+      ],
+      "xyz": [
+        [
+          "P",
+          0.0578,
+          -0.4888,
+          0.0
+        ],
+        [
+          "O",
+          0.0578,
+          1.0232,
+          0.0
+        ],
+        [
+          "H",
+          -1.3283,
+          -0.8525,
+          0.0
+        ]
+      ],
+      "angle": [
+        "O2",
+        "P1",
+        "H3",
+        104.7
+      ],
+      "bonds": [
+        [
+          "P1",
+          "O2"
+        ],
+        [
+          "P1",
+          "H3"
+        ]
+      ],
+      "rot_exp": [],
+      "hf0": -53.0,
+      "hf298": -56.87,
+      "pg": "CS"
+    }
+  },
+  {
+    "burcat_name": "HSO  HS=O",
+    "stoich": "H,O,S",
+    "cas": "62470-71-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T04/07",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "SbOH singlet",
+    "stoich": "H,O,Sb",
+    "cas": "888502-87-2",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T04/09",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "P2H radical",
+    "stoich": "H,P,P",
+    "cas": "87454-24-8",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 8/16",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "HS2  RRHO",
+    "stoich": "H,S,S",
+    "cas": "14541-24-3",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 4/02",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "K2O",
+    "stoich": "K,K,O",
+    "cas": "12136-45-7",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "T 1/03",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "Na2O",
+    "stoich": "Na,Na,O",
+    "cas": "1313-59-3",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis82",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "PbO2",
+    "stoich": "O,O,Pb",
+    "cas": "1309-60-0",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis91",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "PtO2 gas",
+    "stoich": "O,O,Pt",
+    "cas": "1314-15-4",
+    "tmin": 298.15,
+    "tmax": 5000.0,
+    "src": "T 1/15",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "ThO2  gas Thorium",
+    "stoich": "O,O,Th",
+    "cas": "1314-20-1",
+    "tmin": 298.15,
+    "tmax": 6000.0,
+    "src": "B10/20",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "P3",
+    "stoich": "P,P,P",
+    "cas": "55030-78-9",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis89",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  },
+  {
+    "burcat_name": "PbS2",
+    "stoich": "Pb,S,S",
+    "cas": "12137-74-5",
+    "tmin": 200.0,
+    "tmax": 6000.0,
+    "src": "tpis91",
+    "cccbdb_ok": false,
+    "n_xyz": 0,
+    "n_freq": 0,
+    "has_ang": false,
+    "hf0": null,
+    "hf298": null,
+    "data": {
+      "ok": false,
+      "err": "HTTP Error 429: Too Many Requests"
+    }
+  }
+]

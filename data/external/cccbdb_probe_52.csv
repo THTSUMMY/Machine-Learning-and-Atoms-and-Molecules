@@ -1,0 +1,53 @@
+﻿stoich,burcat_name,cas,cccbdb_found,cccbdb_rot,cccbdb_vib,cccbdb_geom,cccbdb_title
+"Al,B,B",AlB2,12041-50-8,True,True,True,True,CCCBDB listing of experimental data page 2
+"Al,Br,Br",ALBr2,136684-48-5,True,True,True,True,CCCBDB listing of experimental data page 2
+"Al,C,C",ALC2,37297-57-7,True,True,True,True,CCCBDB listing of experimental data page 2
+"Al,H,H",ALH2,14457-65-9,True,True,True,True,CCCBDB listing of experimental data page 2
+"B,B,H",B2H,12505-79-2,True,True,True,True,CCCBDB listing of experimental data page 2
+"B,B,Mg",MgB2  MgDiboride,12007-25-9,True,True,True,True,CCCBDB listing of experimental data page 2
+"Bi,Cl,Cl",BiCl2,,False,False,False,False,
+"Bi,F,F",BiF2,15978-96-8,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,Br,C",CBr2  RADICAL,4371-77-1,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,Br,Ge",GeBr2,24415-00-7,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,Br,O",BrBrO,,False,False,False,False,
+"Br,Br,S",Br2S,10031-22-8,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,C,C",C2BR,749252-44-6,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,C,H",CHBR,17141-28-5,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,H,O",HOBr Hypobromous,13517-11-8,True,True,True,True,CCCBDB listing of experimental data page 2
+"Br,O,O",BrOO BrOO,67177-47-3,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,C,C",C3 singlet,12075-35-3,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,C,Cl",C2CL,90894-95-4,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,C,F",C2F,22533-50-2,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,C,N",CNC  Radical,53590-27-5,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,C,O",COC singlet,1031883-92-7,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,C,Si",SiC2,,False,False,False,False,
+"C,Cl,F",CFCL,1691-88-9,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,H,S",HCS Radical G3B3,36058-28-3,True,True,True,True,CCCBDB listing of experimental data page 2
+"C,I,I",CI2,4371-79-3,True,True,True,True,CCCBDB listing of experimental data page 2
+"Cl,Cl,Cr",CrCl2,12715-99-0,False,False,False,False,
+"Cl,Cl,Ge",GeCl2    singlet,10060-11-4,True,True,True,True,CCCBDB listing of experimental data page 2
+"Cl,Cl,P",PCl2 radical,20762-58-7,False,False,False,False,
+"Cl,Cl,Sb",SbCl2,21432-78-0,False,False,False,False,
+"Cl,Cl,Zn",ZnCl2,7646-85-7,False,False,False,False,
+"Cl,Cl,Zr",ZrCl2        GAS,13762-26-0,False,False,False,False,
+"Cl,F,P",PCLF,195069-33-1,False,False,False,False,
+"Cl,O,P",POCL  CLP=O,21295-50-1,False,False,False,False,
+"F,F,Kr",KrF2,13773-81-4,False,False,False,False,
+"F,H,N",NHF,13824-71-0,True,True,True,True,CCCBDB listing of experimental data page 2
+"Fe,O,O",FeO2  average OF,12411-15-3,False,False,False,False,
+"Ge,S,S",GeS2 linear   HF,12025-34-5,False,False,False,False,
+"H,H,Si",SiH2 singlette,13825-90-6,False,False,False,False,
+"H,I,O",HOI Hypoiodous a,14332-21-9,False,False,False,False,
+"H,N,N",N2H,36882-13-0,False,False,False,False,
+"H,O,P",HPO,13817-06-6,False,False,False,False,
+"H,O,S",HSO  HS=O,62470-71-7,False,False,False,False,
+"H,O,Sb",SbOH singlet,888502-87-2,True,True,True,True,CCCBDB listing of experimental data page 2
+"H,P,P",P2H radical,87454-24-8,False,False,False,False,
+"H,S,S",HS2  RRHO,14541-24-3,False,False,False,False,
+"K,K,O",K2O,12136-45-7,False,False,False,False,
+"Na,Na,O",Na2O,1313-59-3,True,True,True,True,CCCBDB listing of experimental data page 2
+"O,O,Pb",PbO2,1309-60-0,False,False,False,False,
+"O,O,Pt",PtO2 gas,1314-15-4,False,False,False,False,
+"O,O,Th",ThO2  gas Thorium,1314-20-1,False,False,False,False,
+"P,P,P",P3,55030-78-9,False,False,False,False,
+"Pb,S,S",PbS2,12137-74-5,False,False,False,False,

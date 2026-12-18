@@ -1,0 +1,41 @@
+﻿molecule,burcat_name,connectivity,stoichiometry,cas,burcat_ref,geometry_source,in_janaf_elements,tmin_K,tmax_K,n_T_rows,g0_burcat,D0_eV,De_eV,D0_channel,fH_298_kJmol,Cp298_minus_RRHO,S298_minus_RRHO_g0
+HOBr,HOBr Hypobromous,H-O-Br,"Br,H,O",13517-11-8,ATcT/C; Jacox JPCRD 2003,NIST CCCBDB (experimental),True,200.0,6000.0,63,1,2.1394,2.2425,Br+OH HYDROXYL RADI,-61.78,0.0041,0.0088
+HPO,HPO,H-P-O,"H,O,P",13817-06-6,T11/12; Jacox/Haworth JCP 2002,NIST CCCBDB (experimental),True,200.0,6000.0,63,1,2.8918,3.0799,H+PO,-93.72,0.0042,-0.1124
+SiH2,SiH2 singlette,H-Si-H,"H,H,Si",13825-90-6,T12/16; Burcat G3B3,NIST CCCBDB (experimental),True,200.0,6000.0,63,1,3.3771,3.5698,H+SiH  Radical HF2,263.84,0.0025,0.2858
+AlH2,ALH2,H-Al-H,"Al,H,H",14457-65-9,tpis96; Gurvich 1996,NIST CCCBDB (experimental),True,200.0,6000.0,63,2,1.9245,2.1146,H+ALH,276.77,0.0032,0.1755
+C3,C3 singlet,C-C-C,"C,C,C",12075-35-3,T04/09; Karton & Martin 2009,NIST CCCBDB (experimental),True,200.0,6000.0,63,1,7.4573,7.5525,C+C2 singlet,822.02,-4.2315,-6.3823
+POCl,POCL  CLP=O,Cl-P-O,"Cl,O,P",21295-50-1,T 8/16; Burcat G3B3 / Glaude 2015,NIST CCCBDB (experimental),True,200.0,6000.0,63,1,3.7262,3.7768,Cl+PO,-269.3,0.0049,0.4286
+SiC2,SiC2,C-Si-C,"C,C,Si",108549-59-3,tpis91; Gurvich 1991,NIST CCCBDB (experimental),True,200.0,5000.0,53,1,6.6561,6.7121,Si+C2 singlet,631.36,0.5544,0.1533
+GeCl2,GeCl2    singlet,Cl-Ge-Cl,"Cl,Cl,Ge",10060-11-4,A 1/05; Wang & Zhang JPCA 2004,NIST CCCBDB (experimental),False,200.0,6000.0,63,1,3.678,3.7097,Cl+GeCL,-166.9,0.0038,0.1581
+OBrO,BrO2 OBrO,O-Br-O,"Br,O,O",21255-83-4,ATcT/C; Chu-Li 2000,NIST CCCBDB (CCSD(T)/cc-pVTZ),True,200.0,6000.0,63,2,2.1848,2.2617,O+BrO Bromoxyl rad,158.18,0.0069,-0.0292
+BrOBr,BrOBr,Br-O-Br,"Br,Br,O",21308-80-5,ATcT/C; Jacox/Grant 2010,NIST CCCBDB (CCSD(T)/cc-pVTZ),True,200.0,5000.0,53,1,1.3275,1.3658,Br+BrO Bromoxyl rad,104.61,0.0058,-0.1543
+CFCl,CFCL,F-C-Cl,"C,Cl,F",1691-88-9,g 9/99; Jacox 1994 / Gurvich 1991,NIST CCCBDB (CCSD(T)/aug-cc-pVTZ),True,200.0,6000.0,63,1,3.5071,3.5726,Cl+CF,25.85,0.0068,-0.1756
+CHBr,CHBR,H-C-Br,"Br,C,H",17141-28-5,T 2/04; Martin & Burcat JPCA 2004,NIST CCCBDB (CCSD(T)/cc-pVTZ),True,200.0,6000.0,63,2,3.3705,3.4872,Br+CH               I,377.85,1.942,0.643
+C2O,C2O    CCO,C-C-O,"C,C,O",12071-23-7,T 8/11; ATcT C 2011 / Jacox 1998,NIST CCCBDB (CCSD(T)/cc-pVTZ),True,200.0,6000.0,63,3,2.3101,2.4107,C+CO,378.86,0.0058,-0.0509
+HS2,Hydrothiosulfeno,H-S-S,"H,S,S",14541-24-3,T 3/03; Martin CCSD(T)/cc-pV(Q+d)Z,NIST CCCBDB (CCSD(T)/cc-pVTZ),True,200.0,6000.0,63,2,2.472,2.6727,H+S2,103.42,0.0954,-0.1297
+Br2S,Br2S,Br-S-Br,"Br,Br,S",14312-20-0,T12/12; Burcat G3B3,NIST CCCBDB (CCSD(T)/aug-cc-pVTZ),True,200.0,6000.0,63,1,2.0972,2.1303,Br+BrS,55.65,0.004,0.3349
+CBr2,CBr2  RADICAL,Br-C-Br,"Br,Br,C",4371-77-1,T 4/04; Martin & Burcat JPCA 2004,NIST CCCBDB (CCSD(T)/aug-cc-pVTZ),True,200.0,5000.0,53,1,2.7076,2.7514,Br+CBR,343.5,0.0061,0.1945
+GeS2,GeS2 linear   HF,S-Ge-S,"Ge,S,S",12025-34-5,T10/12; O'Hare & Curtis JCT 1995,NIST CCCBDB (CCSD(T)/cc-pVTZ),False,200.0,6000.0,63,1,2.7966,2.846,S+GeS,112.0,0.0055,-0.1615
+Na2O,Na2O,Na-O-Na,"Na,Na,O",1313-59-3,tpis82; Gurvich Vol. 4 1982,NIST CCCBDB (CCSD(T)/aug-cc-pVTZ),True,200.0,6000.0,63,1,2.1388,2.176,Na+JANAF-NaO,-16.56,0.0042,-0.5237
+AlB2,AlB2,B-Al-B,"Al,B,B",12041-50-8,T10/15; Burcat G3B3,Burcat exact inertia inversion (C2v),True,200.0,6000.0,63,2,3.6191,3.6852,Al+B2,834.26,-0.0577,-0.047
+MgB2,MgB2  MgDiboride,B-Mg-B,"B,B,Mg",12007-25-9,T10/15; Burcat G3B3,Burcat exact inertia inversion (C2v),True,200.0,6000.0,63,1,1.7238,1.785,Mg+B2,834.51,0.0063,0.0231
+C2N_cy,C2N   N(CC) cy,C-N-C,"C,C,N",439586-06-8,T 8/12; ATcT C 2011 / Burcat G3B3,Burcat exact inertia inversion (C2v),True,200.0,6000.0,63,2,4.4092,4.4772,C+CN Cyanogen,725.46,0.0061,0.0208
+PCl2,PCl2 radical,Cl-P-Cl,"Cl,Cl,P",20762-58-7,T 9/16; Burcat G3B3,Burcat exact inertia inversion (C2v),True,200.0,6000.0,63,2,3.372,3.4168,Cl+PCL,-72.37,-0.0319,-0.1309
+CNC,CNC  Radical,C-N-C,"C,C,N",53590-27-5,ATcT/A; Gurvich 1991,Burcat exact inertia inversion (Dinfh),True,200.0,6000.0,63,2,4.9354,4.9923,C+CN Cyanogen,675.85,-0.7878,3.4135
+P3,P3,P-P-P,"P,P,P",55030-78-9,tpis89; Gurvich 1989,Burcat exact inertia inversion (Dinfh),True,200.0,6000.0,63,4,2.5642,2.6274,P+P2,210.0,0.0069,0.0268
+PbO2,PbO2,O-Pb-O,"O,O,Pb",1309-60-0,tpis91; Gurvich 1991,Burcat exact inertia inversion (Dinfh),True,200.0,6000.0,63,1,1.8476,1.9122,O+PbO,136.15,0.0069,0.0258
+PbS2,PbS2,S-Pb-S,"Pb,S,S",12137-74-5,tpis91; Gurvich 1991,Burcat exact inertia inversion (Dinfh),True,200.0,6000.0,63,1,1.6508,1.6884,S+PbS,244.05,0.0041,0.0299
+BrBrO,BrBrO,Br-Br-O,"Br,Br,O",68322-97-4,ATcT/C; Jacox/Grant 2010,Grant/Grein JPCA 2010 CCSD(T),True,200.0,5000.0,53,1,0.7097,0.7396,Br+BrO Bromoxyl rad,164.9,0.004,0.3444
+HCS,HCS Radical G3B3,H-C-S,"C,H,S",36058-28-3,T03/10; Burcat G3B3,CCSD(T)/cc-pVQZ HCS,True,200.0,6000.0,63,2,2.1691,2.4111,H+CS,282.47,0.0044,0.2685
+HSO,HSO  HS=O,H-S-O,"H,O,S",62470-71-7,T04/07; Denis CPL 2005 / Wang 2005,Denis/Wang CCSD(T) HSO,True,200.0,6000.0,63,2,2.4837,2.6891,H+SO,-21.76,0.0041,0.4508
+NHF,NHF,H-N-F,"F,H,N",13824-71-0,RUS 89; Gurvich 1989,CCSD(T) HNF,True,200.0,6000.0,63,2,3.3304,3.4761,F+NH,112.0,0.0033,0.1321
+CCN,CCN  Radical,C-C-N,"C,C,N",4120-02-9,ATcT/A; Jacox 1998,CCSD(T)-F12 Hill,True,200.0,6000.0,63,2,4.8942,4.9905,C+CN Cyanogen,679.07,0.0919,5.7453
+C2F,C2F,C-C-F,"C,C,F",22533-50-2,tpis91; TSIV 1991,MRCI/Gurvich linear C2F,True,200.0,6000.0,63,2,5.6778,5.8155,F+C2 singlet,353.85,0.0058,-0.2379
+C2Cl,C2CL,C-C-Cl,"C,C,Cl",90894-95-4,tpis91; Gurvich 1991,MRCI/Gurvich linear C2Cl,True,200.0,6000.0,63,2,4.2485,4.3536,Cl+C2 singlet,534.08,0.006,-0.1729
+B2H,B2H,B-B-H,"B,B,H",12505-79-2,g 4/00; Adams & Page 1989 / Yu-Bauer 1998,CCSD(T) linear B2H,True,200.0,6000.0,63,2,2.2045,2.3369,B+BH,796.27,0.0072,1.8041
+AlC2,ALC2,Al-C-C,"Al,C,C",37297-57-7,tpis96; Gurvich 1996,Gurvich linear AlC2,True,200.0,6000.0,63,2,4.96,5.031,Al+C2 singlet,675.61,0.0038,-0.7166
+PClF,PCLF,Cl-P-F,"Cl,F,P",195069-33-1,T 9/16; Burcat G3B3,B3LYP/G3B3 PClF,True,200.0,6000.0,63,2,3.5187,3.5668,Cl+PF,-269.3,0.0061,0.1425
+P2H,P2H radical,H-P-P,"H,P,P",87454-24-8,T 8/16; Burcat G3B3,CCSD(T)/B3LYP P2H,True,200.0,6000.0,63,2,1.3854,1.5575,H+P2,223.87,0.0056,-0.1315
+AlBr2,ALBr2,Br-Al-Br,"Al,Br,Br",136684-48-5,tpis96; Gurvich 1996,Gurvich/IR AlBr2,True,200.0,6000.0,63,2,2.7413,2.7764,Br+ALBr,-140.66,0.004,-1.3651
+GeBr2,GeBr2,Br-Ge-Br,"Br,Br,Ge",24415-00-7,Rus 91; Gurvich 1991,Gurvich/CCSD(T) GeBr2,False,200.0,6000.0,63,1,3.1969,3.2193,Br+GeBr,-60.96,0.0023,-0.106
+CI2,CI2,I-C-I,"C,I,I",4371-79-3,tpis91; Gurvich 1991,CCSD(T)/Gurvich CI2,True,200.0,5000.0,53,1,2.1343,2.1727,I+CI,468.39,0.0054,0.241

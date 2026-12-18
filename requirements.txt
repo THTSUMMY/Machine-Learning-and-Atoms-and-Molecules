@@ -1,0 +1,29 @@
+﻿# 气相三原子分子热化学 Δ-学习评估基准 —— 锁定运行依赖
+# 实测环境：Python 3.14.7（Windows 64-bit CPU），与 environment.txt 严格一致
+#
+# 安装：
+#     python -m venv .venv
+#     .venv\Scripts\activate
+#     pip install -r requirements.txt
+#     # 若需运行 MT-TCNN（Hammad 风格多输出热力学一致网络），另从 PyTorch 官方索引安装：
+#     # pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+pillow==12.3.0
+tqdm==4.70.1
+threadpoolctl==3.8.0
+
+# 可解释性与测试依赖
+shap==0.52.0
+slicer==0.0.8
+numba==0.68.1
+llvmlite==0.50.0
+sympy==1.14.0
+pytest==9.2.0

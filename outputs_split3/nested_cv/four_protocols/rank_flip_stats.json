@@ -1,0 +1,82 @@
+{
+  "spearman_rank_rho": 0.5142857142857143,
+  "spearman_rank_p": 0.005113668076634467,
+  "top1_winner_flips": 3,
+  "total_targets": 7,
+  "mean_rank_random": {
+    "gradient_boosting": 2.5714285714285716,
+    "neural_network": 3.5714285714285716,
+    "random_forest": 1.7142857142857142,
+    "xgboost": 2.142857142857143
+  },
+  "mean_rank_nested": {
+    "gradient_boosting": 2.0,
+    "neural_network": 4.0,
+    "random_forest": 2.4285714285714284,
+    "xgboost": 1.5714285714285714
+  },
+  "protocol_pairs": {
+    "Random82_5rep vs Nested_5rep": {
+      "spearman_rho": 0.5142857142857143,
+      "spearman_p": 0.005113668076634467
+    },
+    "Random82_5rep vs TempStrict_5seed": {
+      "spearman_rho": -0.028571428571428574,
+      "spearman_p": 0.8852461643154181
+    },
+    "Nested_5rep vs TempStrict_5seed": {
+      "spearman_rho": -0.05714285714285715,
+      "spearman_p": 0.7727177776637697
+    },
+    "TempStrict_5seed vs TempRefit_5seed": {
+      "spearman_rho": 0.5142857142857143,
+      "spearman_p": 0.005113668076634467
+    }
+  },
+  "spearman_bootstrap_ci": [
+    {
+      "pair": "Random82_5rep vs Nested_5x5",
+      "protocol_a": "Random82_5rep",
+      "protocol_b": "Nested_5x5",
+      "spearman_rho": 0.5142857142857143,
+      "spearman_p": 0.005113668076634467,
+      "ci_lo": 0.31428571428571433,
+      "ci_hi": 0.6857142857142857,
+      "n_cells": 28,
+      "n_boot": 1000
+    },
+    {
+      "pair": "Random82_5rep vs TempStrict_5seed",
+      "protocol_a": "Random82_5rep",
+      "protocol_b": "TempStrict_5seed",
+      "spearman_rho": -0.028571428571428574,
+      "spearman_p": 0.8852461643154181,
+      "ci_lo": -0.2285714285714286,
+      "ci_hi": 0.08571428571428572,
+      "n_cells": 28,
+      "n_boot": 1000
+    },
+    {
+      "pair": "Nested_5x5 vs TempStrict_5seed",
+      "protocol_a": "Nested_5x5",
+      "protocol_b": "TempStrict_5seed",
+      "spearman_rho": -0.05714285714285715,
+      "spearman_p": 0.7727177776637697,
+      "ci_lo": -0.28571428571428575,
+      "ci_hi": 0.1721428571428565,
+      "n_cells": 28,
+      "n_boot": 1000
+    },
+    {
+      "pair": "TempStrict_5seed vs TempRefit_5seed",
+      "protocol_a": "TempStrict_5seed",
+      "protocol_b": "TempRefit_5seed",
+      "spearman_rho": 0.5142857142857143,
+      "spearman_p": 0.005113668076634467,
+      "ci_lo": 0.34285714285714286,
+      "ci_hi": 0.6285714285714287,
+      "n_cells": 28,
+      "n_boot": 1000
+    }
+  ]
+}

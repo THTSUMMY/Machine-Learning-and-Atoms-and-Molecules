@@ -1,0 +1,28 @@
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.vscode/
+
+# Scratch, reference dumps, and release zips
+_scratch/
+_ref_txt/
+release/*
+!release/README_release.md
+
+# Large binary models, figures, and >5MB prediction dumps
+*.joblib
+*.pdf
+*.png
+*.npz
+outputs/predictions/predictions_curve_all.csv
+outputs/predictions/predictions_full_table.csv
+outputs_group/predictions/predictions_curve_group.csv
+outputs_group/predictions/predictions_group_oof.csv
+outputs_split3/baselines/metrics/predictions_baselines_temperature3.csv
+outputs_split3/external_validation/burcat40_predictions_g0par.csv
+outputs_split3/nested_cv/nested_cv_oof_predictions.csv
+outputs_split3/predictions/predictions_temperature3_val.csv
+outputs_split3/public_benchmarks/public_methods/public_methods_oof_predictions.csv
+outputs_split3/repeat/temperature3/predictions/repeat_test_predictions.csv

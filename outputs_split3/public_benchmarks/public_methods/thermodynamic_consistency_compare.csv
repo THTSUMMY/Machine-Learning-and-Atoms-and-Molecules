@@ -1,0 +1,3 @@
+﻿method,phi_closure_rmse,phi_closure_mae,phi_closure_max
+MT-TCNN (Hammad-style),1.1659701506363365,0.3475877007230385,42.6649173498154
+Δ-ML XGB (independent),0.8645599634987251,0.5952992077783463,15.031300147374452

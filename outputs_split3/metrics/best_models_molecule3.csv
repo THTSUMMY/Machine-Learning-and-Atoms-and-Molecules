@@ -1,0 +1,8 @@
+﻿target,model,protocol,selection,val_r2,r2,rmse,path
+Cp,neural_network,molecule3,val_rmse,0.9197328174960251,0.9334056991162596,1.6677879008362806,molecule3\model_Cp_neural_network.joblib
+S,random_forest,molecule3,val_rmse,0.9796101259266098,0.9947736531964212,5.249934730072392,molecule3\model_S_random_forest.joblib
+-[G-H(Tr)]/T,xgboost,molecule3,val_rmse,0.97239334739047,0.9907305855789068,5.594170590363932,molecule3\model_Phi_xgboost.joblib
+H-H(Tr),neural_network,molecule3,val_rmse,0.9990507173414335,0.9993020780929401,2.8434577050726855,molecule3\model_dH_neural_network.joblib
+fH,xgboost,molecule3,val_rmse,0.8113364338048832,0.8341338511432024,137.81605529082523,molecule3\model_fH_xgboost.joblib
+fG,xgboost,molecule3,val_rmse,0.7999622425975514,0.810412759139797,110.90987770221135,molecule3\model_fG_xgboost.joblib
+logKf,xgboost,molecule3,val_rmse,0.892733534731032,0.7691411191318324,13.269761949154303,molecule3\model_logKf_xgboost.joblib

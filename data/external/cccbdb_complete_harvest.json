@@ -1,0 +1,774 @@
+[
+  {
+    "burcat_name": "ALBr2",
+    "stoich": "Al,Br,Br",
+    "hill": "AlBr2",
+    "cas": "136684-48-5",
+    "found": true,
+    "lookup_via": "cas:136684485",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": {
+      "method_id": "12",
+      "basis_id": "19",
+      "header": "Geometry for (Formaldehyde) 1 A 1 C2V",
+      "xyz": [],
+      "angles": [
+        [
+          "O1",
+          "C2",
+          "H3",
+          "122.213"
+        ],
+        [
+          "O1",
+          "C2",
+          "H4",
+          "122.213"
+        ],
+        [
+          "H3",
+          "C2",
+          "H4",
+          "115.574"
+        ]
+      ]
+    }
+  },
+  {
+    "burcat_name": "ALC2",
+    "stoich": "Al,C,C",
+    "hill": "C2Al",
+    "cas": "37297-57-7",
+    "found": true,
+    "lookup_via": "cas:37297577",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": {
+      "method_id": "12",
+      "basis_id": "19",
+      "header": "Geometry for (Formaldehyde) 1 A 1 C2V",
+      "xyz": [],
+      "angles": [
+        [
+          "O1",
+          "C2",
+          "H3",
+          "122.213"
+        ],
+        [
+          "O1",
+          "C2",
+          "H4",
+          "122.213"
+        ],
+        [
+          "H3",
+          "C2",
+          "H4",
+          "115.574"
+        ]
+      ]
+    }
+  },
+  {
+    "burcat_name": "ALH2",
+    "stoich": "Al,H,H",
+    "hill": "AlH2",
+    "cas": "14457-65-9",
+    "found": true,
+    "lookup_via": "cas:14457659",
+    "exp_title": "Experimental data for AlH 2 (aluminum dihydride)",
+    "exp_xyz": [
+      {
+        "atom": "Al",
+        "label": "Al1",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "atom": "H",
+        "label": "H2",
+        "x": 0.0,
+        "y": 1.37,
+        "z": 0.807
+      },
+      {
+        "atom": "H",
+        "label": "H3",
+        "x": 0.0,
+        "y": -1.37,
+        "z": 0.807
+      }
+    ],
+    "exp_freqs": [
+      {
+        "mode": 1,
+        "sym": "A1",
+        "cm1": 1770.0,
+        "desc": ""
+      },
+      {
+        "mode": 2,
+        "sym": "A1",
+        "cm1": 760.0,
+        "desc": ""
+      },
+      {
+        "mode": 3,
+        "sym": "B2",
+        "cm1": 1807.0,
+        "desc": ""
+      }
+    ],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": {
+      "method_id": "12",
+      "basis_id": "6",
+      "header": "Geometry for (aluminum dihydride) 2 A 1 C2V",
+      "xyz": [
+        {
+          "atom": "Al",
+          "label": "Al1",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.1091
+        },
+        {
+          "atom": "H",
+          "label": "H2",
+          "x": 0.0,
+          "y": 1.3747,
+          "z": -0.7093
+        },
+        {
+          "atom": "H",
+          "label": "H3",
+          "x": 0.0,
+          "y": -1.3747,
+          "z": -0.7093
+        }
+      ],
+      "angles": [
+        [
+          "H2",
+          "Al1",
+          "H3",
+          "118.466"
+        ]
+      ]
+    }
+  },
+  {
+    "burcat_name": "AlB2",
+    "stoich": "Al,B,B",
+    "hill": "AlB2",
+    "cas": "12041-50-8",
+    "found": true,
+    "lookup_via": "cas:12041508",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": {
+      "method_id": "12",
+      "basis_id": "19",
+      "header": "Geometry for (Formaldehyde) 1 A 1 C2V",
+      "xyz": [],
+      "angles": [
+        [
+          "O1",
+          "C2",
+          "H3",
+          "122.213"
+        ],
+        [
+          "O1",
+          "C2",
+          "H4",
+          "122.213"
+        ],
+        [
+          "H3",
+          "C2",
+          "H4",
+          "115.574"
+        ]
+      ]
+    }
+  },
+  {
+    "burcat_name": "B2H",
+    "stoich": "B,B,H",
+    "hill": "B2H",
+    "cas": "12505-79-2",
+    "found": true,
+    "lookup_via": "cas:12505792",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": {
+      "method_id": "12",
+      "basis_id": "19",
+      "header": "Geometry for (Formaldehyde) 1 A 1 C2V",
+      "xyz": [],
+      "angles": [
+        [
+          "O1",
+          "C2",
+          "H3",
+          "122.213"
+        ],
+        [
+          "O1",
+          "C2",
+          "H4",
+          "122.213"
+        ],
+        [
+          "H3",
+          "C2",
+          "H4",
+          "115.574"
+        ]
+      ]
+    }
+  },
+  {
+    "burcat_name": "BiCl2",
+    "stoich": "Bi,Cl,Cl",
+    "hill": "BiCl2",
+    "cas": "",
+    "found": false,
+    "lookup_via": "",
+    "formula_candidates": []
+  },
+  {
+    "burcat_name": "BiF2",
+    "stoich": "Bi,F,F",
+    "hill": "BiF2",
+    "cas": "15978-96-8",
+    "found": true,
+    "lookup_via": "cas:15978968",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": null
+  },
+  {
+    "burcat_name": "Br2S",
+    "stoich": "Br,Br,S",
+    "hill": "Br2S",
+    "cas": "10031-22-8",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "BrBrO",
+    "stoich": "Br,Br,O",
+    "hill": "Br2O",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "BrO2 OBrO",
+    "stoich": "Br,O,O",
+    "hill": "BrO2",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "BrOBr",
+    "stoich": "Br,Br,O",
+    "hill": "Br2O",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "BrOO BrOO",
+    "stoich": "Br,O,O",
+    "hill": "BrO2",
+    "cas": "67177-47-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "C2BR",
+    "stoich": "Br,C,C",
+    "hill": "C2Br",
+    "cas": "749252-44-6",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "C2CL",
+    "stoich": "C,C,Cl",
+    "hill": "C2Cl",
+    "cas": "90894-95-4",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "C2F",
+    "stoich": "C,C,F",
+    "hill": "C2F",
+    "cas": "22533-50-2",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "C2N   N(CC) cy",
+    "stoich": "C,C,N",
+    "hill": "C2N",
+    "cas": "439586-06-8",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "C2O    CCO",
+    "stoich": "C,C,O",
+    "hill": "C2O",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "C3 singlet",
+    "stoich": "C,C,C",
+    "hill": "C3",
+    "cas": "12075-35-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CBr2  RADICAL",
+    "stoich": "Br,Br,C",
+    "hill": "CBr2",
+    "cas": "4371-77-1",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CCN  Radical",
+    "stoich": "C,C,N",
+    "hill": "C2N",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CCO  singlet",
+    "stoich": "C,C,O",
+    "hill": "C2O",
+    "cas": "12074-23-1",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CFCL",
+    "stoich": "C,Cl,F",
+    "hill": "CClF",
+    "cas": "1691-88-9",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CHBR",
+    "stoich": "Br,C,H",
+    "hill": "CHBr",
+    "cas": "17141-28-5",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CI2",
+    "stoich": "C,I,I",
+    "hill": "CI2",
+    "cas": "4371-79-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CNC  Radical",
+    "stoich": "C,C,N",
+    "hill": "C2N",
+    "cas": "53590-27-5",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "COC singlet",
+    "stoich": "C,C,O",
+    "hill": "C2O",
+    "cas": "1031883-92-7",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "CrCl2",
+    "stoich": "Cl,Cl,Cr",
+    "hill": "Cl2Cr",
+    "cas": "12715-99-0",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "FeO2  average OF",
+    "stoich": "Fe,O,O",
+    "hill": "FeO2",
+    "cas": "12411-15-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "GeBr2",
+    "stoich": "Br,Br,Ge",
+    "hill": "Br2Ge",
+    "cas": "24415-00-7",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "GeCL2    triplet",
+    "stoich": "Cl,Cl,Ge",
+    "hill": "Cl2Ge",
+    "cas": "158965-68-5",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "GeCl2    singlet",
+    "stoich": "Cl,Cl,Ge",
+    "hill": "Cl2Ge",
+    "cas": "10060-11-4",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "GeS2 linear   HF",
+    "stoich": "Ge,S,S",
+    "hill": "GeS2",
+    "cas": "12025-34-5",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "HCS Radical G3B3",
+    "stoich": "C,H,S",
+    "hill": "CHS",
+    "cas": "36058-28-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "HOBr Hypobromous",
+    "stoich": "Br,H,O",
+    "hill": "BrHO",
+    "cas": "13517-11-8",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "HOI Hypoiodous a",
+    "stoich": "H,I,O",
+    "hill": "HIO",
+    "cas": "14332-21-9",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "HPO",
+    "stoich": "H,O,P",
+    "hill": "HOP",
+    "cas": "13817-06-6",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "HS2  RRHO",
+    "stoich": "H,S,S",
+    "hill": "HS2",
+    "cas": "14541-24-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "HSO  HS=O",
+    "stoich": "H,O,S",
+    "hill": "HOS",
+    "cas": "62470-71-7",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "Hydrothiosulfeno",
+    "stoich": "H,S,S",
+    "hill": "HS2",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "K2O",
+    "stoich": "K,K,O",
+    "hill": "K2O",
+    "cas": "12136-45-7",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "KrF2",
+    "stoich": "F,F,Kr",
+    "hill": "F2Kr",
+    "cas": "13773-81-4",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "MgB2  MgDiboride",
+    "stoich": "B,B,Mg",
+    "hill": "B2Mg",
+    "cas": "12007-25-9",
+    "found": true,
+    "lookup_via": "cas:12007259",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": null
+  },
+  {
+    "burcat_name": "N2H",
+    "stoich": "H,N,N",
+    "hill": "HN2",
+    "cas": "36882-13-0",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "NHF",
+    "stoich": "F,H,N",
+    "hill": "FHN",
+    "cas": "13824-71-0",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "Na2O",
+    "stoich": "Na,Na,O",
+    "hill": "Na2O",
+    "cas": "1313-59-3",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "P2H radical",
+    "stoich": "H,P,P",
+    "hill": "HP2",
+    "cas": "87454-24-8",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "P3",
+    "stoich": "P,P,P",
+    "hill": "P3",
+    "cas": "55030-78-9",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "PCLF",
+    "stoich": "Cl,F,P",
+    "hill": "ClFP",
+    "cas": "195069-33-1",
+    "found": true,
+    "lookup_via": "cas:195069331",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": null
+  },
+  {
+    "burcat_name": "PCl2 radical",
+    "stoich": "Cl,Cl,P",
+    "hill": "Cl2P",
+    "cas": "20762-58-7",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "POCL  CLP=O",
+    "stoich": "Cl,O,P",
+    "hill": "ClOP",
+    "cas": "21295-50-1",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "PbO2",
+    "stoich": "O,O,Pb",
+    "hill": "O2Pb",
+    "cas": "1309-60-0",
+    "found": true,
+    "lookup_via": "cas:1309600",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": null
+  },
+  {
+    "burcat_name": "PbS2",
+    "stoich": "Pb,S,S",
+    "hill": "PbS2",
+    "cas": "12137-74-5",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "PtO2 gas",
+    "stoich": "O,O,Pt",
+    "hill": "O2Pt",
+    "cas": "1314-15-4",
+    "found": true,
+    "lookup_via": "cas:1314154",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": null
+  },
+  {
+    "burcat_name": "SbCl2",
+    "stoich": "Cl,Cl,Sb",
+    "hill": "Cl2Sb",
+    "cas": "21432-78-0",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "SbOH singlet",
+    "stoich": "H,O,Sb",
+    "hill": "HOSb",
+    "cas": "888502-87-2",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "SbOH tripet",
+    "stoich": "H,O,Sb",
+    "hill": "HOSb",
+    "cas": "888502-87-2",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "SiC2",
+    "stoich": "C,C,Si",
+    "hill": "C2Si",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "SiH2 singlette",
+    "stoich": "H,H,Si",
+    "hill": "H2Si",
+    "cas": "13825-90-6",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "SiH2 triplette",
+    "stoich": "H,H,Si",
+    "hill": "H2Si",
+    "cas": "",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "ThO2  gas Thorium",
+    "stoich": "O,O,Th",
+    "hill": "O2Th",
+    "cas": "1314-20-1",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "ZnCl2",
+    "stoich": "Cl,Cl,Zn",
+    "hill": "Cl2Zn",
+    "cas": "7646-85-7",
+    "found": false,
+    "lookup_via": ""
+  },
+  {
+    "burcat_name": "ZrCl2        GAS",
+    "stoich": "Cl,Cl,Zr",
+    "hill": "Cl2Zr",
+    "cas": "13762-26-0",
+    "found": true,
+    "lookup_via": "cas:13762260",
+    "exp_title": "Experimental data for H 2 CO (Formaldehyde)",
+    "exp_xyz": [],
+    "exp_freqs": [],
+    "exp_rot": [],
+    "hf0": null,
+    "hf298": null,
+    "point_group": "",
+    "connectivity": [],
+    "calc_geom": null
+  }
+]

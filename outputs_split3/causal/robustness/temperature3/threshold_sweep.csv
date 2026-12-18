@@ -1,0 +1,10 @@
+﻿protocol,threshold,n_invariant,n_stable_proxy_not_invariant,n_clearly_noninvariant,n_undetermined,n_cells
+temperature3,0.05,0,0,142,19,161
+temperature3,0.1,1,22,111,27,161
+temperature3,0.15,23,15,101,22,161
+temperature3,0.2,32,14,93,22,161
+temperature3,0.25,34,18,86,23,161
+temperature3,0.3,36,17,79,29,161
+temperature3,0.35,37,17,72,35,161
+temperature3,0.4,38,20,67,36,161
+temperature3,0.5,42,20,62,37,161

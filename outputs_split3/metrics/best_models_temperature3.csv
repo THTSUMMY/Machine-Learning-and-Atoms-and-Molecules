@@ -1,0 +1,8 @@
+﻿target,model,protocol,selection,val_r2,r2,rmse,path
+Cp,xgboost,temperature3,val_rmse,0.8728648246832331,0.9769200795109637,0.6040937219797057,temperature3\model_Cp_xgboost.joblib
+S,xgboost,temperature3,val_rmse,0.9996716927209959,0.9998929794025939,0.4803830972237838,temperature3\model_S_xgboost.joblib
+-[G-H(Tr)]/T,xgboost,temperature3,val_rmse,0.9999026242567057,0.9999703747900768,0.24486988506974233,temperature3\model_Phi_xgboost.joblib
+H-H(Tr),neural_network,temperature3,val_rmse,0.9956261277439015,0.994198119905775,1.9437981904217665,temperature3\model_dH_neural_network.joblib
+fH,neural_network,temperature3,val_rmse,0.807689236238824,0.8871013111673035,132.9836498500441,temperature3\model_fH_neural_network.joblib
+fG,neural_network,temperature3,val_rmse,0.9477647961710808,0.9767906307367877,39.71784326658996,temperature3\model_fG_neural_network.joblib
+logKf,neural_network,temperature3,val_rmse,0.7195415278878581,-0.3966977275005539,2.936406927499306,temperature3\model_logKf_neural_network.joblib

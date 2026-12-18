@@ -1,0 +1,24 @@
+﻿protocol,target,feature,kind,structural_active,probe_rel_change,valid_for_rank,delta_safe,note
+molecule3,Cp,De/eV,continuous,False,0.0,False,0.05,
+molecule3,Cp,D0/eV,continuous,False,0.0,False,0.05,
+molecule3,Cp,Ves/cm^-1,continuous,True,0.001174196169690353,True,0.05,
+molecule3,Cp,Vea/cm^-1,continuous,True,0.0010927819394893547,True,0.05,
+molecule3,Cp,Veb/cm^-1,continuous,True,0.003027154746870231,True,0.05,
+molecule3,Cp,Be_A,continuous,False,0.0,False,0.05,
+molecule3,Cp,Be_B,continuous,False,0.0,False,0.05,
+molecule3,Cp,Be_C,continuous,False,0.0,False,0.05,
+molecule3,Cp,re1/ Å,continuous,False,0.0,False,0.05,
+molecule3,Cp,re2/ Å,continuous,False,0.0,False,0.05,
+molecule3,Cp,angle,continuous,False,0.0,False,0.05,
+molecule3,Cp,M,continuous,False,0.0,False,0.05,
+molecule3,Cp,EleX,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,number1,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,number2,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,number3,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,M1,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,M2,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,M3,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,Ele1,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,Ele2,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,Ele3,discrete,False,,False,0.0,离散列：只允许换元素/同位素式 do，不做百分比缩放
+molecule3,Cp,T/K,continuous,True,0.0035703666824470834,True,0.05,
