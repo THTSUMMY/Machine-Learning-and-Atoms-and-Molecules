@@ -4,7 +4,7 @@
 
 注意：
   - 严格解决 N5 伪重复问题：温区外推划分（T<3000 / 3000-5000 / >=5000 K）固定，
-    5 种子仅改变随机初始化（± SD 为 0），不代表抽样不确定性。
+    5 种子仅改变随机初始化，不代表抽样不确定性。
   - 在测试集（T >= 5000 K，全部 159 个分子）上以整分子为聚类块做 B=1000 次聚类 bootstrap，
     报告温区严格口径与重拟合口径的 RMSE [95% CI]，以及四协议跨协议排秩 Spearman ρ [95% CI]。
 """
@@ -56,6 +56,11 @@ def _load_canon_params() -> dict[tuple[str, str], dict]:
     return out
 
 
+def _mean_repeat_rmse(ss, counts):
+    """Pool squared errors across sampled molecules within each repeat, then average RMSE."""
+    return np.sqrt(ss.sum(axis=0) / counts.sum(axis=0)).mean(axis=0)
+
+
 def compute_temp_cluster_ci_and_spearman(n_boot: int = 1000, seed: int = 42) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = pd.read_csv(C.CLEAN_CSV, encoding="utf-8-sig")
     if "phi_rrho" not in df.columns or "H_rrho" not in df.columns:
@@ -80,6 +85,7 @@ def compute_temp_cluster_ci_and_spearman(n_boot: int = 1000, seed: int = 42) -> 
 
     # Store per-row test predictions averaged over 5 seeds for cluster bootstrap & Spearman CI
     # Dict key: (regime, target, model) -> DataFrame(molecule, y_true, y_pred)
+    rank_errors = {}
     temp_preds: dict[tuple[str, str, str], pd.DataFrame] = {}
     ci_rows = []
 
@@ -108,7 +114,10 @@ def compute_temp_cluster_ci_and_spearman(n_boot: int = 1000, seed: int = 42) -> 
                 preds_rf_seeds.append(p_rf)
 
             for reg, p_list in (("strict_lt3000K", preds_nr_seeds), ("refit_lt5000K", preds_rf_seeds)):
-                p_mean = np.mean(np.vstack(p_list), axis=0)
+                # RMSE intervals use the ensemble. Rank intervals average seed-level RMSEs.
+                stacked = np.vstack(p_list)
+                rank_errors[(reg, tgt, mod)] = (stacked - y[te_a]) ** 2
+                p_mean = stacked.mean(axis=0)
                 pdf = pd.DataFrame({
                     "molecule": mols_all[te_a],
                     "T/K": temps_all[te_a],
@@ -142,48 +151,36 @@ def compute_temp_cluster_ci_and_spearman(n_boot: int = 1000, seed: int = 42) -> 
     ci_df = pd.DataFrame(ci_rows)
     ci_df.to_csv(FOUR_DIR / "temp_159mol_bootstrap_ci.csv", index=False, encoding="utf-8-sig")
 
-    # ---- Compute 159-molecule cluster bootstrap 95% CI on cross-protocol Spearman rho (28 cells)
+    # Preserve repeat/seed identity when resampling molecules for rank intervals.
     oof = pd.read_csv(OUT / "nested_cv_oof_predictions.csv",
-                      usecols=["target", "model", "molecule", "residual"])
-    oof = oof[oof["model"].isin(MODELS)].copy()
-    oof["sq_err"] = oof["residual"] ** 2
-    ncv_mol_stats = oof.groupby(["molecule", "target", "model"], as_index=False).agg(
-        ss=("sq_err", "sum"), n=("sq_err", "count")
-    )
+                      usecols=["repeat", "target", "model", "molecule", "residual"])
+    oof = oof[oof["model"].isin(MODELS)]
+    mols = np.sort(df["molecule"].unique())
+    n_mols = len(mols)
+    keys = ["molecule", "repeat", "target", "model"]
+    grid = pd.MultiIndex.from_product([mols, range(5), TARGETS, MODELS], names=keys)
+    stats = (oof.assign(sq=oof.residual ** 2).groupby(keys)["sq"]
+             .agg(["sum", "count"]).reindex(grid))
+    if stats.isna().any().any() or (stats["count"] == 0).any():
+        raise ValueError("Incomplete per-molecule nested CV predictions")
+    shape = (n_mols, 5, len(TARGETS), len(MODELS))
+    ss_ncv = stats["sum"].to_numpy().reshape(shape)
+    cnt_ncv = stats["count"].to_numpy().reshape(shape)
 
-    uniq_mols = np.sort(df["molecule"].unique())
-    n_mols = len(uniq_mols)
-    mol_to_id = {m: i for i, m in enumerate(uniq_mols)}
-
-    # Build molecule-indexed tensors (n_mols, 7, 4) of (sum_sq, count) for Nested, TempStrict, TempRefit
-    def _build_tensor(mol_ss_df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-        ss = np.zeros((n_mols, len(TARGETS), len(MODELS)), dtype=float)
-        cnt = np.zeros((n_mols, len(TARGETS), len(MODELS)), dtype=float)
-        t_idx = {t: i for i, t in enumerate(TARGETS)}
-        m_idx = {m: i for i, m in enumerate(MODELS)}
-        for r in mol_ss_df.itertuples(index=False):
-            if r.target in t_idx and r.model in m_idx and r.molecule in mol_to_id:
-                mi, ti, ki = mol_to_id[r.molecule], t_idx[r.target], m_idx[r.model]
-                ss[mi, ti, ki] += float(r.ss)
-                cnt[mi, ti, ki] += float(r.n)
+    def temp_stats(regime):
+        ss = np.empty(shape)
+        cnt = np.empty(shape)
+        for ti, tgt in enumerate(TARGETS):
+            for ki, mod in enumerate(MODELS):
+                key = (regime, tgt, mod)
+                errors = pd.DataFrame(rank_errors[key].T, index=temp_preds[key]["molecule"])
+                groups = errors.groupby(level=0)
+                ss[:, :, ti, ki] = groups.sum().loc[mols].to_numpy()
+                cnt[:, :, ti, ki] = groups.count().loc[mols].to_numpy()
         return ss, cnt
 
-    ss_ncv, cnt_ncv = _build_tensor(ncv_mol_stats)
-
-    def _build_temp_tensor(reg: str) -> tuple[np.ndarray, np.ndarray]:
-        rows_t = []
-        for tgt in TARGETS:
-            for mod in MODELS:
-                g = temp_preds[(reg, tgt, mod)].groupby("molecule", as_index=False).agg(
-                    ss=("sq_err", "sum"), n=("sq_err", "count")
-                )
-                g["target"] = tgt
-                g["model"] = mod
-                rows_t.append(g)
-        return _build_tensor(pd.concat(rows_t, ignore_index=True))
-
-    ss_ts, cnt_ts = _build_temp_tensor("strict_lt3000K")
-    ss_tr, cnt_tr = _build_temp_tensor("refit_lt5000K")
+    ss_ts, cnt_ts = temp_stats("strict_lt3000K")
+    ss_tr, cnt_tr = temp_stats("refit_lt5000K")
 
     # Random 8:2 rank tensor per repeat (5, 7, 4) -> observed mean RMSE across 5 repeats
     r82 = pd.read_csv(FOUR_DIR / "random82_repeated.csv")
@@ -202,28 +199,11 @@ def compute_temp_cluster_ci_and_spearman(n_boot: int = 1000, seed: int = 42) -> 
             rk[ti] = rankdata(rmse_mat[ti], method="average")
         return rk.ravel()
 
-    # Observed Spearman using matched protocol RMSEs (note: round2_recompute uses mean RMSE across folds/repeats)
-    obs_rmse_ncv = np.sqrt(ss_ncv.sum(axis=0) / np.maximum(cnt_ncv.sum(axis=0), 1))
-    obs_rmse_ts = np.sqrt(ss_ts.sum(axis=0) / np.maximum(cnt_ts.sum(axis=0), 1))
-    obs_rmse_tr = np.sqrt(ss_tr.sum(axis=0) / np.maximum(cnt_tr.sum(axis=0), 1))
-
-    # For strict consistency with round2_recompute (5-rep/5-seed mean ranks): use nested_cv_summary rep_mean and tdr mean
-    ncv_sum = pd.read_csv(OUT / "nested_cv_summary.csv")
-    ncv_m = ncv_sum[ncv_sum["model"].isin(MODELS)]
-    obs_rmse_ncv_rep = np.zeros((len(TARGETS), len(MODELS)))
-    obs_rmse_ts_5s = np.zeros((len(TARGETS), len(MODELS)))
-    obs_rmse_tr_5s = np.zeros((len(TARGETS), len(MODELS)))
-    for ti, tgt in enumerate(TARGETS):
-        for ki, mod in enumerate(MODELS):
-            obs_rmse_ncv_rep[ti, ki] = float(ncv_m[(ncv_m["target"] == tgt) & (ncv_m["model"] == mod)]["rmse_rep_mean"].iloc[0])
-            obs_rmse_ts_5s[ti, ki] = float(tdr[(tdr["regime"] == "strict_lt3000K") & (tdr["target"] == tgt) & (tdr["model"] == mod)]["rmse"].mean())
-            obs_rmse_tr_5s[ti, ki] = float(tdr[(tdr["regime"] == "refit_lt5000K") & (tdr["target"] == tgt) & (tdr["model"] == mod)]["rmse"].mean())
-
     obs_rk = {
         "Random82_5rep": _ranks_28(r82_obs_rmse),
-        "Nested_5x5": _ranks_28(obs_rmse_ncv_rep),
-        "TempStrict_5seed": _ranks_28(obs_rmse_ts_5s),
-        "TempRefit_5seed": _ranks_28(obs_rmse_tr_5s),
+        "Nested_5x5": _ranks_28(_mean_repeat_rmse(ss_ncv, cnt_ncv)),
+        "TempStrict_5seed": _ranks_28(_mean_repeat_rmse(ss_ts, cnt_ts)),
+        "TempRefit_5seed": _ranks_28(_mean_repeat_rmse(ss_tr, cnt_tr)),
     }
 
     rng = np.random.default_rng(seed)
@@ -238,9 +218,9 @@ def compute_temp_cluster_ci_and_spearman(n_boot: int = 1000, seed: int = 42) -> 
         m_draw = rng.integers(0, n_mols, size=n_mols)
         rep_draw = rng.integers(0, 5, size=5)
         b_r82 = _ranks_28(r82_rmse_rep[rep_draw].mean(axis=0))
-        b_ncv = _ranks_28(np.sqrt(ss_ncv[m_draw].sum(axis=0) / np.maximum(cnt_ncv[m_draw].sum(axis=0), 1)))
-        b_ts = _ranks_28(np.sqrt(ss_ts[m_draw].sum(axis=0) / np.maximum(cnt_ts[m_draw].sum(axis=0), 1)))
-        b_tr = _ranks_28(np.sqrt(ss_tr[m_draw].sum(axis=0) / np.maximum(cnt_tr[m_draw].sum(axis=0), 1)))
+        b_ncv = _ranks_28(_mean_repeat_rmse(ss_ncv[m_draw], cnt_ncv[m_draw]))
+        b_ts = _ranks_28(_mean_repeat_rmse(ss_ts[m_draw], cnt_ts[m_draw]))
+        b_tr = _ranks_28(_mean_repeat_rmse(ss_tr[m_draw], cnt_tr[m_draw]))
         b_map = {
             "Random82_5rep": b_r82,
             "Nested_5x5": b_ncv,

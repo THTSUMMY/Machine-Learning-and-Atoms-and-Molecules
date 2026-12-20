@@ -189,7 +189,7 @@ def make_fig01_workflow_panorama(out_dirs: list[Path]) -> None:
     ax.text(5.60, 1.58, "统计严谨性与方法学对标基准（RQ1–RQ3 全链路贯穿）",
             ha="center", va="top", fontsize=9.2, fontweight="bold", color="#334155")
     ax.text(0.32, 1.24,
-            "• 统计独立性 (N5/N6)：全部误差 CI 采用整分子聚类 Bootstrap (B=1000)；159 分子块置换检验 (10,000 次) 避免 64× 行级伪重复。\n"
+            "• 统计独立性 (N5/N6)：温区误差 CI 按分子 Bootstrap (B=1000)，放大倍数用正态近似；159 分子块置换检验 (10,000 次) 避免 64× 行级伪重复。\n"
             "• 同口径对标 (N8/N10)：3×5 折交叉验证比较 3 物理基线 + 2 经典热化学 + 2×2 析因 (23D/34D × Ridge/XGB) + MT-TCNN/Stacking；CN2 5 轮去重。\n"
             "• 跨库配方分层与移植性 (N3)：按 G3B3/近纯 RRHO vs 含修正分层区分“族内记忆”与“两库配方差异”；183 双原子同源表复核移入 SI。",
             ha="left", va="top", fontsize=7.8, color="#1E293B", linespacing=1.42)
@@ -466,7 +466,7 @@ def make_fig03_rq1_protocols_perm(out_dirs: list[Path]) -> None:
     ax4.set_yticklabels([f"{r['model_a']} − {r['model_b']}" for _, r in p5_sub.iterrows()], fontsize=8.4)
     ax4.set_xlim(-0.46, 0.86)
     ax4.set_xlabel(r"159 分子块平均名次差 $\Delta\bar{R}$ [95% CI]（负=前者优）")
-    ax4.set_title(f"(d) 159 分子块置换检验（全局 p={p_omni:.4f}，两两 Holm 均边缘/不显著）", loc="left", fontweight="bold")
+    ax4.set_title(f"(d) 159 分子块置换检验（全局 p={p_omni:.4f}，两两 Holm 校正均不显著）", loc="left", fontweight="bold")
     clean_ax(ax4, "x")
 
     save_both(fig, "fig03_rq1_protocols_perm", out_dirs)
@@ -589,7 +589,7 @@ def make_fig05_rq3_burcat_stratified(out_dirs: list[Path]) -> None:
     (ax1, ax2), (ax3, ax4) = axes
 
     # (a) ★1 Burcat-40 stratified Δ-ML gain % vs L0 (Pre-specified family, g0=1 vs g0_par)
-    strata_keys = ["all_40", "recipe_g3b3_9", "rrho_near_pure_lt0.25_23", "rrho_anharm_ge0.25_17", "unseen_Ge_3"]
+    strata_keys = ["all_40", "recipe_g3b3_10", "rrho_near_pure_lt0.25_23", "rrho_anharm_ge0.25_17", "unseen_Ge_3"]
     strata_lbl = ["全部 40\n分子", "G3B3 计算\n(n=10)", "近纯 RRHO\n<0.25 (23)", "含修正项\n≥0.25 (17)", "未见 Ge\n(n=3)"]
     curves = ["Cp", "S", "-[G-H(Tr)]/T", "H-H(Tr)"]
     x = np.arange(len(strata_keys))

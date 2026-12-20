@@ -48,6 +48,8 @@ def _features(df: pd.DataFrame, tr: np.ndarray):
 
 
 def _conformal_quantile(resid: np.ndarray, alpha: float) -> float:
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must lie in (0, 1)")
     r = np.abs(np.asarray(resid, float))
     r = r[np.isfinite(r)]
     n = len(r)
@@ -55,7 +57,8 @@ def _conformal_quantile(resid: np.ndarray, alpha: float) -> float:
         return float("nan")
     # split conformal 的有限样本分位：ceil((n+1)(1-alpha))/n
     k = int(np.ceil((n + 1) * (1.0 - alpha)))
-    k = min(max(k, 1), n)
+    if k > n:
+        return float("inf")
     return float(np.sort(r)[k - 1])
 
 
@@ -70,11 +73,11 @@ def _preds(protocol: str, split: str) -> pd.DataFrame:
 
 
 def _test_preds_for_conformal(protocol: str) -> tuple[pd.DataFrame, str]:
-    """优先使用无重拟合（仅训练集拟合）测试预测，保证与验证段校准同属同一模型（回应 M5）。"""
+    """使用无重拟合（仅训练集拟合）测试预测，保证与验证段校准同属同一模型（回应 M5）。"""
     nr = C.PRED_DIR_3 / f"predictions_{protocol}_test_norefit.csv"
     if nr.exists():
         return pd.read_csv(nr, encoding="utf-8-sig"), "same_train_only_model"
-    return _preds(protocol, "test"), "refit_train_val_legacy"
+    raise FileNotFoundError(f"缺少同模型校准所需的 {nr.name}，请先执行 python run_pipeline.py split3 --force")
 
 
 def _ood_table(df: pd.DataFrame, protocol: str, seed: int = C.RANDOM_STATE):
@@ -238,7 +241,7 @@ def _report(protocol, conf, ood, rej, meta) -> str:
     lines = [f"# 不确定性 + 适用域：`{protocol}`", "",
              f"- 训练 / 验证 / 测试行：{meta['n_train']} / {meta['n_val']} / "
              f"{meta['n_test']}",
-             "- conformal 校准只用验证集；OOD 的均值/协方差/kNN 只用训练集。",
+             "- 验证集兼用于选模和校准，同一分子的温度行也存在相关性。覆盖率仅作经验诊断。OOD 统计量仅用训练集拟合。",
              ""]
     if not conf.empty:
         c = conf[conf["alpha"] == 0.10]

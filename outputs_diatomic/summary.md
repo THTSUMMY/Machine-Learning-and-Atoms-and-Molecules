@@ -1,4 +1,4 @@
-> **历史对照（旧协议，非正文口径）**：本页由旧版单种子 / 4 组超参网格、16 维双原子特征脚本生成，仅用于早期可行性对照；正文 §3.5 与表 11 的双原子结果采用 `revision_diatomic_main.py` 的主协议（30 组搜索、5 种子、train+val 重拟合、训练集内中位数填补，16 维含 wexe/ae），当前汇总见 [main_protocol_summary.md](main_protocol_summary.md)。本页的 Cp R²=0.384、基线 R²=-0.229 等数字不应与正文混用。
+> **历史对照（旧协议，非正文口径）**：本页由旧版单种子 / 4 组超参网格、16 维双原子特征脚本生成，仅用于早期可行性对照；正文 §3.5 与支持信息表 S21（图 S7）的双原子结果采用 `revision_diatomic_main.py` 的主协议（30 组搜索、5 种子、train+val 重拟合、训练集内中位数填补，16 维含 wexe/ae），当前汇总见 [main_protocol_summary.md](main_protocol_summary.md)。本页的 Cp R²=0.384、基线 R²=-0.229 等数字不应与正文混用。
 
 # 双原子表可移植性检验
 

@@ -1,5 +1,7 @@
 # 五模式物理注入消融：RF / NN 两种基学习器（split3 口径）
 
+> **论文对应与口径注记**：RF 行对应正文表 4 与图 4(c)，NN 行对应支持信息表 S19。固定温区划分（`temperature3_strict3000` / `temperature3_refit5000`）下的 `± 标准差` 仅反映 5 个模型初始化种子的训练波动，不代表抽样不确定性。
+
 三协议（molecule3 / temperature3_strict3000 / temperature3_refit5000）、5 个随机种子（42–46）；表中为测试集 RMSE 的均值 ± 标准差（n=5）。
 模式：direct（直接回归）、residual（标签层残差）、lnq_head（输出层固定系数模型）、lnq_head_tuned（输出层内层验证调优系数模型）、both（双层叠加）。
 温度协议包含严格 `T<3000 K` 拟合与部署重拟合 `T<5000 K` 两种口径。

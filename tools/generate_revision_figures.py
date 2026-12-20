@@ -152,7 +152,7 @@ def make_fig01_workflow(out_dirs: list[Path]) -> None:
 
     # 两行 × 三列布局，确保嵌入正文单栏时最终字号 >= 7 pt
     boxes = [
-        # 第一行：数据 -> 物理知识注入 -> 15 方法对标
+        # 第一行：数据 -> 物理知识注入 -> 17 行方法对标
         (0.15, 2.75, 2.65, 2.05, "#EFF6FF", "#3B75AF",
          "1. 数据审计与整理",
          "• 159 个三原子分子 (10127 行)\n• 100–6000 K (含 298 K 参考)\n• 22 项光谱/组成常数 + 温度 T\n• 缺行对账、奇偶电子与物性审计"),
@@ -160,8 +160,8 @@ def make_fig01_workflow(out_dirs: list[Path]) -> None:
          "2. 物理知识注入 (Δ-ML)",
          "• 4 条曲线: 闭式 RRHO 基线\n  $C_p, S^\\circ, \\Phi, \\Delta H \\to b+g$\n• 3 项生成量: 直接回归对照\n• 奇偶 $g_0$ 修正与五模式消融"),
         (6.20, 2.75, 2.65, 2.05, "#FFF7ED", "#E76F51",
-         "3. 15 行方法同划分对标",
-         "• 3 物理基线 + 2 经典热化学\n• 4 经典回归 (岭/套索/核岭/高斯)\n• 2 文献复现架构 (多输出/堆叠)\n• 4 类本文 Δ-ML (固定参考超参)"),
+         "3. 17 行方法同划分对标",
+         "• 3 物理基线 + 2 经典热化学\n• 5 经典回归 (含 23D/34D 岭回归)\n• 2 文献复现架构 (多输出/堆叠)\n• 5 类 Δ-ML (含 34D/21D 析因)"),
         # 第二行：四类评估协议 -> 分子块统计与适用域诊断 -> 同源复核与跨库外部验证
         (0.15, 0.25, 2.65, 2.05, "#F5F3FF", "#7B68A6",
          "4. 四类评估协议（三套外推）",
@@ -876,7 +876,7 @@ def make_fig10_uq_complete(out_dirs: list[Path]) -> None:
 # ------------------------------------------------------------------ 图 11 (M11): 多种子注入消融 + 伪偏移实证
 def make_fig11_injection_pseudo_offset(out_dirs: list[Path]) -> None:
     inj_dir = C.OUT_SPLIT3 / "ablation_injection"
-    # 正文表 8 与支持信息表 S12 同出多基学习器 5 种子实验；图 6(a)
+    # 正文表 4 与支持信息表 S19 同出多基学习器 5 种子实验；图 4(c)/(d) 与 SI 对比
     # 必须读取同一 RF 口径，不能与单基学习器复核运行的 both 行混用。
     agg_all = pd.read_csv(C.OUT_SPLIT3 / "ablation_injection_multibase" / "injection_multibase_summary.csv")
     agg = agg_all[agg_all["base"] == "rf"].copy()

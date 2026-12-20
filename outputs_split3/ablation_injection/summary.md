@@ -1,6 +1,6 @@
 # 物理知识注入位置五模式多种子消融与伪偏移验证
 
-> **口径提示**：本目录 `injection_multi_summary.csv` 为单基学习器管线复核产物，**非正文表 8 来源**。正文表 8（RF）、图 6(a) 与支持信息表 S13（NN）统一取自 `../ablation_injection_multibase/injection_multibase_summary.csv`（RF/NN 双基学习器同 5 种子运行）。本目录的 `pseudo_offset_summary.csv` 仍为图 6(b) 伪偏移比值的来源。
+> **口径提示**：本目录 `injection_multi_summary.csv` 为单基学习器管线复核产物，**非正文表 4 来源**。正文表 4（RF）、图 4(c) 与支持信息表 S19（NN）统一取自 `../ablation_injection_multibase/injection_multibase_summary.csv`（RF/NN 双基学习器同 5 种子运行）。本目录的 `pseudo_offset_summary.csv` 仍为图 4(d) 伪偏移量级比值的来源；固定温区划分下的 `±SD` 仅反映模型初始化种子方差，不代表抽样不确定性。
 
 基于当前 23 维统一口径与闭式 RRHO 物理基线，在分子外推三段划分（5 个随机划分种子）与温区外推三段划分双上限（严格 `<3000 K` 与重拟合 `<5000 K`，各 5 个随机初始化种子）上对比五种注入模式（模式 I 直接回归、模式 II 标签层残差 $\Delta$-ML、模式 IIIa 输出层配分函数固定基学习器、模式 IIIb 输出层配分函数独立调优、模式 IV 双层叠加）。所有数值为 5 种子均值 ± SD；完整逐种子明细与伪偏移分布分别见 `injection_multi_summary.csv` 与 `pseudo_offset_summary.csv`。
 
@@ -31,7 +31,7 @@
 | $\Phi$ (J·mol⁻¹·K⁻¹) | 7.64 ± 0.01 | **0.26 ± 0.00** | 2.26 ± 0.03 | 2.11 ± 1.39 | 4.50 ± 0.30 |
 | $\Delta H$ (kJ·mol⁻¹) | 42.99 ± 0.03 | **2.73 ± 0.00** | 2.74 ± 0.10 | 3.10 ± 1.89 | 3.87 ± 0.24 |
 
-## 双层叠加退化机理：测试集伪偏移实证
+## 双层叠加退化机理：测试集伪偏移量级
 
 对于模式 IV，残差学习目标分解为 $y - \mathcal{F} = (y - b) + (b - \mathcal{F})$。测试集实测伪偏移幅值 $\mathrm{RMS}(b - \mathcal{F})$ 占真实物理基线残差 $\mathrm{RMS}(y - b)$ 的比例如下：
 

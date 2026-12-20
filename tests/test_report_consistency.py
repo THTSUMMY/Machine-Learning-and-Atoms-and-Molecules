@@ -1,0 +1,87 @@
+"""Regression checks for data-to-report consistency."""
+from pathlib import Path
+import sys
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
+
+from tools import revision_n5_n8_n10 as ranks, revision_table7_ci as ci, verify_manuscript_numbers as audit
+from triatomic_thermo import integrated, uq
+
+FOUR = ROOT / "outputs_split3/nested_cv/four_protocols"
+
+
+def test_random_repeats_and_matched_statistics():
+    raw = pd.read_csv(FOUR / "random82_repeated.csv")
+    sel = raw[raw.selected]
+    best = raw.groupby(["target", "repeat"]).val_rmse.min().sort_index()
+    assert len(sel) == len(best) == 35
+    np.testing.assert_allclose(sel.set_index(["target", "repeat"]).val_rmse.sort_index(), best)
+    matched = pd.read_csv(FOUR / "four_protocols_matched_5rep.csv").set_index("target")
+    groups = sel.groupby("target").rmse
+    np.testing.assert_allclose(matched.random_5rep_mean, groups.mean().loc[matched.index])
+    np.testing.assert_allclose(matched.random_5rep_sd, groups.std().loc[matched.index])
+    np.testing.assert_allclose(matched.ratio_nested_over_random_5rep,
+                               matched.nested_5rep_mean / matched.random_5rep_mean)
+
+
+def test_rank_bootstrap_preserves_repeats():
+    # Two molecules with unequal row counts. Repeat RMSEs are 1 and 3.
+    assert ranks._mean_repeat_rmse(np.array([[1, 9], [2, 18]]), np.array([[1, 1], [2, 2]])) == 2
+
+
+def test_ci_rejects_incomplete_and_nonfinite_matches():
+    stored = pd.read_csv(ci.SUM)
+    assert ci.compare_metrics(stored, stored).max_abs_diff.max() == 0
+    with pytest.raises(ValueError):
+        ci.compare_metrics(stored.iloc[1:], stored)
+    with pytest.raises(ValueError):
+        ci.compare_metrics(stored.assign(rmse=np.nan), stored)
+
+
+def test_uq_requires_same_model(monkeypatch, tmp_path):
+    monkeypatch.setattr(uq.C, "PRED_DIR_3", tmp_path)
+    (tmp_path / "predictions_molecule3_test.csv").write_text("residual\n1\n")
+    with pytest.raises(FileNotFoundError, match="norefit"):
+        uq._test_preds_for_conformal("molecule3")
+    assert np.isinf(uq._conformal_quantile(np.arange(4), 0.1))
+
+
+def test_audit_rejects_missing_manuscript(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "argv", ["audit", "--paper-dir", str(tmp_path)])
+    monkeypatch.setattr(audit, "build_live_number_bank", lambda: (set(), []))
+    assert audit.main() != 0
+
+
+def test_fourway_detects_wrong_column_even_if_number_exists_elsewhere():
+    matched = pd.read_csv(FOUR / "four_protocols_matched_5rep.csv")
+    block = r"$C_p$ & $0.226\pm0.076$ & $2.298\pm0.076$ & 10.18 [9.46, 10.89] & 2.376 [1.873, 2.869] & 0.603 [0.458, 0.737] & XGB:5"
+    errors = audit.check_fourway_table(block, matched)
+    assert any("Cp random_5rep_sd" in e["context"] for e in errors)
+
+
+def test_integrated_missing_temperature_ci(monkeypatch):
+    matched = pd.read_csv(FOUR / "four_protocols_matched_5rep.csv").drop(columns="temp_refit_cluster_ci_lo")
+    monkeypatch.setattr(integrated, "_read_csv", lambda _: matched)
+    assert "区间不完整" in integrated._nested_table()[0]
+
+
+def test_external_strata_match_full_temperature_errors():
+    from triatomic_thermo import statistical_thermo
+
+    data = ROOT / "data/processed"
+    burcat = statistical_thermo.build_physics_features(pd.read_csv(data / "burcat_external.csv"))
+    err = burcat.Cp - burcat.cp_harmonic
+    near = (err.pow(2).groupby(burcat.molecule).mean().pow(0.5) < 0.25).sum()
+    prov = pd.read_csv(data / "burcat_external_provenance.csv")
+    g3 = prov.burcat_ref.str.contains("G3B3", case=False, na=False).sum()
+    strata = pd.read_csv(ROOT / "outputs_split3/external_validation/burcat40_source_stratified.csv")
+    for key, expected in [("recipe_g3b3_10", g3), ("recipe_non_g3b3_30", len(prov) - g3),
+                          ("rrho_near_pure_lt0.25_23", near), ("rrho_anharm_ge0.25_17", len(prov) - near)]:
+        assert set(strata.loc[strata.stratum == key, "n_molecules"]) == {expected}
+        assert int(key.rsplit("_", 1)[1]) == expected

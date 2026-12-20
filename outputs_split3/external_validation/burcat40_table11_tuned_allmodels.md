@@ -1,9 +1,10 @@
-# Burcat-40 外部验证：四类学习器 × 25 折嵌套最优超参（零重拟合）
+# 正文表 5 / 支持信息表 S18 候选项：Burcat-40 外部验证四类学习器 × 25 折嵌套最优超参（零重拟合，23D 口径）
 
-每模型取该族 25 折逐折 best_params 众数，在 159 个全训分子上重拟合，Burcat-40 零重拟合推理；
+每模型取该族 25 折（内层 3 折分组 × 30 组不截断）逐折 best_params 众数，在 159 个全训分子上重拟合，Burcat-40 零重拟合推理；
 1000 次分子聚类 bootstrap 95% CI。rrho=RRHO 残差基线，g0par=宇称校正 g0_par 残差基线。
+注：三项生成量（fH/fG/logKf）无 `{D0, De}` 泄漏的 **21 维主口径** 见 `burcat40_formation_no_d0de.csv`（正文表 5 / 支持信息表 S17，XGB†: fH=217.0, fG=211.2, lgKf=16.28）；按配方分层（★1）见 `burcat40_source_stratified.csv`；完整叙述见 [report_external_burcat40.md](report_external_burcat40.md)。
 
-| 目标 | 模型 | RRHO RMSE [95%CI] | g0_par RMSE [95%CI] | L0 rrho | L0 g0par |
+| 目标 | 模型 |RRHO RMSE [95%CI] | g0_par RMSE [95%CI] | L0 rrho | L0 g0par |
 |---|---|---|---|---|---|
 | Cp | RF | 6.116 [2.387, 9.711] | 6.116 [2.387, 9.711] | 6.177 | 6.177 |
 | Cp | HGB | 6.288 [2.659, 9.827] | 6.288 [2.659, 9.827] | 6.177 | 6.177 |

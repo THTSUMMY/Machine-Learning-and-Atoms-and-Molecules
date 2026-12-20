@@ -1,16 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""N4 全文数值核查脚本：从 main.tex 与 si.tex 提取正文内嵌数字与全部表格数值，与最新 CSV 逐一比对。
+"""Check the four-protocol table against its source columns and screen other
+manuscript numbers against a shared reference set. A number found elsewhere
+in the set does not establish that it is correct in context.
 
-用法：
-  python tools/verify_manuscript_numbers.py
-  python tools/verify_manuscript_numbers.py --paper-dir "E:/重要备份/A石晋豪/研究生/科研论文产出/Paper/20261212"
-
-检查两层：
-  1. Layer A (表格逐单元格校验)：提取 main.tex / si.tex 中由 CSV 驱动的表格，按小数位数容差逐格核对。
-  2. Layer B (正文内嵌数字全文扫描)：提取 main.tex 摘要、结果与讨论、总结等全部正文内嵌数值
-     （排除 LaTeX 命令参数、年份文献、截面标号等非数值 token），与实时 CSV 全部数值集合
-     （按 0/1/2/3/4 位小数及百分比/倍数衍生量）及显式物理/数据集常量集合比对，捕获任何残留旧数字。
+Usage: python tools/verify_manuscript_numbers.py --paper-dir path/to/paper
 """
 from __future__ import annotations
 
@@ -26,7 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs_split3"
-DEFAULT_PAPER_DIR = Path(r"E:\重要备份\A石晋豪\研究生\科研论文产出\Paper\20261212")
+DEFAULT_PAPER_DIR = ROOT.parent.parent / "科研论文产出" / "Paper" / "20261212"
 
 # 允许的固定设计参数、数据集结构计数、热力学/物理阈值常数（非模型拟合产出）
 STATIC_CONSTANTS: set[float] = {
@@ -263,6 +257,41 @@ def extract_numbers_in_block(blk: str) -> list[str]:
     return raw
 
 
+def check_fourway_table(block: str, matched: pd.DataFrame) -> list[dict]:
+    """Compare the 7 target rows in tab:fourway by target name and column."""
+    labels = [r"C_p", r"S^\circ", r"\Phi", r"\Delta H", r"\Delta_f H", r"\Delta_f G", r"\lg K_f"]
+    targets = ["Cp", "S", "-[G-H(Tr)]/T", "H-H(Tr)", "fH", "fG", "logKf"]
+    columns = [
+        ("random_5rep_mean", "random_5rep_sd"),
+        ("nested_5rep_mean", "nested_5rep_sd"),
+        ("ratio_nested_over_random_5rep", "ratio_ci_lo", "ratio_ci_hi"),
+        ("temp_strict_cluster_rmse", "temp_strict_cluster_ci_lo", "temp_strict_cluster_ci_hi"),
+        ("temp_refit_cluster_rmse", "temp_refit_cluster_ci_lo", "temp_refit_cluster_ci_hi"),
+    ]
+    source = matched.set_index("target")
+    if not source.index.is_unique:
+        raise ValueError("Duplicate four-protocol target")
+    errors = []
+    for label, target in zip(labels, targets):
+        lines = [line for line in block.splitlines() if line.strip().startswith("$" + label + "$")]
+        cells = lines[0].split("&") if len(lines) == 1 else []
+        if len(cells) != 7 or target not in source.index:
+            errors.append(dict(location="tab:fourway", token=target, context="missing or ambiguous row"))
+            continue
+        for cell, fields in zip(cells[1:6], columns):
+            tokens = re.findall(r"-?\d+(?:\.\d+)?", cell)
+            if len(tokens) != len(fields):
+                errors.append(dict(location="tab:fourway", token=target, context=f"unparsed cell {cell}"))
+                continue
+            for token, field in zip(tokens, fields):
+                digits = len(token.partition(".")[2])
+                expected = f"{source.at[target, field]:.{digits}f}"
+                if token != expected:
+                    errors.append(dict(location="tab:fourway", token=token,
+                                       context=f"{target} {field} expected {expected}"))
+    return errors
+
+
 def check_file(tex_path: Path, fmt_tokens: set[str], uniq_vals: list[float]) -> tuple[list[dict], list[dict]]:
     tex = tex_path.read_text(encoding="utf-8")
     # Remove table bodies for pure-prose inline audit, plus inspect tables separately
@@ -277,7 +306,11 @@ def check_file(tex_path: Path, fmt_tokens: set[str], uniq_vals: list[float]) -> 
             prose_mismatches.append(dict(file=tex_path.name, location="prose_inline", token=tok, context=ctx))
 
     table_mismatches = []
-    for lbl, blk in extract_table_blocks(tex).items():
+    blocks = extract_table_blocks(tex)
+    if tex_path.name == "main.tex":
+        matched = pd.read_csv(OUT / "nested_cv" / "four_protocols" / "four_protocols_matched_5rep.csv")
+        table_mismatches.extend(check_fourway_table(blocks.get("tab:fourway", ""), matched))
+    for lbl, blk in blocks.items():
         # Focus on data rows between \midrule and \bottomrule
         body_m = re.search(r"\\midrule(.*?)\\bottomrule", blk, flags=re.S)
         body = body_m.group(1) if body_m else blk
@@ -310,6 +343,8 @@ def check_stale_sentinel_tokens(tex_path: Path) -> list[str]:
     # Word-boundary regex for stale point estimates so e.g. 257.18 does not trigger 257.1,
     # and distinguish stale context-specific phrases (0.629 rank flip / 170.9 CN2 dedup).
     num_patterns = (
+        (r"C_\{p,298\}[^\n]{0,45}<\s*0\.25|298\\,K \$C_p\$ 偏差 \$<0\.25",
+         "Burcat threshold requires full-temperature Cp RMSE"),
         (r"(?<![\d.])245\.3(?![\d])", "245.3 (old Burcat RF)"),
         (r"(?<![\d.])257\.1(?![\d])", "257.1 (old Burcat NN)"),
         (r"(?<![\d.])0\.0285(?![\d])", "0.0285 (old permutation p)"),
@@ -336,8 +371,9 @@ def main() -> int:
     total_errors = 0
     for fn in ("main.tex", "si.tex"):
         p = paper_dir / fn
-        if not p.exists():
-            print(f"[WARN] Missing {p}")
+        if not p.is_file() or not p.read_text(encoding="utf-8").strip():
+            print(f"[ERROR] Missing or empty manuscript: {p}")
+            total_errors += 1
             continue
         pm, tm = check_file(p, fmt_tokens, uniq_vals)
         sent = check_stale_sentinel_tokens(p)
@@ -351,9 +387,9 @@ def main() -> int:
         total_errors += len(pm) + len(tm) + len(sent)
 
     if total_errors == 0:
-        print("\n[N4 Audit] PASS: 0 numeric mismatches and 0 stale sentinels!")
+        print("\n[N4 Audit] PASS: four-protocol table and numeric screening checks passed.")
         return 0
-    print(f"\n[N4 Audit] FAIL: {total_errors} total mismatches/sentinels found.")
+    print(f"\n[N4 Audit] FAIL: {total_errors} audit errors found.")
     return 1
 
 

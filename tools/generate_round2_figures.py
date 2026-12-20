@@ -304,11 +304,20 @@ def make_fig04_four_protocols_matched(out_dirs: list[Path] | None = None) -> Non
     ax2.set_xticks(xp)
     ax2.set_xticklabels(["随机 8:2\n(5 轮)", "5×5 嵌套\n(5 轮)", "温区严格\n(<3000 K, 5 种子)", "温区重拟合\n(<5000 K, 5 种子)"], fontsize=8.6)
     ax2.set_ylabel("跨七项目标平均 RMSE 名次（越低越优）", fontsize=9.3)
-    ax2.set_title("(b) 四协议 5 轮/5 种子平均模型排秩翻转", fontsize=10.0, pad=8)
+    ax2.set_title("(b) 四协议 5 轮/5 种子平均模型排秩对照", fontsize=10.0, pad=8)
     ax2.legend(frameon=True, facecolor="white", fontsize=8.3, ncol=4, loc="upper left")
     ax2.grid(axis="y", ls="--", alpha=0.35)
-    ax2.text(0.98, 0.04, "Spearman $\\rho$ (28 单元): 随机 vs 嵌套 +0.629 ($p$=3.4e-4) | 随机 vs 严格 $-$0.029 ($p$=0.885) | 嵌套 vs 严格 $-$0.143 ($p$=0.468)",
-             transform=ax2.transAxes, ha="right", va="bottom", fontsize=6.7,
+    sp_ci = pd.read_csv(OUT / "nested_cv" / "four_protocols" / "cross_protocol_spearman_ci.csv", encoding="utf-8-sig")
+    def _sp_txt(p_name: str, lbl: str) -> str:
+        sub = sp_ci[sp_ci["pair"] == p_name].iloc[0]
+        return f"{lbl} {sub['spearman_rho']:+.3f} ($p$={sub['spearman_p']:.3g})"
+    sp_line = "Spearman $\\rho$ (28 单元): " + " | ".join([
+        _sp_txt("Random82_5rep vs Nested_5x5", "随机 vs 嵌套"),
+        _sp_txt("Random82_5rep vs TempStrict_5seed", "随机 vs 严格"),
+        _sp_txt("Nested_5x5 vs TempStrict_5seed", "嵌套 vs 严格"),
+    ])
+    ax2.text(0.98, 0.04, sp_line,
+             transform=ax2.transAxes, ha="right", va="bottom", fontsize=6.6,
              bbox=dict(boxstyle="round,pad=0.30", facecolor="#F8FAFC", edgecolor="#CBD5E1"))
 
     plt.tight_layout()
@@ -415,7 +424,7 @@ def make_fig15_burcat40_allmodels(out_dirs: list[Path] | None = None) -> None:
     ax2.set_xticks(x2)
     ax2.set_xticklabels(lbl_f, fontsize=9.2)
     ax2.set_ylabel("测试集 RMSE（对数坐标，95% CI）", fontsize=9.5)
-    ax2.set_title("(b) 三项生成量：预选模型（†）及全四模型外部表现", fontsize=10.2, pad=8)
+    ax2.set_title("(b) 三项生成量 (23D 敏感性对照; 21D 无泄漏主口径见正文表 5)", fontsize=9.8, pad=8)
     ax2.legend(frameon=True, facecolor="white", fontsize=7.6, ncol=2, loc="upper right")
     ax2.grid(axis="y", ls="--", alpha=0.35, which="both")
     ax2.text(0.02, 0.96, "† 标注 JANAF 5×5 嵌套 CV 预先锁定模型\n（括号内为相对 JANAF 嵌套误差倍数）",

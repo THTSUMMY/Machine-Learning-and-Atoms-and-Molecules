@@ -10,7 +10,7 @@
      - M2：以 159 个独立分子为抽样块（N=159）的 10,000 次分子块置换检验（保护同分子 5 独立目标相关性），
        含全局统计量、全部 6 组两两平均名次差、Holm 校正 p 值、95% 分子聚类 CI 与效应量 r。
   3. external_validation/burcat40_allmodels_prespecified.csv
-     - M3：零事后选模的 Burcat-40 全 4 模型 × 7 目标完整外推表，锁定 JANAF 5×5 嵌套 CV
+     - M3：默认超参、23D 敏感性对照，零事后选模的 Burcat-40 全 4 模型 × 7 目标完整外推表，锁定 JANAF 5×5 嵌套 CV
        预先选定的模型族（最低折外 RMSE 与多数折选中族），给出精确 Burcat/JANAF 误差倍数。
   4. uq/molecule3/ad_abstain_audit.csv
      - 适用域判定图的可操作拒答率审计（给定 5-NN 距离与保形半宽阈值下的拒答比例与剩余集误差）。
@@ -40,6 +40,10 @@ def run_m1_four_protocols() -> pd.DataFrame:
 
     # Random 8:2: 5 repeats of validation-selected model
     r82_sel = r82[r82["selected"] == True].copy()
+    if (set(r82_sel["target"]) != set(TARGETS_7)
+            or r82_sel.duplicated(["target", "repeat"]).any()
+            or not r82_sel.groupby("target")["repeat"].nunique().eq(5).all()):
+        raise ValueError("Expected one selected model per target in each of five repeats")
     # Temperature dual: 5 seeds (42..46), re-select best model by val_rmse per (target, seed)
     # Note: verify selected flag per (target, regime, seed)
     tdr = tdr.copy()
@@ -73,7 +77,7 @@ def run_m1_four_protocols() -> pd.DataFrame:
 
         # Exact 5-repeat ratio: Nested 5-rep mean / Random 8:2 5-rep mean
         ratio_5rep = n_rep_m / r_m
-        # Propagated 95% CI on ratio via paired/independent normal approximation across 5 repeats
+        # Propagated 95% CI on ratio via independent normal approximation across 5 repeats
         rel_se = np.sqrt((n_rep_sd / (np.sqrt(5) * n_rep_m)) ** 2 + (r_sd / (np.sqrt(5) * r_m)) ** 2)
         ratio_lo = ratio_5rep * max(0.0, 1.0 - 1.96 * rel_se)
         ratio_hi = ratio_5rep * (1.0 + 1.96 * rel_se)
@@ -331,15 +335,11 @@ def run_m3_prespecified_external() -> pd.DataFrame:
 
 
 def run_ad_abstain_audit() -> None:
-    print("\n=== AD Decision Map Operational Abstain Audit (molecule3, 24 test molecules) ===")
-    cov_csv = OUT / "uq" / "molecule3" / "per_molecule_coverage.csv"
-    if not cov_csv.exists():
-        print("  per_molecule_coverage.csv not found")
-        return
-    df = pd.read_csv(cov_csv)
-    print("  cols:", list(df.columns))
-    # Check what columns are in per_molecule_coverage.csv
-    print(df.head(5).to_string(index=False))
+    if __package__:
+        from .generate_round2_figures import audit_ad_abstain_rules
+    else:
+        from generate_round2_figures import audit_ad_abstain_rules
+    audit_ad_abstain_rules()
 
 
 if __name__ == "__main__":

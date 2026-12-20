@@ -34,12 +34,12 @@
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.1 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.5 s
 
 完成，用时 6.5 s
@@ -72,10 +72,10 @@
 
 !!! 失败 !!!
 Traceback (most recent call last):
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1215, in main
+  File ".\run_pipeline.py", line 1215, in main
     stage_causal_counterfactual(force=a.force)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1113, in stage_causal_counterfactual
+  File ".\run_pipeline.py", line 1113, in stage_causal_counterfactual
     log(f"  {p}: 主表 {r['rows']} 行 / 网格 {r['grid_rows']} 行，"
                        ~^^^^^^^^
 KeyError: 'rows'
@@ -107,10 +107,10 @@ KeyError: 'rows'
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.0 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -128,7 +128,7 @@ KeyError: 'rows'
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.3 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 13.3 s
 
 完成，用时 13.3 s
@@ -168,12 +168,12 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.2 s
 
 完成，用时 6.2 s
@@ -213,13 +213,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.0 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.3 s
 
 完成，用时 6.4 s
@@ -259,13 +259,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.3 s
 
 完成，用时 6.3 s
@@ -305,13 +305,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.2 s
 
 完成，用时 6.2 s
@@ -342,10 +342,10 @@ KeyError: 'rows'
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.0 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -363,7 +363,7 @@ KeyError: 'rows'
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.1 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 13.1 s
 
 完成，用时 13.1 s
@@ -403,13 +403,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.3 s
 
 完成，用时 6.3 s
@@ -449,13 +449,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.0 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.4 s
 
 完成，用时 6.4 s
@@ -495,13 +495,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.9 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 9.3 s
 
 完成，用时 9.3 s
@@ -541,13 +541,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.9 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.4 s
 
 完成，用时 6.4 s
@@ -578,10 +578,10 @@ KeyError: 'rows'
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.9 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -599,7 +599,7 @@ KeyError: 'rows'
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.6 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 13.5 s
 
 完成，用时 13.5 s
@@ -639,13 +639,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.1 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.8 s
 
 完成，用时 6.8 s
@@ -685,13 +685,13 @@ KeyError: 'rows'
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.2 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.8 s
 
 完成，用时 6.8 s
@@ -739,18 +739,18 @@ KeyError: 'rows'
 
 !!! 失败 !!!
 Traceback (most recent call last):
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1251, in main
+  File ".\run_pipeline.py", line 1251, in main
     stage_causal_robustness(force=a.force)
     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1142, in stage_causal_robustness
+  File ".\run_pipeline.py", line 1142, in stage_causal_robustness
     r = CR.run_robustness(p, force=force, logger=log)
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 1024, in run_robustness
+  File ".\src\triatomic_thermo\causal_robustness.py", line 1024, in run_robustness
     rep = _report(protocol, out, tax, gsh, ds_fit if ds_fit is not None else pd.DataFrame(),
                   support if support is not None else pd.DataFrame(),
     ...<6 lines>...
                   conf if conf is not None else pd.DataFrame(),
                   valid, pd.DataFrame(errors), elapsed)
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 820, in _report
+  File ".\src\triatomic_thermo\causal_robustness.py", line 820, in _report
     L.append(f"- 在有 SHAP 的 **{n}** 个点上，$\\mathrm{SHAP}$ 与 $A_j\\sigma_j$ 的秩相关 "
                                                         ^^^^
 NameError: name 'SHAP' is not defined
@@ -781,7 +781,7 @@ NameError: name 'SHAP' is not defined
   [失败] 绘图：name 'plt' is not defined
   报告 report_robustness.md（20.8 s），图 0 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 2（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -800,7 +800,7 @@ NameError: name 'SHAP' is not defined
   [失败] 绘图：name 'plt' is not defined
   报告 report_robustness.md（22.5 s），图 0 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 2（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 43.4 s
 
 完成，用时 43.4 s
@@ -830,7 +830,7 @@ NameError: name 'SHAP' is not defined
   [失败] 绘图：['#1F8A70', '#C0392B', '#1F8A70', '#C0392B', '#C0392B', '#C0392B'] is not a valid value for color: supported inputs are (r, g, b) and (r, g, b, a) 0-1 float tuples; '#rrggbb', '#rrggbbaa', '#rgb', '#rgba' strings; named color strings; string reprs of 0-1 floats for grayscale values; 'C0', 'C1', ... strings for colors of the color cycle; and pairs combining one of the above with an alpha value
   报告 report_robustness.md（20.4 s），图 0 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 1（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -849,7 +849,7 @@ NameError: name 'SHAP' is not defined
   [失败] 绘图：['#1F8A70', '#C0392B', '#C0392B', '#C0392B', '#C0392B', '#C0392B'] is not a valid value for color: supported inputs are (r, g, b) and (r, g, b, a) 0-1 float tuples; '#rrggbb', '#rrggbbaa', '#rgb', '#rgba' strings; named color strings; string reprs of 0-1 floats for grayscale values; 'C0', 'C1', ... strings for colors of the color cycle; and pairs combining one of the above with an alpha value
   报告 report_robustness.md（21.5 s），图 0 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 1（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 42.0 s
 
 完成，用时 42.0 s
@@ -878,7 +878,7 @@ NameError: name 'SHAP' is not defined
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（23.2 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -896,7 +896,7 @@ NameError: name 'SHAP' is not defined
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.8 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 48.0 s
 
 完成，用时 48.1 s
@@ -925,7 +925,7 @@ NameError: name 'SHAP' is not defined
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（21.8 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -943,7 +943,7 @@ NameError: name 'SHAP' is not defined
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（23.1 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 45.0 s
 
 完成，用时 45.0 s
@@ -973,18 +973,18 @@ NameError: name 'SHAP' is not defined
 
 !!! 失败 !!!
 Traceback (most recent call last):
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1251, in main
+  File ".\run_pipeline.py", line 1251, in main
     stage_causal_robustness(force=a.force)
     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\run_pipeline.py", line 1142, in stage_causal_robustness
+  File ".\run_pipeline.py", line 1142, in stage_causal_robustness
     r = CR.run_robustness(p, force=force, logger=log)
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 1078, in run_robustness
+  File ".\src\triatomic_thermo\causal_robustness.py", line 1078, in run_robustness
     rep = _report(protocol, out, tax, gsh, ds_fit if ds_fit is not None else pd.DataFrame(),
                   support if support is not None else pd.DataFrame(),
     ...<6 lines>...
                   conf if conf is not None else pd.DataFrame(),
                   valid, pd.DataFrame(errors), elapsed)
-  File "E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\src\triatomic_thermo\causal_robustness.py", line 871, in _report
+  File ".\src\triatomic_thermo\causal_robustness.py", line 871, in _report
     L.append("\n支撑域 = 同构型类（线性/弯曲 × 含/不含 H）分子间 $\\nu_1$ 的 5%–95% "
              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     ...<2 lines>...
@@ -1021,7 +1021,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（23.6 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -1039,7 +1039,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.2 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 48.8 s
 
 完成，用时 48.8 s
@@ -1068,7 +1068,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（23.9 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -1086,7 +1086,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.9 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 48.8 s
 
 完成，用时 48.9 s
@@ -1115,7 +1115,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 2 s
   报告 report_robustness.md（23.9 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -1133,7 +1133,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.8 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 49.8 s
 
 完成，用时 49.8 s
@@ -1162,7 +1162,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.9 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -1180,7 +1180,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（26.5 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 51.4 s
 
 完成，用时 51.5 s
@@ -1209,7 +1209,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.7 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子（测试段）：['BaBr2', 'MoBr2', 'BO2']
   干预分型：连续且结构活跃 4 个 ('Ves/cm^-1', 'Vea/cm^-1', 'Veb/cm^-1', 'T/K')（与配置一致）
@@ -1227,7 +1227,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（26.1 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 50.8 s
 
 完成，用时 50.9 s
@@ -1258,10 +1258,10 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.1 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -1279,7 +1279,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 8.3 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 14.4 s
 
 完成，用时 14.4 s
@@ -1309,7 +1309,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.2 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
   代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
@@ -1328,7 +1328,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.5 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（已写 errors.csv）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 49.8 s
 
 完成，用时 49.8 s
@@ -1358,7 +1358,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 2 s
   报告 report_robustness.md（25.0 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
   代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
@@ -1377,7 +1377,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.5 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 50.5 s
 
 完成，用时 50.5 s
@@ -1407,7 +1407,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.1 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
   代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
@@ -1426,7 +1426,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.8 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 50.0 s
 
 完成，用时 50.0 s
@@ -1456,7 +1456,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（23.9 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
   代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
@@ -1475,7 +1475,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.6 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 49.6 s
 
 完成，用时 49.6 s
@@ -1515,13 +1515,13 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 3.1 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 6.7 s
 
 完成，用时 6.7 s
@@ -1552,10 +1552,10 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.2 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -1573,7 +1573,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 8.2 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 14.3 s
 
 完成，用时 14.3 s
@@ -1603,7 +1603,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（24.0 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
   代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
@@ -1622,7 +1622,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.3 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 49.4 s
 
 完成，用时 49.4 s
@@ -1652,7 +1652,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 2 s
   报告 report_robustness.md（25.2 s），图 6 个
   molecule3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\molecule3
+    → .\outputs_split3\causal\robustness\molecule3
 == 稳健性审计：temperature3 ==
   代表分子按反事实网格对齐：['BaBr2', 'MoBr2', 'BO2'] → ['BaBr2', 'BO2', 'NaOH']
   代表分子（测试段/网格）：['BaBr2', 'BO2', 'NaOH']
@@ -1671,7 +1671,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   模型集合：xgboost 拟合完成 1 s
   报告 report_robustness.md（25.1 s），图 6 个
   temperature3: 干预分型 23 行，梯度 4416 行，δ 扫描 7680 行，错误 0（全部通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\robustness\temperature3
+    → .\outputs_split3\causal\robustness\temperature3
   阶段用时 50.3 s
 
 完成，用时 50.4 s
@@ -1702,10 +1702,10 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.7 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -1723,7 +1723,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.3 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 12.9 s
 
 完成，用时 13.0 s
@@ -1754,10 +1754,10 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 5.7 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -1775,7 +1775,7 @@ ValueError: unsupported format character '?' (0x2013) at index 43
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.5 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 12.2 s
 
 完成，用时 12.3 s
@@ -1927,8 +1927,8 @@ SS > 0 才算模型学到了解析式给不了的东西。
 
 本次无负结果。
 
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs\metrics\residual_baseline_report.csv
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs\metrics\residual_baseline_report.md
+  → .\outputs\metrics\residual_baseline_report.csv
+  → .\outputs\metrics\residual_baseline_report.md
 
 完成，用时 306.0 s
 
@@ -2181,11 +2181,11 @@ logKf                     0.913          -0.397          0.905    0.919
     06_Formation_Gibbs       完成（temperature3）
     07_logKf                 完成（temperature3）
 
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_split3.md
+  → .\outputs_split3\report_split3.md
 
 [基线] 随 split3 生成 RRHO / RRHO+锚 / NASA-7
-  molecule3: 14 行指标 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\baselines
-  temperature3: 21 行指标 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\baselines
+  molecule3: 14 行指标 → .\outputs_split3\baselines
+  temperature3: 21 行指标 → .\outputs_split3\baselines
 
 完成，用时 1369.5 s
 
@@ -2197,9 +2197,9 @@ logKf                     0.913          -0.397          0.905    0.919
 [UQ] conformal + OOD + 拒答
 ==============================================================================
   molecule3: conformal 49 行，OOD 14 行
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\uq\molecule3
+    → .\outputs_split3\uq\molecule3
   temperature3: conformal 49 行，OOD 14 行
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\uq\temperature3
+    → .\outputs_split3\uq\temperature3
 
 完成，用时 11.8 s
 
@@ -2211,9 +2211,9 @@ logKf                     0.913          -0.397          0.905    0.919
 [诊断] 误差分解
 ==============================================================================
   molecule3: {'by_temperature': 70, 'by_family': 35, 'by_element': 154, 'by_molecule': 168}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\diagnostics\molecule3
+    → .\outputs_split3\diagnostics\molecule3
   temperature3: {'by_temperature': 14, 'by_family': 56, 'by_element': 210, 'by_molecule': 1113}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\diagnostics\temperature3
+    → .\outputs_split3\diagnostics\temperature3
 
 完成，用时 12.4 s
 
@@ -2252,13 +2252,13 @@ logKf                     0.913          -0.397          0.905    0.919
   图 → ['fig_invariance_heatmap.png', 'fig_invariance_heatmap.pdf']
   报告 → report_invariance.md
   不变性完成：161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}，用时 2.7 s
-[causal] 合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
-[causal] 跨协议对照 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\report_invariance_all.md
+[causal] 合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
+[causal] 跨协议对照 → .\outputs_split3\causal\report_invariance_all.md
   molecule3: 161 行，role={'unstable_proxy': 102, 'weak': 54, 'invariant_driver': 5}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
   temperature3: 161 行，role={'unstable_proxy': 87, 'weak': 40, 'invariant_driver': 34}
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
-  合并表 322 行 → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\invariance_summary_all.csv
+    → .\outputs_split3\causal\temperature3
+  合并表 322 行 → .\outputs_split3\causal\invariance_summary_all.csv
   阶段用时 5.9 s
 
 完成，用时 5.9 s
@@ -2289,10 +2289,10 @@ logKf                     0.913          -0.397          0.905    0.919
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 6.1 s
   molecule3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 1.42e-14（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\molecule3
+    → .\outputs_split3\causal\molecule3
 [causal] 反事实分析 协议=temperature3 目标=Cp δ=(-0.1, 0.1) （附加 (-0.05, 0.05) 只出曲线）
   模型 xgboost（model_Cp_xgboost.joblib），基线列 cp_harmonic
-  [警告] 缺 E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
+  [警告] 缺 .\outputs_split3\metrics\split_temperature3.csv，无法确认测试分子；按 SHAP 表的存在性挑
   [提示] 建议分子 MoBr2 不在'测试段 ∩ SHAP 行'的池子里，顺位替补
   · BaBr2：测试段 SHAP 覆盖 2 个温度点
   · BO2：测试段 SHAP 覆盖 1 个温度点
@@ -2310,7 +2310,7 @@ logKf                     0.913          -0.397          0.905    0.919
   报告 → report_counterfactual.md
   反事实完成：主表 384 行，网格 9216 行，图 6 张，用时 7.1 s
   temperature3: 主表 384 行 / 网格 9216 行，加性校验 144 次，max 偏差 3.55e-15（通过）
-    → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\causal\temperature3
+    → .\outputs_split3\causal\temperature3
   阶段用时 13.3 s
 
 完成，用时 13.3 s
@@ -2340,7 +2340,7 @@ logKf                     0.913          -0.397          0.905    0.919
 ==============================================================================
 [MTL] 物理约束多任务原型
 ==============================================================================
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\mtl\molecule3
+  → .\outputs_split3\mtl\molecule3
 
 完成，用时 378.7 s
 
@@ -2351,8 +2351,8 @@ logKf                     0.913          -0.397          0.905    0.919
 ==============================================================================
 [基准] random / group / molecule3 / temperature3
 ==============================================================================
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\benchmark_summary.csv
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_benchmark.md
+  → .\outputs_split3\metrics\benchmark_summary.csv
+  → .\outputs_split3\report_benchmark.md
 
 完成，用时 0.2 s
 
@@ -2363,8 +2363,8 @@ logKf                     0.913          -0.397          0.905    0.919
 ==============================================================================
 [集成] 三段划分 + 基准/诊断/SHAP/UQ/5-seed/MTL
 ==============================================================================
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_integrated.md
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\README.md
+  → .\outputs_split3\report_integrated.md
+  → .\outputs_split3\README.md
 
 完成，用时 0.0 s
 
@@ -2375,8 +2375,8 @@ logKf                     0.913          -0.397          0.905    0.919
 ==============================================================================
 [基准] random / group / molecule3 / temperature3
 ==============================================================================
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\metrics\benchmark_summary.csv
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_benchmark.md
+  → .\outputs_split3\metrics\benchmark_summary.csv
+  → .\outputs_split3\report_benchmark.md
 
 完成，用时 0.0 s
 
@@ -2387,7 +2387,19 @@ logKf                     0.913          -0.397          0.905    0.919
 ==============================================================================
 [集成] 三段划分 + 基准/诊断/SHAP/UQ/5-seed/MTL
 ==============================================================================
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\report_integrated.md
-  → E:\重要备份\A石晋豪\研究生\机器学习\Tr_moleculer_ml\outputs_split3\README.md
+  → .\outputs_split3\report_integrated.md
+  → .\outputs_split3\README.md
 
 完成，用时 0.0 s
+
+==============================================================================
+运行 2026-12-18 20:07:33  阶段=integrate
+==============================================================================
+
+==============================================================================
+[集成] 三段划分 + 基准/诊断/SHAP/UQ/5-seed/MTL
+==============================================================================
+  → .\outputs_split3\report_integrated.md
+  → .\outputs_split3\README.md
+
+完成，用时 0.1 s

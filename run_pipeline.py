@@ -9,7 +9,7 @@
     python run_pipeline.py diagnostics        # 温度 / 化学族 / 元素 / 逐分子误差诊断
     python run_pipeline.py uq                 # 同模型分裂保形校准、分布外评分与风险—覆盖
     python run_pipeline.py nested_cv          # 5×5 重复分组嵌套交叉验证、四协议、LOFO/LOEO 与 CV+
-    python run_pipeline.py public_benchmarks  # 15 方法对标、特征关联消融、五模式注入消融与敏感性分解
+    python run_pipeline.py public_benchmarks  # 18 组方法对标、特征关联消融、五模式注入消融与敏感性分解
     python run_pipeline.py causal_invariance  # 跨段条件斜率稳定性（161 单元可判/不可判地图）
     python run_pipeline.py causal_counterfactual  # 结构扰动与通道分解
     python run_pipeline.py causal_robustness  # 稳健性审计
@@ -59,7 +59,7 @@ class Tee:
 
     def __call__(self, msg: str = "") -> None:
         print(msg)
-        self.fh.write(str(msg) + "\n")
+        self.fh.write(str(msg).replace(str(ROOT), ".") + "\n")
         self.fh.flush()
 
     def close(self):

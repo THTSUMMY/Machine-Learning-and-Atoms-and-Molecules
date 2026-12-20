@@ -299,8 +299,8 @@ def run_n3_burcat_stratified_and_dual_db(params_mode: dict, prespec: dict) -> tu
 
     strata_defs = [
         ("all_40", np.ones(len(b_df), dtype=bool)),
-        ("recipe_g3b3_9", b_df["is_g3b3"].to_numpy(bool)),
-        ("recipe_non_g3b3_31", ~b_df["is_g3b3"].to_numpy(bool)),
+        ("recipe_g3b3_10", b_df["is_g3b3"].to_numpy(bool)),
+        ("recipe_non_g3b3_30", ~b_df["is_g3b3"].to_numpy(bool)),
         ("rrho_near_pure_lt0.25_23", (b_df["rrho_regime"] == "near_pure_rrho_lt0.25").to_numpy()),
         ("rrho_anharm_ge0.25_17", (b_df["rrho_regime"] == "anharm_elec_ge0.25").to_numpy()),
         ("rrho_anharm_ge1.0_13", b_df["is_anharm_ge1"].to_numpy(bool)),
@@ -404,7 +404,7 @@ def run_n3_burcat_stratified_and_dual_db(params_mode: dict, prespec: dict) -> tu
         ("Burcat", "all_40", b_df),
         ("Burcat", "near_pure_rrho_23", b_df[b_df["rrho_regime"] == "near_pure_rrho_lt0.25"]),
         ("Burcat", "anharm_elec_17", b_df[b_df["rrho_regime"] == "anharm_elec_ge0.25"]),
-        ("Burcat", "recipe_g3b3_9", b_df[b_df["is_g3b3"]]),
+        ("Burcat", "recipe_g3b3_10", b_df[b_df["is_g3b3"]]),
         ("Burcat", "unseen_Ge_3", b_df[~b_df["in_janaf_elements"]]),
     ]
     for db_name, grp_name, sub in db_groups:

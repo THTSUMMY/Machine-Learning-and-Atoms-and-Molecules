@@ -1,6 +1,6 @@
 ﻿#!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""表 7 已发表方法（MT-TCNN / Stacking-Ens）代表性超参敏感性核查。
+"""正文表 6（支持信息表 S20）已发表方法（MT-TCNN / Stacking-Ens）代表性超参敏感性核查。
 
 MT-TCNN（Hammad 2025 风格）: 5 折同分子留出（group_kfold seed=42），4 条曲线目标，
   围绕公开默认 epochs=260, lam_cons=0.25, lr=3e-3, hidden=(128,64) 做单因素代表性网格，
@@ -170,7 +170,7 @@ def run_mttcnn(df, X_raw, configs, folds_list, threads):
             r = agg[(agg.config == cfg_name) & (agg.target == tgt)]
             cells.append(f"{r.rmse_mean.iloc[0]:.3f} ± {r.rmse_sd.iloc[0]:.3f}" if len(r) else "—")
         lines.append(f"| {cfg_name} | {m.epochs} | {m.lam_cons} | {m.lr} | {m.hidden} | " + " | ".join(cells) + " |")
-    lines.append("\n注：公开基准默认结果（表 7）与本脚本默认配置在相同 folds/seed 下应一致或仅浮点级差异。")
+    lines.append("\n注：正文表 6（及支持信息表 S12–S13）为 3 轮 × 5 折池化 OOF 评估结果，本敏感性脚本（支持信息表 S20）对应单轮（seed=42）5 折分组平均敏感性；相同单轮 folds/seed 下与单轮默认配置一致。")
     (OUT / "mttcnn_sensitivity.md").write_text("\n".join(lines), encoding="utf-8")
     return agg
 
