@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""物理基线：RRHO、RRHO + 训练集 298 锚、NASA-7 温度外推。
+"""物理基线：RRHO、RRHO + 训练分子首行元素锚、NASA-7 温度外推。
 
 设计原则（与 m03379 的要求一致）：
 
 * 主基线是 RRHO（谐振-刚性转子），逐分子直接算，不用任何标签；
-* 生成量 ``fH/fG/logKf`` 用 ``RRHO + 训练集 298 锚`` 的公平版：
-  - 298 K 的元素锚只由训练分子拟合；
+* 生成量 ``fH/fG/logKf`` 用 ``RRHO + 训练分子首行元素锚`` 的公平版：
+  - 元素锚按训练索引中每个分子的第一条记录拟合，参考增量使用 298 K；
   - 温度依赖用 RRHO 的焓增量；
   - fG 用 Gibbs–Helmholtz 从 298 锚积分，避免把 S 的绝对误差放大到高温；
 * 另给一个 ``rrho_oracle``（测试分子自己的 298 锚）只作上限，不进主表；
@@ -92,6 +92,7 @@ def _ref_value(df: pd.DataFrame, column: str) -> pd.Series:
 
 def _fit_element_anchor(df: pd.DataFrame, train_idx: np.ndarray,
                         z: pd.DataFrame, column: str) -> np.ndarray:
+    """Internal benchmark uses the first training row per molecule, independent of T."""
     sub = df.loc[train_idx].drop_duplicates("molecule")
     a = z.loc[sub.index].to_numpy(float)
     y = sub[column].to_numpy(float)
@@ -156,9 +157,9 @@ def predict_rrho(df: pd.DataFrame, protocol: str,
     variants
     --------
     rrho_anchor
-        只用 298 元素锚 + RRHO 焓增量（最简公平版）。
+        只用训练首行元素锚 + RRHO 焓增量（最简公平版）。
     rrho_anchor_elem
-        298 元素锚 + RRHO 焓增量 + 训练集逐温度元素焓增量（仅当测试
+        训练首行元素锚 + RRHO 焓增量 + 训练集逐温度元素焓增量（仅当测试
         温度都在训练网格内；molecule3 满足，temperature3 高温段不满足，
         此时会退回 rrho_anchor 并标 ``elem_extrapolated=False``）。
     rrho_oracle
@@ -360,7 +361,7 @@ def evaluate(pred: pd.DataFrame, df: pd.DataFrame, protocol: str) -> pd.DataFram
 
 def _make_report(metrics: pd.DataFrame, protocol: str) -> str:
     lines = [f"# 物理基线：{protocol}", "",
-             "RRHO 是主基线；`rrho_anchor` 只用训练集 298 锚 + RRHO 焓增量，",
+             "RRHO 是主基线；`rrho_anchor` 只用训练分子首行元素锚 + RRHO 焓增量，",
              "`rrho_anchor_elem` 再加训练集逐温度元素焓增量。两者都不使用",
              "测试标签；元素锚/增量只由训练段拟合。", ""]
     if protocol == "temperature3":

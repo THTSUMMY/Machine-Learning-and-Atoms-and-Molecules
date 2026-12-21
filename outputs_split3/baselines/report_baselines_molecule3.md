@@ -1,6 +1,6 @@
 # 物理基线：molecule3
 
-RRHO 是主基线；`rrho_anchor` 只用训练集 298 锚 + RRHO 焓增量，
+RRHO 是主基线；`rrho_anchor` 只用训练分子首行元素锚 + RRHO 焓增量，
 `rrho_anchor_elem` 再加训练集逐温度元素焓增量。两者都不使用
 测试标签；元素锚/增量只由训练段拟合。
 

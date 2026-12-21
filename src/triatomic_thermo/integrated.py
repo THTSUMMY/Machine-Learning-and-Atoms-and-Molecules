@@ -139,11 +139,11 @@ def _ablation_table(proto: str) -> list[str]:
 
 def _subreport_links() -> list[str]:
     items = [
-        ("5×5 重复分组嵌套交叉验证（3×30 无截断内层选模与四协议对照）", "nested_cv"),
+        ("5×5 重复分组嵌套交叉验证（3×30内层选模与四协议对照）", "nested_cv"),
         ("94 光谱定值主口径与 65 估算敏感性分层", "nested_cv/nested_cv_provenance_stratified.csv"),
         ("17+1 行公开/经典方法与 2×2 析因对标（3 轮 × 5 折）", "public_benchmarks"),
-        ("Burcat-40 跨库外部验证与配方分层（21D 无泄漏生成量）", "external_validation/report_external_burcat40.md"),
-        ("电子简并与周期表壳层破局对照（A–E）", "external_validation/report_breakthrough_control.md"),
+        ("Burcat-40 扩展实验（23 维曲线与 21 维生成量）", "external_validation/report_external_burcat40.md"),
+        ("电子简并与周期表壳层扩展对照（A–E）", "external_validation/report_breakthrough_control.md"),
         ("五模式物理知识注入消融", "ablation_injection/summary.md"),
         ("两套三段划分与选模明细", "report_split3.md"),
         ("物理基线对照", "baselines"),
@@ -242,46 +242,41 @@ def _stratified_external_section() -> list[str]:
         lines.extend(_table(["目标", "全部 159 分子 RMSE [95% CI]", "94 光谱定值 RMSE (相对 L0 增益)", "65 估算敏感性 RMSE (相对 L0 增益)"], rows))
         lines.append("")
 
-    b23 = _read_csv(OUT / "external_validation" / "burcat40_tuned_allmodels.csv")
-    b21 = _read_csv(OUT / "external_validation" / "burcat40_formation_no_d0de.csv")
-    if b23 is not None:
-        lines.extend([
-            "## 1c. Burcat-40 跨独立数据库零重拟合外部验证（四条曲线 23D + 三项生成量 21D 无 D0/De 泄漏）",
-            "",
-        ])
-        prespec = {"Cp": "random_forest", "S": "gradient_boosting", "-[G-H(Tr)]/T": "gradient_boosting",
-                   "H-H(Tr)": "xgboost", "fH": "xgboost", "fG": "xgboost", "logKf": "xgboost"}
+    d = _read_csv(OUT / "controlled_review" / "external_summary.csv")
+    if d is not None:
+        lines.extend(["## 1c. Burcat-40 外部验证（七项目标统一 21 维）", "",
+                      "四曲线比较奇偶 RRHO 加残差与奇偶 RRHO，生成量比较直接 XGB 与标准化岭回归。差值小于零表示模型改善。", ""])
+        a = d[d.group == "all"].set_index(["target", "method"])
         rows = []
-        for tgt in ("Cp", "S", "-[G-H(Tr)]/T", "H-H(Tr)"):
-            m = prespec[tgt]
-            sub = b23[(b23["target"] == tgt) & (b23["model"] == m)]
-            if sub.empty:
-                continue
-            r = sub.iloc[0]
-            rows.append([tgt, f"{m}† (23D)", _f(r["l0_rmse"], 3),
-                         f"{_f(r['rmse'], 3)} [{_f(r['rmse_ci_lo'], 3)}, {_f(r['rmse_ci_hi'], 3)}]",
-                         f"{_f(r['ratio_burcat_over_janaf'], 2)}×"])
-        if b21 is None:
-            lines.append("缺少 burcat40_formation_no_d0de.csv，未报告三项生成量。")
-            lines.append("")
-        else:
-            for tgt in ("fH", "fG", "logKf"):
-                m = prespec[tgt]
-                sub = b21[(b21["eval_dataset"] == "burcat_all_40") & (b21["feature_set"] == "21D_no_D0De") & (b21["hparam_regime"] == "nested_25fold_mode") & (b21["target"] == tgt) & (b21["model"] == m)]
-                j21 = b21[(b21["eval_dataset"] == "janaf159_3x5cv") & (b21["feature_set"] == "21D_no_D0De") & (b21["hparam_regime"] == "nested_25fold_mode") & (b21["target"] == tgt) & (b21["model"] == m)]
-                if sub.empty:
-                    continue
-                r = sub.iloc[0]
-                nd = 2 if tgt == "logKf" else 1
-                ratio_str = f"{float(r['rmse'])/float(j21.iloc[0]['rmse']):.2f}×" if not j21.empty else "—"
-                rows.append([tgt, f"{m}† (21D 无D0/De主口径)", "—",
-                             f"{_f(r['rmse'], nd)} [{_f(r['rmse_ci_lo'], nd)}, {_f(r['rmse_ci_hi'], nd)}]",
-                             ratio_str])
-        if len(rows) != (7 if b21 is not None else 4):
-            raise ValueError("Burcat 预选模型结果不完整")
-        lines.extend(_table(["目标", "预选模型与特征口径", "Burcat L0", "Burcat 外部 RMSE [95% CI]", "相对 JANAF 倍数"], rows))
-        lines.extend(["", "倍数分母分别为 JANAF 23D 逐折选模池化 RMSE（四条曲线）和 21D 固定 XGB 的 3×5 分组 CV RMSE（三项生成量）。", ""])
+        for t in C.TARGET_ORDER:
+            key = "parity_ML" if t in C.RESIDUAL_BASELINE else "direct"
+            r = a.loc[t, key]
+            rows.append([t, r.locked_family, r.ref, _f(a.at[(t,r.ref),"rmse"]), _f(r.rmse),
+                         f"{r['diff']:+.3f} [{r.diff_lo:+.3f}, {r.diff_hi:+.3f}]"])
+        lines.extend(_table(["目标","模型族","参照","参照 RMSE","模型 RMSE","差值 [95% 区间]"],rows))
+        lines.append("")
     return lines
+
+
+def _controlled_results() -> list[str]:
+    base = OUT / "controlled_review"
+    b = _read_csv(base / "budget_summary.csv")
+    r = _read_csv(base / "replacement_summary.csv")
+    if b is None or r is None:
+        return ["缺少固定配置或替换实验结果，复现步骤见项目 README。", ""]
+    ratios = b.pivot(index="target", columns="model", values="ratio").loc[C.TARGET_ORDER, ["RF","HGB","XGB","NN"]]
+    scores = b.groupby("target")[["row","group","strict","refit"]].median()
+    if ratios.isna().any().any() or len(r) != 24:
+        raise ValueError("配对实验结果不完整")
+    rows = [[t, *[_f(v) for v in scores.loc[t]], *[_f(v,2) for v in ratios.loc[t]]] for t in C.TARGET_ORDER]
+    return [
+        "## 1. 同预算划分与配对基线替换", "",
+        "每族固定一个配置。前四列为各族五轮或五种子平均 RMSE 的中位数，后四列为同族整分子与随机行之比。", "",
+        *_table(["目标","随机行","整分子","严格温区","重拟合", *ratios.columns], rows), "",
+        f"学习基线 FF 相对解析基线 BB 的平均 RMSE 在 {int((r.FF > r.BB).sum())}/{len(r)} 组上升。"
+        "训练扣除项和预测加回项的四种组合见[替换实验](controlled_review/replacement_summary.csv)。", "",
+        "[逐族结果与配对区间](controlled_review/budget_summary.csv) · [外部分层与基线](controlled_review/external_summary.csv)", ""
+    ]
 
 
 def build() -> dict:
@@ -292,15 +287,15 @@ def build() -> dict:
         "",
         f"- 生成时间：{now}",
         "- 数据：159 个三原子分子（94 光谱定值主口径 + 65 估算常数敏感性）、10,127 行、64 个温度点（100–6000 K）、7 个目标；另含 Burcat-40（40 非 JANAF 分子 / 2,470 行）跨库外部验证。",
-        "- 输入：22 项光谱与组成常数 + 温度 T，共 **23 维**；四条解析曲线（Cp、S、Φ、ΔH）统一启用闭式 RRHO Δ-ML 残差基线；Burcat-40 三项生成量外部验证主口径剔除 `{D0, De}` 采用 **21 维无泄漏输入**。",
-        "- 正式协议：5×5 重复分组嵌套交叉验证（内层 3 折分组 × 30 组不截断随机搜索，共 875 条外层折记录）、分子外推三段划分（70/15/15）、双上限温区外推三段划分（严格 <3000 K 与重拟合 <5000 K，测试段 ≥5000 K 报告 159 分子聚类 bootstrap 95% CI）与随机 8:2 上界。",
-        "- 验证段用于 30 组随机搜索选模与同模型保形校准；测试段不参与选模。验证集复用且同分子各行相关，保形覆盖率仅作经验诊断。",
+        "- JANAF 内部使用 23 维输入。Burcat 外部比较从训练和测试矩阵同时去除 D0、De 两列。",
+        "- 验证段复用于选模和校准，同分子温度行相关。区间覆盖率描述已观测测试样本。",
         "",
-        "## 1. 统一四协议误差对照（5 轮匹配均值与 159 分子聚类 95% CI）",
-        "",
+        *_controlled_results(),
+        *_stratified_external_section(),
+        "## 补充实验 · 不同选模预算的历史结果", "",
+        "下表分别使用行留出选模、嵌套选模和温区五种子预测集成。论文表 2 的同预算比较见上方第 1 节。", "",
         *_nested_table(),
         "",
-        *_stratified_external_section(),
         "## 2. 两套三段划分选模明细",
         "",
         "按验证集 RMSE 选模（每模型 30 组搜索）。此处报告种子 42 的单次结果，测试指标使用训练段与验证段合并重拟合后的模型。",
@@ -309,7 +304,7 @@ def build() -> dict:
         "",
         "## 3. 物理基线对照（全四曲线启用闭式 RRHO Δ-ML）",
         "",
-        "四条解析曲线对照闭式 RRHO；三项生成量对照“RRHO + 298 K 元素锚 + 元素增量”。RMSE 降幅为正表示优于基线。",
+        "四条解析曲线对照闭式 RRHO；三项生成量对照“RRHO + 训练首行元素锚 + 元素增量”。RMSE 降幅为正表示优于基线。",
         "",
         *_baseline_table(),
         "",
@@ -323,7 +318,7 @@ def build() -> dict:
         "",
         *_subreport_links(),
         "",
-        "> 17+1 行公开/经典方法 2×2 析因对标（3 轮 × 5 折）、五模式物理知识注入消融、同模型分裂保形校准、Burcat-40 配方分层与 A–E 破局对照见对应子目录。",
+        "> 17+1 行公开/经典方法 2×2 析因对标（3 轮 × 5 折）、五模式物理知识注入消融、同模型分裂保形校准、Burcat-40 来源分层与 A–E 扩展对照见对应子目录。",
         "",
     ]
     REPORT.write_text("\n".join(lines), encoding="utf-8")
@@ -331,18 +326,19 @@ def build() -> dict:
     idx = [
         "# outputs_split3 结果索引",
         "",
+        "- 论文表 2、图 3–5 同预算、基线替换与外部评估：[controlled_review/](controlled_review/)",
         "- 综合总报告：[report_integrated.md](report_integrated.md)",
         "- 5×5 重复分组嵌套交叉验证（3×30 内层选模、四协议 159 分子 CI、94/65 光谱分层、159 分子块置换检验与学习曲线）：[nested_cv/](nested_cv/)",
         "- 17+1 行公开/经典方法 2×2 析因对标（3 轮 × 5 折）、特征关联消融与四曲线敏感性分解：[public_benchmarks/](public_benchmarks/)",
-        "- Burcat-40 跨库零重拟合外部验证（含 21D 无 D0/De 生成量主口径、★1 配方分层、g0_par 可迁移性与 A–E 破局）：[external_validation/report_external_burcat40.md](external_validation/report_external_burcat40.md) ｜ [external_validation/report_breakthrough_control.md](external_validation/report_breakthrough_control.md)",
-        "- 五模式物理知识注入消融与伪偏移验证：[ablation_injection/summary.md](ablation_injection/summary.md)",
+        "- Burcat-40 跨库零重拟合外部验证（扩展实验与 A–E 对照）：[external_validation/report_external_burcat40.md](external_validation/report_external_burcat40.md) ｜ [external_validation/report_breakthrough_control.md](external_validation/report_breakthrough_control.md)",
+        "- 五模式物理知识注入消融：[ablation_injection/summary.md](ablation_injection/summary.md)",
         "- 两套三段划分主结果：[report_split3.md](report_split3.md)",
         "- 物理基线对照：[baselines/](baselines/) ｜ [report_ml_vs_baseline.md](report_ml_vs_baseline.md)",
         "- 族/元素/温度/逐分子误差诊断：[diagnostics/](diagnostics/)",
         "- 同模型分裂保形校准与分布外风险—覆盖：[uq/](uq/)",
         "- 跨段条件斜率稳定性与结构通道分解：[causal/](causal/)",
         "- 多任务神经网络原型（3 种子）：[mtl/](mtl/)",
-        "- 出版级矢量图表（正文 6 主图 `fig01_workflow_panorama..fig06_deployment_diagnostics` 与补充图）由 tools/generate_revision_figures.py 和 tools/generate_round3_figures.py 在本地生成。",
+        "- 出版级矢量图表（正文 6 主图 `fig01_workflow_panorama..fig06_empirical_coverage` 与补充图）由 tools/generate_revision_figures.py 和 tools/generate_round3_figures.py 在本地生成。",
         "",
     ]
     INDEX.write_text("\n".join(idx), encoding="utf-8")

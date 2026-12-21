@@ -876,7 +876,7 @@ def make_fig10_uq_complete(out_dirs: list[Path]) -> None:
 # ------------------------------------------------------------------ 图 11 (M11): 多种子注入消融 + 伪偏移实证
 def make_fig11_injection_pseudo_offset(out_dirs: list[Path]) -> None:
     inj_dir = C.OUT_SPLIT3 / "ablation_injection"
-    # 正文表 4 与支持信息表 S19 同出多基学习器 5 种子实验；图 4(c)/(d) 与 SI 对比
+    # 正文表 4 与支持信息表 S19 同出多基学习器 5 种子实验；基线替换实验由 generate_round3_figures.py 单独绘制
     # 必须读取同一 RF 口径，不能与单基学习器复核运行的 both 行混用。
     agg_all = pd.read_csv(C.OUT_SPLIT3 / "ablation_injection_multibase" / "injection_multibase_summary.csv")
     agg = agg_all[agg_all["base"] == "rf"].copy()
@@ -1213,10 +1213,10 @@ def make_si_figures(out_dirs: list[Path]) -> None:
     ax.set_ylim(0, 3.6)
     ax.axis("off")
     items = [
-        (0.15, 2.55, "#F1F5F9", "#64748B", "M1 直接回归", r"$\hat{y}=f(\mathbf{x})$", "无物理通道（23 维逐点）"),
-        (0.15, 1.75, "#EFF6FF", "#3B75AF", "M2 标签层残差 (Δ-ML)", r"$\hat{y}=b(\mathbf{x})+g(\mathbf{x})$", "RRHO 先验剥离温度主趋势"),
-        (0.15, 0.95, "#ECFDF5", "#2A9D8F", "M3 输出层配分函数层", r"$\hat{y}=\mathcal{F}(\hat{\mathbf{a}}(\mathbf{m}),T)$", r"构造性闭合 $\Phi=S-H/T$"),
-        (0.15, 0.15, "#FFF7ED", "#E76F51", "M4 叠加模式", r"$\hat{y}=\mathcal{F}(\mathbf{x})+g(\mathbf{x})$", r"残差目标混入伪偏移 $b-\mathcal{F}$"),
+        (0.15, 2.55, "#F1F5F9", "#64748B", "I 直接回归", r"$\hat{y}=f(\mathbf{x})$", "无物理通道（23 维逐点）"),
+        (0.15, 1.75, "#EFF6FF", "#3B75AF", "II 解析基线残差 (Δ-ML)", r"$\hat{y}=b(\mathbf{x})+g(\mathbf{x})$", "RRHO 先验剥离温度主趋势"),
+        (0.15, 0.95, "#ECFDF5", "#2A9D8F", "IIIa / IIIb 配分函数", r"$\hat{y}=\mathcal{F}(\hat{\mathbf{a}}(\mathbf{m}),T)$", r"构造性闭合 $\Phi=S-1000\Delta H/T$"),
+        (0.15, 0.15, "#FFF7ED", "#E76F51", "IV 学习基线残差", r"$\hat{y}=\mathcal{F}(\mathbf{x})+g(\mathbf{x})$", r"训练目标 $y-F_{\rm OOF}$"),
     ]
     for x, y, fc, ec, name, eq, note in items:
         ax.add_patch(FancyBboxPatch((x, y), 8.9, 0.65, boxstyle="round,pad=0.04,rounding_size=0.08",
@@ -1224,7 +1224,7 @@ def make_si_figures(out_dirs: list[Path]) -> None:
         ax.text(x + 0.20, y + 0.32, name, va="center", ha="left", fontsize=8.6, fontweight="bold", color=ec)
         ax.text(x + 3.05, y + 0.32, eq, va="center", ha="left", fontsize=9.0, color="#0F172A")
         ax.text(x + 5.95, y + 0.32, note, va="center", ha="left", fontsize=8.0, color="#334155")
-    ax.set_title("物理知识注入位置四模式结构与误差传播机制", fontsize=9.5, fontweight="bold", pad=6)
+    ax.set_title("直接回归、解析残差与配分函数输出", fontsize=9.5, fontweight="bold", pad=6)
     save_fig(fig, out_dirs, "fig_si_injection_schematic")
 
     # SI 图 S2: 跨段条件斜率相对漂移完整 7×23 热图（由原图 10 移入 SI）

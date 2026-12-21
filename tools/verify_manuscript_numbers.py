@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Check the four-protocol table against its source columns and screen other
+"""Check controlled tables against source rows and screen other
 manuscript numbers against a shared reference set. A number found elsewhere
 in the set does not establish that it is correct in context.
 
@@ -43,6 +43,7 @@ STATIC_CONSTANTS: set[float] = {
 # 收集全部实时 CSV 数值与衍生百分比/倍数用于 Layer B 校对
 def build_live_number_bank() -> tuple[set[str], list[float]]:
     csv_paths = [
+        *(OUT / "controlled_review").glob("*summary.csv"),
         OUT / "nested_cv" / "nested_cv_summary.csv",
         OUT / "nested_cv" / "nested_cv_folds.csv",
         OUT / "nested_cv" / "summary_298K_errors.csv",
@@ -168,6 +169,10 @@ def build_live_number_bank() -> tuple[set[str], list[float]]:
             raw_floats.extend(rr.dropna().tolist())
             raw_floats.extend((rr * 100.0).dropna().tolist())
 
+    budget = OUT / "controlled_review" / "budget_summary.csv"
+    if budget.exists():
+        raw_floats.extend(pd.read_csv(budget).groupby("target")[["row","group","strict","refit"]]
+                          .median().to_numpy().ravel())
     fmt_tokens: set[str] = set()
     uniq = sorted({round(v, 8) for v in raw_floats if np.isfinite(v) and abs(v) < 1e9})
     for v in uniq:
@@ -307,7 +312,16 @@ def check_file(tex_path: Path, fmt_tokens: set[str], uniq_vals: list[float]) -> 
 
     table_mismatches = []
     blocks = extract_table_blocks(tex)
-    if tex_path.name == "main.tex":
+    if "controlled-review-v1" in tex or "tab:s_budget" in tex:
+        if __package__:
+            from .review_tables import compare
+        else:
+            from review_tables import compare
+        table_mismatches.extend(compare(blocks, tex_path.name == "main.tex"))
+        for path in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
+            if not (tex_path.parent / path).is_file():
+                table_mismatches.append(dict(location="figure",token=path,context="missing figure"))
+    elif tex_path.name == "main.tex":
         matched = pd.read_csv(OUT / "nested_cv" / "four_protocols" / "four_protocols_matched_5rep.csv")
         table_mismatches.extend(check_fourway_table(blocks.get("tab:fourway", ""), matched))
     for lbl, blk in blocks.items():
@@ -387,7 +401,7 @@ def main() -> int:
         total_errors += len(pm) + len(tm) + len(sent)
 
     if total_errors == 0:
-        print("\n[N4 Audit] PASS: four-protocol table and numeric screening checks passed.")
+        print("\n[N4 Audit] PASS: source-table checks and numeric screening passed.")
         return 0
     print(f"\n[N4 Audit] FAIL: {total_errors} audit errors found.")
     return 1

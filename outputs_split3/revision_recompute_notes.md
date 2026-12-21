@@ -1,4 +1,6 @@
-# 审稿修订重算记录（Round-3 统一基准，2026-12-20 核对）
+# 嵌套验证与扩展实验记录
+
+本文记录早期调参和外部扩展实验。正文表 2、图 3–5 和表 5 的固定配置与配对比较见[当前综合报告](report_integrated.md)。
 
 环境：Windows + `.`；所有命令在工程根目录下执行（`.venv-gpu\Scripts\python.exe`），CSV 以 UTF-8-SIG/UTF-8 写出。本文档汇总第三轮大修（N1–N10 + RQ1–RQ3 精简主结构）完成后的当前工作口径与实测数值；与第一/二轮历史记录相比，旧版嵌套 4 组折内近似、Burcat 23D 含 $D_0/D_e$ 生成量与单次 15 行对标均已替换为下述最新产物。
 
@@ -55,7 +57,7 @@ python tools\plot_external_burcat40_comparison.py  # 刷新 Burcat-40 外部对�
   - $S^\circ$ (`HGB†`): `7.337 [5.081, 9.747]`（L0 `7.758`，`1.12×`；`L0 + g0_par` 降至 **`6.199`** `-20.1%`，`HGB + g0_par` 达 `6.191`）
   - $\Phi$ (`HGB†`): `5.997 [4.767, 7.105]`（L0 `5.910`，`0.99×`；`L0 + g0_par` 降至 **`3.768`** `-36.2%`，`HGB + g0_par` 达 `3.916`）
   - $\Delta H$ (`XGB†`): `12.875 [4.860, 20.424]`（L0 `12.539`，`2.83×`）
-  - 全四模型明细见 `outputs_split3/external_validation/burcat40_table11_tuned_allmodels.md`（正文表 5 / 支持信息表 S18）。
+  - 全四模型明细见 `outputs_split3/external_validation/burcat40_table11_tuned_allmodels.md`（23 维扩展对照）。
 - **三项生成量（N2：剔除 $\{D_0,D_e\}$ 的 21 维无泄漏主口径，来自 `burcat40_formation_no_d0de.csv`）**：
   - Burcat-40 (`XGB†`, 21D): $\Delta_f H$ **`217.0 [174.1, 258.2]`**（JANAF 21D 3×5 CV `154.7`）、$\Delta_f G$ **`211.2 [150.3, 268.1]`**（JANAF 21D `142.2`）、$\lg K_f$ **`16.28 [11.53, 20.64]`**（JANAF 21D `12.16`）。
   - 含 $\{D_0,D_e\}$ 23D 敏感性对比：`XGB†` 为 `238.7 / 197.3 / 17.01`。
@@ -64,7 +66,7 @@ python tools\plot_external_burcat40_comparison.py  # 刷新 Burcat-40 外部对�
   - 含非谐/电子态修正的非 RRHO 子集（17 分子）在 $L_0$ 误差 `9.608 / 10.677 / 7.268` 下实现温和正迁移：$C_p$ `9.193 (+4.3%)`、$S^\circ$ `9.441 (+11.6%)`、$\Phi$ `6.444 (+11.3%)`；37 个同元素物种 $S^\circ/\Phi$ 分别获 `+14.4% / +14.2%` 增益。
 - **A–E 物理完备度与壳层破局（`breakthrough_control_*.csv`）**：
   - 引入官方 $g_0^{\mathrm{true}}$ 后，Burcat-40 `L0` 降至 $S^\circ$ `5.678`、$\Phi$ `3.005`（$\mathrm{C}_2\mathrm{O}$ 由 `11.16/9.76` 降至 `2.55/0.90`）；
-  - 引入 4 项零成本周期表壳层计数后，未见元素 Ge$_3$ 树模型过修正峰值从 `14.07–15.51` 消除至 **`0.82–1.74`**（D 档）与 **`0.69–1.31`**（E 档），而高激发态 5 物种 $C_p$ 仍受限于未观测电子激发态（`16.93–17.33`）。
+- 三个含 Ge 分子（GeCl₂、GeBr₂、GeS₂）的 HGB 熵最大绝对误差在 A、D、E 档为 15.508、0.819、0.686。全库 E 档 HGB 熵 RMSE 为 5.973，对应解析值为 5.678。五个热容偏差较大物种的 RF 误差在 A–E 档为 16.93–17.11。
 - **PClF / POCl 核查结论**：两者 Burcat NASA header 均记录 `HF298 = -269.299 kJ/mol`（多项式复算 `-269.2974 kJ/mol`），属原始数据库巧合而非脚本错误；两分子 $C_p$、$S^\circ$、$\Delta_f G$ 与元素参考态各异。
 
 ---
@@ -81,7 +83,7 @@ python tools\revision_table7_ci.py
 - **输入与规模**：`outputs_split3/public_benchmarks/public_methods/public_methods_oof_predictions.csv`（**3,098,862** 行 OOF 预测，18 组方法共 102 个有效方法与目标组合，每个组合经 3 轮 × 5 折分组交叉验证得到 `n = 30,381`）。
 - **输出**：`outputs_split3/public_benchmarks/public_methods/table7_ci_15rows.md`（正文表 6 / 支持信息表 S12–S13 完整 18 行 CI 汇总）、`table7_ci_15rows_wide.csv`、`table7_ci_long_recomputed.csv`、`table7_ci_vs_stored_diff.csv`（与 `public_methods_summary.csv` 最大绝对差 `0.0`）。
 - **2×2 析因（信息集 23D vs 34D × 模型家族 Ridge vs Δ-ML XGB）与代表数值**：
-  - `Ridge (23D raw)` $C_p$ `2.186`（全场最低），$S^\circ$ `7.432`，$\Delta_f H$ `220.6`；
+  - `Ridge (23D raw)` $C_p$ `2.186`（点估计最低），$S^\circ$ `7.642`，$\Delta_f H$ `220.6`；
   - `Ridge (RRHO desc, 34D)` $C_p$ `2.194`，$S^\circ$ `6.790`，$\Phi$ `6.178`；
   - `Δ-ML XGB (23D)` $C_p$ `2.301`，$S^\circ$ `6.471`，$\Phi$ `5.939`，$\Delta H$ `4.421`，$\Delta_f H$ `160.9`；
   - `Δ-ML XGB (34D RRHO desc)` $C_p$ `2.235`，$S^\circ$ **`6.089`**，$\Phi$ **`5.598`**，$\Delta H$ **`4.275`**，$\Delta_f H$ `176.1`；
@@ -94,12 +96,10 @@ python tools\revision_table7_ci.py
 ## 4. 双原子 183 分子复核与五模式注入消融（正文表 4 / SI 表 S19 / SI 表 S21）
 
 - **双原子 183 分子主协议**（`tools/revision_diatomic_main.py` → `outputs_diatomic/main_protocol_summary.md`，支持信息表 S21）：5 种子 × 4 模型族（30 组超参搜索、train+val 重拟合），`molecule3` 测试 RMSE 为 $C_p$ `5.221±0.899`（基线 `6.814`）、$S^\circ$ `6.989±2.479`（`12.015`）、$\Phi$ `5.485±1.907`（`9.668`）、$\Delta H$ `11.252±3.028`（`15.360`）；`temperature3` refit 测试 RMSE 达 $C_p$ `2.630`、$S^\circ$ `1.411`、$\Phi$ `0.671`、$\Delta H$ `5.093`。
-- **五模式物理注入消融**（`outputs_split3/ablation_injection_multibase/summary.md`，正文表 4 与 SI 表 S19）：RF 与 NN 双基座 5 种子一致证实模式 II/III 显著优于直接回归（尤其严格温区），而模式 IV 双层叠加因构造性伪偏移占残差信号 **63%–72%**（分子）与 **80%–90%**（温区，负相关 `-0.78` 至 `-0.98`）而退化。
+- 五模式实验见 ablation_injection_multibase。交叉替换的 24 组中，严格温区 RF 焓增量是 FF 优于 BB 的一组。
 
----
+## 5. 解读范围
 
-## 5. 限制与口径说明清单
-
-1. 固定温区划分（`<3000 K` / `<5000 K`）下的多种子 `±SD` 仅反映模型初始化随机性；正文统计推断与置信区间以 **159 分子聚类 bootstrap 95% CI** 为准（`temp_159mol_bootstrap_ci.csv`）。
-2. Burcat-40 中部分条目由 G3B3 频率 + RRHO 生成，按配方分层（★1）可区分“族内残差记忆”与“两库生成配方差异”，非 RRHO 含修正子集（17 分子）已出现温和正迁移。
-3. `tools/verify_manuscript_numbers.py` 按目标与列核对正文四协议表的数值。其余数字采用参考集合筛查，不能单凭筛查结果判断数字的语义或位置正确。
+固定温区下的标准差反映拟合种子变化。表 2 先按种子计分再求均值。旧温区集成在预测层平均，分开列于综合报告的补充实验。
+文献标记、元素和几何来源分层可重叠。按全温区热容误差分组需要外部标签，用于事后诊断。
+核对脚本对表 2、4、5、S16、S23 和 S24 逐行校验。其他数字使用参考值集合筛查，仍需要结合上下文解释。
