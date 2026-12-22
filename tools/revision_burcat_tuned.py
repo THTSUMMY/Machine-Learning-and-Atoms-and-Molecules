@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Burcat-40 外部验证重算（回应审稿意见版）。
 
-三块内容，全部零外部泄漏：
+以下为 23 维扩展对照，生成量输入含解离能。表 5 使用 review_external.py。
 1) 调参版（tuned）：每个目标从 outputs_split3/nested_cv/nested_cv_folds.csv 取
    5×5 嵌套 CV 逐折嵌套选中的模型族（25 折众数）与该族 best_params 的众数，
    在全部 159 个 JANAF 三原子分子上重拟合，在 Burcat-40 上零重拟合推理。

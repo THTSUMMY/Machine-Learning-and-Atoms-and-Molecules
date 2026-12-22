@@ -1,11 +1,11 @@
 # 三原子热化学：23 维主模型、四协议与跨库外部验证综合报告
 
-- 生成时间：2026-12-21 15:36
+- 生成时间：2026-12-22 16:17
 - 数据：159 个三原子分子（94 光谱定值主口径 + 65 估算常数敏感性）、10,127 行、64 个温度点（100–6000 K）、7 个目标；另含 Burcat-40（40 非 JANAF 分子 / 2,470 行）跨库外部验证。
-- JANAF 内部使用 23 维输入。Burcat 外部比较从训练和测试矩阵同时去除 D0、De 两列。
+- JANAF 内部使用 23 维输入。Burcat 外部主分析从训练和测试矩阵同时去除 D0、De 两列。
 - 验证段复用于选模和校准，同分子温度行相关。区间覆盖率描述已观测测试样本。
 
-## 1. 同预算划分与配对基线替换
+## 1. 同预算划分与物理注入
 
 每族固定一个配置。前四列为各族五轮或五种子平均 RMSE 的中位数，后四列为同族整分子与随机行之比。
 
@@ -19,11 +19,17 @@
 | fG | 12.768 | 141.368 | 218.863 | 74.978 | 12.66 | 10.94 | 3.91 | 13.25 |
 | logKf | 7.227 | 12.891 | 4.339 | 1.762 | 1.70 | 1.88 | 1.77 | 1.88 |
 
-学习基线 FF 相对解析基线 BB 的平均 RMSE 在 23/24 组上升。训练扣除项和预测加回项的四种组合见[替换实验](controlled_review/replacement_summary.csv)。
-
 [逐族结果与配对区间](controlled_review/budget_summary.csv) · [外部分层与基线](controlled_review/external_summary.csv)
 
-## 1b. JANAF 光谱定值主口径（94 分子）与估算常数敏感性（65 分子）
+随机行与整分子之间有 4/7 个目标更换首位模型族，整分子与严格温区之间有 7/7 个。
+
+表 4、图 4c、d 与表 S19 共用 [RF 与 NN 五模式](ablation_injection_multibase/summary.md)。IV 的平均 RMSE 在 23/24 组高于 II。严格温区 RF 焓增量 II → IV 为 7.930 → 3.521 kJ/mol。
+
+表 S24 [独立交叉替换](controlled_review/replacement_summary.csv)中，FF 在 23/24 组高于 BB。严格温区 RF 焓增量 BB → FF 为 7.929 → 3.520 kJ/mol。
+
+表 S25 训练折外 RMS(B−F_OOF)/RMS(y−B) 的五种子均值为 44%–97%。另列[种子 42 的 RF 测试诊断](ablation_injection/summary.md)。均方根之比不代表方差贡献。
+
+## 1b. JANAF 光谱定值组（94 分子）与估算常数敏感性（65 分子）
 
 | 目标 | 全部 159 分子 RMSE [95% CI] | 94 光谱定值 RMSE (相对 L0 增益) | 65 估算敏感性 RMSE (相对 L0 增益) |
 |---|---|---|---|
@@ -36,6 +42,10 @@
 | logKf | 11.796 [10.313, 13.236] | 12.163 [9.813, 14.420] | 11.250 [9.575, 12.865] |
 
 ## 1c. Burcat-40 外部验证（七项目标统一 21 维）
+
+表 5 与图 5 取 [review_external.py](../tools/review_external.py) 的 [external_summary.csv](controlled_review/external_summary.csv)。全库取 group=all。训练与外部矩阵均去除 D0、De。XGB 使用 JANAF 25 个外折最优配置的众数，种子 42，CPU 单线程。配对区间以分子为单位重采样 2000 次。
+
+表 S17 单列 [CUDA 与 CPU 对照](external_validation/report_external_burcat40.md)。表 S18 以含解离能的 23 维为起点，A–C 为 23 维，D 为 27 维，E 为 28 维。
 
 四曲线比较奇偶 RRHO 加残差与奇偶 RRHO，生成量比较直接 XGB 与标准化岭回归。差值小于零表示模型改善。
 
@@ -130,9 +140,10 @@
 - [5×5 重复分组嵌套交叉验证（3×30内层选模与四协议对照）](nested_cv)
 - [94 光谱定值主口径与 65 估算敏感性分层](nested_cv/nested_cv_provenance_stratified.csv)
 - [17+1 行公开/经典方法与 2×2 析因对标（3 轮 × 5 折）](public_benchmarks)
-- [Burcat-40 扩展实验（23 维曲线与 21 维生成量）](external_validation/report_external_burcat40.md)
+- [Burcat-40 主分析与后端复核（表 5、表 S17）](external_validation/report_external_burcat40.md)
 - [电子简并与周期表壳层扩展对照（A–E）](external_validation/report_breakthrough_control.md)
-- [五模式物理知识注入消融](ablation_injection/summary.md)
+- [RF 与 NN 五模式（表 4、图 4c、d、表 S19）](ablation_injection_multibase/summary.md)
+- [训练与测试基线差值（表 S25）](ablation_injection/summary.md)
 - [两套三段划分与选模明细](report_split3.md)
 - [物理基线对照](baselines)
 - [误差分解诊断](diagnostics)

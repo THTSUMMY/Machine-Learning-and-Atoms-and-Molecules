@@ -1,5 +1,7 @@
-# 单基学习器的补充实验
+# 物理知识注入与残差构造
 
-本目录的 injection_multi_summary.csv 为 RF 单基学习器实验。表 4 与表 S19 的五模式数据见 [RF 和 NN 汇总表](../ablation_injection_multibase/injection_multibase_summary.csv)。图 4 与表 S24 使用[训练扣除项和预测加回项的交叉替换](../controlled_review/replacement_summary.csv)。
+- [RF 与 NN 的五模式结果](../ablation_injection_multibase/summary.md)对应表 4、图 4c、d 和表 S19。
+- [交叉替换结果](../controlled_review/replacement_summary.csv)对应表 S24。
+- [基线差值与相关性](summary.md)对应表 S25，分别列出训练折外统计与种子 42 的 RF 测试诊断。
 
-pseudo_offset_summary.csv 中的均方根比值描述两个量的相对尺度，二者相关，不能将此比值解释为噪声贡献。
+本目录保留 RF 单独运行记录。五模式正文比较统一用相邻目录 ablation_injection_multibase 下的汇总表。

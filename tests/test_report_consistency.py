@@ -144,3 +144,63 @@ def test_paired_external_strata_recompute_from_molecules():
             assert rmse == pytest.approx(row.rmse)
             assert rmse - np.sqrt(selected[row.ref].sum() / row.n_rows) == pytest.approx(row.diff)
             assert row.macro_rmse == pytest.approx(np.sqrt(selected[row.method] / selected.n).mean())
+
+
+def test_burcat_backend_sources():
+    audit = pd.read_csv(REVIEW / "xgb_backend_audit.csv")
+    assert len(audit) == 15 and not audit.duplicated(["target", "n_features", "device", "n_jobs"]).any()
+    assert audit.groupby("target").params.nunique().eq(1).all()
+    assert audit.seed.eq(42).all() and audit.n_test.eq(2470).all()
+    primary = pd.read_csv(REVIEW / "external_summary.csv")
+    primary = primary.query("group=='all' and method=='direct'").set_index("target")
+    supplement = pd.read_csv(REVIEW.parent / "external_validation/burcat40_formation_no_d0de.csv")
+    supplement = supplement.query("eval_dataset=='burcat_all_40' and model=='xgboost' "
+                                  "and hparam_regime=='nested_25fold_mode'").set_index(["target", "n_features"])
+    for row in audit.itertuples():
+        if row.device == "cpu":
+            if row.n_jobs == -1:
+                assert pd.isna(row.reference_rmse)
+                continue
+            assert row.n_features == 21 and row.n_jobs == 1
+            expected = primary.at[row.target, "rmse"]
+        else:
+            assert row.device.startswith("cuda")
+            expected = supplement.at[(row.target, row.n_features), "rmse"]
+        assert row.rmse == pytest.approx(expected, abs=1e-6)
+        assert row.reference_rmse == pytest.approx(expected, abs=1e-6)
+
+
+def test_burcat_source_labels_and_feature_ladder():
+    ext = REVIEW.parent / "external_validation"
+    src = pd.read_csv(ROOT / "data/processed/burcat_external_provenance.csv").set_index("molecule")
+    marked = src.burcat_ref.str.contains("G3B3", case=False, na=False)
+    groups = pd.read_csv(REVIEW / "external_groups.csv").set_index("molecule")
+    assert marked.index.is_unique and marked.equals(groups.G3B3.reindex(marked.index))
+    assert (groups.G3B3 & groups["post_lt0.25"]).sum() == 10
+    mol = pd.read_csv(ext / "burcat40_per_molecule_stratified.csv")
+    assert mol.is_g3b3.equals(mol.molecule.map(marked))
+    strata = pd.read_csv(ext / "burcat40_source_stratified.csv")
+    for label, count, rows in [("recipe_g3b3_10", 10, 630), ("recipe_non_g3b3_30", 30, 1840)]:
+        part = strata[strata.stratum == label]
+        assert len(part) and part.n_molecules.eq(count).all() and part.n_rows.eq(rows).all()
+    for file in ["breakthrough_control_janaf_5fold.csv", "breakthrough_control_burcat40.csv"]:
+        df = pd.read_csv(ext / file).query("model != 'L0_baseline'")
+        expected = df.config.str[0].map(dict(A=23, B=23, C=23, D=27, E=28))
+        assert df.n_features.eq(expected).all()
+
+
+def test_five_modes_and_crossed_results_have_separate_sources():
+    folder = REVIEW.parent / "ablation_injection_multibase"
+    raw = pd.read_csv(folder / "injection_multibase_raw.csv")
+    keys = ["base", "protocol", "target", "mode"]
+    scores = raw.groupby(keys).rmse.agg(["mean", "std", "count"])
+    stored = pd.read_csv(folder / "injection_multibase_summary.csv").set_index(keys).sort_index()
+    assert len(scores) == 120 and scores["count"].eq(5).all()
+    np.testing.assert_allclose(scores[["mean", "std"]], stored[["rmse_mean", "rmse_sd"]])
+    key = ("rf", "temperature3_strict3000", "H-H(Tr)")
+    m = scores["mean"].unstack().loc[key]
+    r = pd.read_csv(REVIEW / "replacement_summary.csv").set_index(keys[:3]).loc[key]
+    report = "\n".join(integrated._controlled_results())
+    assert f"II → IV 为 {m.residual:.3f} → {m.both:.3f}" in report
+    assert f"BB → FF 为 {r.BB:.3f} → {r.FF:.3f}" in report
+    assert report in (REVIEW.parent / "report_integrated.md").read_text(encoding="utf-8")

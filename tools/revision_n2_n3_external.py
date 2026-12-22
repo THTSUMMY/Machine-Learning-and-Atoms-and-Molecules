@@ -162,7 +162,7 @@ def run_n3_janaf_provenance_stratified() -> pd.DataFrame:
 
 def run_n2_formation_no_d0de(params_mode: dict, prespec: dict) -> pd.DataFrame:
     """★2: 外部集 Burcat-40 与内部 JANAF-159 生成量（fH/fG/logKf）去除 D0/De 泄漏对照。"""
-    print("\n=== N2 (★2): Formation Targets With vs Without {D0, De} (21D Leak-Free Primary vs 23D) ===")
+    print("\n=== N2 (★2): Formation Targets With vs Without {D0, De} (21D vs 23D sensitivity) ===")
     tr_df = pd.read_csv(C.CLEAN_CSV, encoding="utf-8-sig")
     te_df = pd.read_csv(BURCAT_CSV, encoding="utf-8-sig")
     b_prov = pd.read_csv(BURCAT_PROV, encoding="utf-8-sig")
@@ -187,9 +187,14 @@ def run_n2_formation_no_d0de(params_mode: dict, prespec: dict) -> pd.DataFrame:
                 ok_tr, ok_te = np.isfinite(y_tr), np.isfinite(y_te)
                 for mod in MODELS:
                     params = params_mode[(tgt, mod)] if use_modal else None
-                    _, pred = T._fit_predict(
+                    estimator, pred = T._fit_predict(
                         mod, Xtr_ext.iloc[ok_tr], y_tr[ok_tr], Xte_ext.iloc[ok_te],
                         SEED, baseline_col=None, params=params)
+                    backend = {}
+                    if mod == "xgboost":
+                        config = json.loads(estimator.get_booster().save_config())
+                        runtime = config["learner"]["generic_param"]
+                        backend = {"xgb_device": runtime["device"], "xgb_nthread": runtime["nthread"]}
                     p_df = pd.DataFrame({
                         "molecule": te_df["molecule"].to_numpy()[ok_te],
                         "T/K": te_df["T/K"].to_numpy(float)[ok_te],
@@ -202,7 +207,7 @@ def run_n2_formation_no_d0de(params_mode: dict, prespec: dict) -> pd.DataFrame:
                         m_pt, m_lo, m_hi = nested_cv.cluster_bootstrap_ci(sub, "mae", n_boot=1000, seed=SEED + 1)
                         r2_pt, r2_lo, r2_hi = nested_cv.cluster_bootstrap_ci(sub, "r2", n_boot=1000, seed=SEED + 2)
                         rows.append(dict(
-                            eval_dataset=scope, feature_set=feat_label, n_features=len(use_cols),
+                            eval_dataset=scope, feature_set=feat_label, n_features=len(use_cols), **backend,
                             hparam_regime=h_label, target=tgt, model=mod,
                             is_prespec_family=(mod == prespec[tgt]),
                             n_molecules=int(sub["molecule"].nunique()), n_rows=int(len(sub)),
@@ -287,6 +292,7 @@ def run_n3_burcat_stratified_and_dual_db(params_mode: dict, prespec: dict) -> tu
     b_prov["rrho_regime"] = np.where(b_prov["cp_rrho_rmse"] < 0.25, "near_pure_rrho_lt0.25", "anharm_elec_ge0.25")
     b_prov["is_anharm_ge1"] = b_prov["cp_rrho_rmse"] >= 1.0
 
+    n_marked = int(b_prov["is_g3b3"].sum())
     ref_map = b_prov.set_index("molecule")["is_g3b3"].to_dict()
     rrho_map = b_prov.set_index("molecule")["rrho_regime"].to_dict()
     ge1_map = b_prov.set_index("molecule")["is_anharm_ge1"].to_dict()
@@ -299,8 +305,8 @@ def run_n3_burcat_stratified_and_dual_db(params_mode: dict, prespec: dict) -> tu
 
     strata_defs = [
         ("all_40", np.ones(len(b_df), dtype=bool)),
-        ("recipe_g3b3_10", b_df["is_g3b3"].to_numpy(bool)),
-        ("recipe_non_g3b3_30", ~b_df["is_g3b3"].to_numpy(bool)),
+        (f"recipe_g3b3_{n_marked}", b_df["is_g3b3"].to_numpy(bool)),
+        (f"recipe_non_g3b3_{len(b_prov)-n_marked}", ~b_df["is_g3b3"].to_numpy(bool)),
         ("rrho_near_pure_lt0.25_23", (b_df["rrho_regime"] == "near_pure_rrho_lt0.25").to_numpy()),
         ("rrho_anharm_ge0.25_17", (b_df["rrho_regime"] == "anharm_elec_ge0.25").to_numpy()),
         ("rrho_anharm_ge1.0_13", b_df["is_anharm_ge1"].to_numpy(bool)),
@@ -404,7 +410,7 @@ def run_n3_burcat_stratified_and_dual_db(params_mode: dict, prespec: dict) -> tu
         ("Burcat", "all_40", b_df),
         ("Burcat", "near_pure_rrho_23", b_df[b_df["rrho_regime"] == "near_pure_rrho_lt0.25"]),
         ("Burcat", "anharm_elec_17", b_df[b_df["rrho_regime"] == "anharm_elec_ge0.25"]),
-        ("Burcat", "recipe_g3b3_10", b_df[b_df["is_g3b3"]]),
+        ("Burcat", f"recipe_g3b3_{n_marked}", b_df[b_df["is_g3b3"]]),
         ("Burcat", "unseen_Ge_3", b_df[~b_df["in_janaf_elements"]]),
     ]
     for db_name, grp_name, sub in db_groups:

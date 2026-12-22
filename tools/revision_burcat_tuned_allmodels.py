@@ -122,7 +122,7 @@ def main():
     lines = ["# 23 维扩展实验 · Burcat-40 外部验证四类学习器 × 25 折嵌套最优超参（零重拟合，23D 口径）\n",
              "每模型取该族 25 折（内层 3 折分组 × 30 组）逐折 best_params 众数，在 159 个全训分子上重拟合，Burcat-40 零重拟合推理；",
              "1000 次分子聚类 bootstrap 95% CI。rrho=RRHO 残差基线，g0par=宇称校正 g0_par 残差基线。",
-             "注：三项生成量（fH/fG/logKf）无 `{D0, De}` 泄漏的 **21 维 CUDA 对照** 见 `burcat40_formation_no_d0de.csv`（支持信息表 S17 CUDA，XGB†: fH=217.0, fG=211.2, lgKf=16.28）；补充分层见 `burcat40_source_stratified.csv`；完整叙述见 [report_external_burcat40.md](report_external_burcat40.md)。\n",
+             "表 5 用 ../controlled_review/external_summary.csv 的 21 维 CPU 单线程结果。表 S17 的 21 维 CUDA 复核及含解离能的 23 维敏感性结果见 burcat40_formation_no_d0de.csv（nested_25fold_mode）。补充分层见 `burcat40_source_stratified.csv`；完整叙述见 [report_external_burcat40.md](report_external_burcat40.md)。\n",
              "| 目标 | 模型 | RRHO RMSE [95%CI] | g0_par RMSE [95%CI] | L0 rrho | L0 g0par |",
              "|---|---|---|---|---|---|"]
     for tgt in TARGETS:

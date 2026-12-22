@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """受控物理与周期表壳层破局对照实验（JANAF-159 五折分组 CV + Burcat-40 零重拟合）。
 
-对比 5 档零目标泄漏递进配置（固定使用 JANAF 5×5 嵌套 CV 各家族 25 折众数超参，
+对比 5 档含解离能的扩展配置（固定使用 JANAF 5×5 嵌套 CV 各家族 25 折众数超参，
 绝不进行外部调参或事后选模）：
   A_23D_RRHO_g1       : 23 维 + 标准 RRHO (g0 = 1)
   B_23D_RRHO_gpar     : 23 维 + 零泄漏奇偶 RRHO (g0_par)
@@ -380,9 +380,9 @@ def main() -> int:
 
     # ---------- 3) Write concise markdown report ----------
     lines = [
-        "# 电子基态简并度与周期表价壳层特征受控破局对照报告",
+        "# 表 S18 电子基态简并度与周期表壳层扩展实验",
         "",
-        "固定采用 JANAF 5×5 嵌套 CV 各家族 25 折众数超参，在 JANAF-159 五折整分子分组 CV 与 Burcat-40 零重拟合外部验证上对比 5 档零泄漏递进配置。",
+        "固定采用 JANAF 5×5 嵌套 CV 各家族 25 折众数超参，在 JANAF-159 五折整分子分组 CV 与 Burcat-40 零重拟合外部验证上比较五档输入。A–C 在 23 维上改变简并度，D 在 B 上加四项壳层特征（27 维），E 在 D 上采用查表基线并增加简并度对数（28 维）。各档保留解离能，生成量属于敏感性结果。表 5 的七项目标另用 21 维，来源为 ../controlled_review/external_summary.csv。",
         "",
         "## 1. Burcat-40 跨库关键目标对照（预选模型 † 与 L0 解析基线）",
         "",
@@ -403,9 +403,9 @@ def main() -> int:
 
     lines.extend([
         "",
-        "## 2. Ge 未见元素伪偏移与 C2O 偶数电子三重态诊断（Burcat-40）",
+        "## 2. 含 Ge 分子熵误差与 C2O 偶数电子三重态诊断（Burcat-40）",
         "",
-        "| 配置 | $S^\\circ$ Ge3 max\\|err\\| (HGB†) | $S^\\circ$ Ge3 max\\|err\\| (RF) | $S^\\circ$ C2O RMSE (HGB†) | $S^\\circ$ 37同元素中位 (RF) | $C_p$ 高激发5分子 RMSE (RF†) |",
+        "| 配置 | $S^\\circ$ Ge3 max\\|err\\| (HGB†) | $S^\\circ$ Ge3 max\\|err\\| (RF) | $S^\\circ$ C2O RMSE (HGB†) | $S^\\circ$ 37同元素中位 (RF) | $C_p$ 五物种 RMSE (RF†) |",
         "|---|---:|---:|---:|---:|---:|",
     ])
     bdiag = diag_df[diag_df["dataset"] == "Burcat-40"]
@@ -414,9 +414,9 @@ def main() -> int:
         def _d(tgt, m, col):
             return float(sub[(sub["target"] == tgt) & (sub["model"] == m)][col].iloc[0])
         lines.append(
-            f"| `{cfg_name}` | {_d('S','HGB','ge3_max_abs_err'):.2f} | {_d('S','RF','ge3_max_abs_err'):.2f} | "
-            f"{_d('S','HGB','c2o_rmse'):.2f} | {_d('S','RF','same37_mol_median_rmse'):.2f} | "
-            f"{_d('Cp','RF','high_exc5_rmse'):.2f} |"
+            f"| `{cfg_name}` | {_d('S','HGB','ge3_max_abs_err'):.3f} | {_d('S','RF','ge3_max_abs_err'):.3f} | "
+            f"{_d('S','HGB','c2o_rmse'):.3f} | {_d('S','RF','same37_mol_median_rmse'):.3f} | "
+            f"{_d('Cp','RF','high_exc5_rmse'):.3f} |"
         )
 
     (OUT / "report_breakthrough_control.md").write_text("\n".join(lines), encoding="utf-8")

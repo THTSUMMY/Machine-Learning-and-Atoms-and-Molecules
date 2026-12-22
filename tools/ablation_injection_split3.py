@@ -10,7 +10,7 @@
   metrics.csv          协议 × 模式 × 目标 的 RMSE / R²
   by_molecule.csv      逐分子 RMSE（用于分子间 mean / median / p90）
   strata.csv           低温段 / 高温段 / 全温区 的 RMSE
-  summary.md           人读摘要
+  summary_single_seed.md           人读摘要
 """
 from __future__ import annotations
 
@@ -145,8 +145,8 @@ def main() -> None:
             if len(s):
                 lines.append(f"  {mode}: median {s.rmse.median():.3f}, "
                              f"p90 {s.rmse.quantile(0.9):.3f}")
-    (OUT / "summary.md").write_text("\n".join(lines), encoding="utf-8")
-    print("写出 summary.md")
+    (OUT / "summary_single_seed.md").write_text("\n".join(lines), encoding="utf-8")
+    print("写出 summary_single_seed.md")
 
 
 if __name__ == "__main__":

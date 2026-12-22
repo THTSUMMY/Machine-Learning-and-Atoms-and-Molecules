@@ -424,7 +424,7 @@ def make_fig15_burcat40_allmodels(out_dirs: list[Path] | None = None) -> None:
     ax2.set_xticks(x2)
     ax2.set_xticklabels(lbl_f, fontsize=9.2)
     ax2.set_ylabel("测试集 RMSE（对数坐标，95% CI）", fontsize=9.5)
-    ax2.set_title("(b) 三项生成量 (23D 敏感性对照; 21D 无泄漏主口径见正文表 5)", fontsize=9.8, pad=8)
+    ax2.set_title("(b) 三项生成量 (23D 敏感性对照; 21 维 CPU 单线程主分析见表 5)", fontsize=9.8, pad=8)
     ax2.legend(frameon=True, facecolor="white", fontsize=7.6, ncol=2, loc="upper right")
     ax2.grid(axis="y", ls="--", alpha=0.35, which="both")
     ax2.text(0.02, 0.96, "† 标注 JANAF 5×5 嵌套 CV 预先锁定模型\n（括号内为相对 JANAF 嵌套误差倍数）",

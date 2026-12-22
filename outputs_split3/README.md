@@ -1,11 +1,11 @@
 # outputs_split3 结果索引
 
-- 论文表 2、图 3–5 同预算、基线替换与外部评估：[controlled_review/](controlled_review/)
+- 表 2 与图 3 同预算、表 S24 交叉替换、表 5 与图 5 外部评估：[controlled_review/](controlled_review/)
 - 综合总报告：[report_integrated.md](report_integrated.md)
 - 5×5 重复分组嵌套交叉验证（3×30 内层选模、四协议 159 分子 CI、94/65 光谱分层、159 分子块置换检验与学习曲线）：[nested_cv/](nested_cv/)
 - 17+1 行公开/经典方法 2×2 析因对标（3 轮 × 5 折）、特征关联消融与四曲线敏感性分解：[public_benchmarks/](public_benchmarks/)
 - Burcat-40 跨库零重拟合外部验证（扩展实验与 A–E 对照）：[external_validation/report_external_burcat40.md](external_validation/report_external_burcat40.md) ｜ [external_validation/report_breakthrough_control.md](external_validation/report_breakthrough_control.md)
-- 五模式物理知识注入消融：[ablation_injection/summary.md](ablation_injection/summary.md)
+- 表 4、图 4c、d 和表 S19 [五模式消融](ablation_injection_multibase/summary.md) · 表 S25 [基线差值](ablation_injection/summary.md)
 - 两套三段划分主结果：[report_split3.md](report_split3.md)
 - 物理基线对照：[baselines/](baselines/) ｜ [report_ml_vs_baseline.md](report_ml_vs_baseline.md)
 - 族/元素/温度/逐分子误差诊断：[diagnostics/](diagnostics/)

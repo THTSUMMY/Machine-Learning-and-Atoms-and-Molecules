@@ -876,7 +876,7 @@ def make_fig10_uq_complete(out_dirs: list[Path]) -> None:
 # ------------------------------------------------------------------ 图 11 (M11): 多种子注入消融 + 伪偏移实证
 def make_fig11_injection_pseudo_offset(out_dirs: list[Path]) -> None:
     inj_dir = C.OUT_SPLIT3 / "ablation_injection"
-    # 正文表 4 与支持信息表 S19 同出多基学习器 5 种子实验；基线替换实验由 generate_round3_figures.py 单独绘制
+    # 表 4、图 4c/d 与表 S19 同出多基学习器 5 种子实验。独立交叉替换见表 S24。
     # 必须读取同一 RF 口径，不能与单基学习器复核运行的 both 行混用。
     agg_all = pd.read_csv(C.OUT_SPLIT3 / "ablation_injection_multibase" / "injection_multibase_summary.csv")
     agg = agg_all[agg_all["base"] == "rf"].copy()

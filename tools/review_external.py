@@ -153,5 +153,63 @@ def run():
     print(groups.sum())
 
 
-if __name__=="__main__":
-    run()
+def audit_xgb():
+    """Reproduce formation scores with the same data, seed and nested parameters.
+
+    This optional check requires CUDA. Never replace the primary predictions.
+    """
+    import json
+    import xgboost
+
+    j, b = [ST.build_physics_features(pd.read_csv(p))
+            for p in (C.CLEAN_CSV, D / "burcat_external.csv")]
+    params, families = _load_nested_modal_and_prespec()
+    _, full = F.build_matrix(j)
+    reduced = [c for c in full if c not in ("D0/eV", "De/eV")]
+    assert len(full) == 23 and len(reduced) == 21
+    primary = pd.read_csv(OUT / "external_summary.csv")
+    primary = primary.query("group == 'all' and method == 'direct'").set_index("target")
+    old = pd.read_csv(C.OUT_SPLIT3 / "external_validation" / "burcat40_formation_no_d0de.csv")
+    old = old.query("eval_dataset == 'burcat_all_40' and model == 'xgboost' "
+                    "and hparam_regime == 'nested_25fold_mode'").set_index(["target", "n_features"])
+    rows = []
+    for t in ("fH", "fG", "logKf"):
+        assert families[t] == primary.at[t, "locked_family"] == "xgboost"
+        for cols, device, jobs in [(reduced, "cpu", 1), (reduced, "cpu", -1),
+                                   (reduced, "cuda", 1), (reduced, "cuda", -1),
+                                   (full, "cuda", -1)]:
+            fill = j[cols].median()
+            X, Y = [frame[cols].astype(float).fillna(fill) for frame in (j, b)]
+            p = dict(params[t, "xgboost"], device=device, n_jobs=jobs)
+            est, pred = trainer._fit_predict("xgboost", X, j[t].to_numpy(float), Y, 42, params=p)
+            booster = est.get_booster()
+            config = json.loads(booster.save_config())["learner"]["generic_param"]
+            actual = config["device"]
+            if actual.split(":")[0] != device:
+                raise RuntimeError(f"Requested {device}, got {actual}. No audit results written.")
+            # Compare the same trained trees on the CPU, isolating inference effects.
+            booster.set_param({"device": "cpu", "nthread": 1})
+            replay = booster.inplace_predict(Y)
+            rmse = np.sqrt(np.mean((pred - b[t].to_numpy(float)) ** 2))
+            ref = (old.at[(t, len(cols)), "rmse"] if device == "cuda" else
+                   primary.at[t, "rmse"] if jobs == 1 else np.nan)
+            rows.append(dict(target=t, n_features=len(cols), device=actual, n_jobs=jobs,
+                             nthread=config["nthread"], seed=42, xgboost=xgboost.__version__,
+                             n_train=len(X), n_test=len(Y), rmse=rmse, reference_rmse=ref,
+                             max_abs_cpu_replay_diff=np.max(np.abs(pred - replay)),
+                             params=json.dumps(params[t, "xgboost"], sort_keys=True)))
+    audit = pd.DataFrame(rows)
+    print(audit.drop(columns="params").to_string(index=False))
+    audit.to_csv(OUT / "xgb_backend_audit.csv", index=False)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--audit-xgb", action="store_true",
+                        help="Compare CPU and CUDA using locked parameters without changing Table 5")
+    if parser.parse_args().audit_xgb:
+        audit_xgb()
+    else:
+        run()

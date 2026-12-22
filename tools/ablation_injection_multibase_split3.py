@@ -10,7 +10,7 @@
 lnq_head_tuned 为输出层系数回归器的内层 20% 分子验证调优；NN 基学习器时
 候选集额外加入 NN 系数模型（与 RF 相同的 RF/GBR/Ridge 候选并集）。
 输出：outputs_split3/ablation_injection_multibase/
-      raw_<base>_<protocol>.csv, summary_all.csv, summary.md
+      raw_<base>_<protocol>.csv, injection_multibase_summary.csv, summary.md
 """
 from __future__ import annotations
 
@@ -196,13 +196,14 @@ def main():
 
     # 人读摘要：均值 ± SD（不再使用 n=3 的 1.96*SE CI）
     lines = ["# 五模式物理注入消融：RF / NN 两种基学习器（split3 口径）\n",
+             "正文表 4、图 4c、d 与表 S19 共用 [injection_multibase_summary.csv](injection_multibase_summary.csv)。表 S24 使用[独立交叉替换](../controlled_review/replacement_summary.csv)。基线差值与相关性见[表 S25 对应的训练和测试诊断](../ablation_injection/summary.md)。\n",
              "三协议（molecule3 / temperature3_strict3000 / temperature3_refit5000）、5 个随机种子（42–46）；"
              "表中为测试集 RMSE 的均值 ± 标准差（n=5）。",
-             "模式：direct（直接回归）、residual（标签层残差）、lnq_head（输出层固定系数模型）、"
-             "lnq_head_tuned（输出层内层验证调优系数模型）、both（双层叠加）。",
-             "温度协议包含严格 `T<3000 K` 拟合与部署重拟合 `T<5000 K` 两种口径。\n"]
-    labels = {"direct": "直接回归", "residual": "标签层残差", "lnq_head": "输出层固定",
-              "lnq_head_tuned": "输出层调优", "both": "双层叠加"}
+             "模式：direct（直接回归）、residual（解析基线残差）、lnq_head（输出层固定系数模型）、"
+             "lnq_head_tuned（输出层内层验证调优系数模型）、both（学习基线残差）。",
+             "温度协议包含严格 `T<3000 K` 拟合与重拟合 `T<5000 K` 两种口径。\n"]
+    labels = {"direct": "直接回归", "residual": "解析基线残差", "lnq_head": "输出层固定",
+              "lnq_head_tuned": "输出层调优", "both": "学习基线残差"}
     for base in ["rf", "nn"]:
         for protocol in PROTOCOLS:
             sub = agg[(agg.base == base) & (agg.protocol == protocol)]

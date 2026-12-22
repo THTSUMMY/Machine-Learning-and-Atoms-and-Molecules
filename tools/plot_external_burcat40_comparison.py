@@ -6,7 +6,7 @@
 - nested_cv/four_protocols/four_protocols_matched_5rep.csv (JANAF 5×5 嵌套 95% CI)
 - external_validation/burcat40_tuned_allmodels.csv (四条曲线 23D 零重拟合)
 - external_validation/burcat40_l0_baselines.csv (Burcat L0 RRHO 与 L0+g0_par)
-- external_validation/burcat40_formation_no_d0de.csv (三项生成量 21D 无 D0/De 泄漏主口径 vs 23D)
+- external_validation/burcat40_formation_no_d0de.csv (三项生成量 21D 扩展对照 vs 23D)
 """
 from __future__ import annotations
 
@@ -122,7 +122,7 @@ def main() -> int:
     ax.legend(frameon=True, facecolor="white", fontsize=7.5, loc="upper left")
     ax.grid(axis="y", ls="--", alpha=0.35)
 
-    # --- Panel (b): 3 formation targets (21D leak-free primary vs 23D sensitivity) ---
+    # --- Panel (b): 3 formation targets (21D sensitivity vs 23D sensitivity) ---
     ax2 = axes[1]
     t_f = ["fH", "fG", "logKf"]
     lbl_f = [
@@ -160,7 +160,7 @@ def main() -> int:
             label="JANAF XGB† (21D 无 $D_0/D_e$, 3×5 CV)")
     ax2.bar(x2, b21_v, w2, yerr=[b21_lo, b21_hi], capsize=2.5,
             color="#D97706", edgecolor="#78350F", lw=0.6, error_kw={"lw": 0.9, "ecolor": "#78350F"},
-            label="Burcat XGB† (21D 无 $D_0/D_e$ 主口径)")
+            label="Burcat XGB† (21D 无 $D_0/D_e$ 对照)")
     ax2.bar(x2 + w2, b23_v, w2, yerr=[b23_lo, b23_hi], capsize=2.5,
             color="#DDD6FE", edgecolor="#5B21B6", lw=0.6, error_kw={"lw": 0.9, "ecolor": "#5B21B6"},
             label="Burcat XGB† (23D 含 $D_0/D_e$ 敏感性)")
@@ -180,7 +180,7 @@ def main() -> int:
     ax2.set_xticks(x2)
     ax2.set_xticklabels(lbl_f, fontsize=9.0)
     ax2.set_ylabel("测试集 RMSE（对数坐标，95% 聚类 CI）", fontsize=9.5)
-    ax2.set_title("(b) 三项生成量 (XGB†)：21D 无泄漏主口径 vs 23D 含 $D_0/D_e$",
+    ax2.set_title("(b) 三项生成量 (XGB†)：21D 去解离能对照 vs 23D 含 $D_0/D_e$",
                   fontsize=9.8, fontweight="bold", pad=8)
     ax2.legend(frameon=True, facecolor="white", fontsize=7.5, loc="upper right")
     ax2.grid(axis="y", ls="--", alpha=0.35, which="both")

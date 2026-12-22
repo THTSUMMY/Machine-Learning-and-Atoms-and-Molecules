@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""生成六张主图。图 3 至图 5 读取 controlled_review 下的同预算、替换消融与外部复核结果。"""
+"""生成六张主图。图 4 使用电子奇偶对照和表 4 的五模式数据，图 3、5 使用同预算与外部复核结果。"""
 
 from __future__ import annotations
 
@@ -89,10 +89,11 @@ def fmt_formula(s: str) -> str:
 
 
 def save_both(fig: plt.Figure, stem: str, out_dirs: list[Path]) -> None:
+    pad = 0.06 if stem.startswith(("fig01_", "fig03_", "fig04_", "fig05_")) else 0.10
     for d in out_dirs:
         d.mkdir(parents=True, exist_ok=True)
-        fig.savefig(d / f"{stem}.png", dpi=350, bbox_inches="tight")
-        fig.savefig(d / f"{stem}.pdf", bbox_inches="tight")
+        fig.savefig(d / f"{stem}.png", dpi=350, bbox_inches="tight", pad_inches=pad)
+        fig.savefig(d / f"{stem}.pdf", bbox_inches="tight", pad_inches=pad)
     plt.close(fig)
     print(f"  [round3-fig] saved {stem}.pdf/.png", flush=True)
 
@@ -124,15 +125,15 @@ def make_fig01_workflow_panorama(out_dirs: list[Path]) -> None:
     box(3.85, 4.45, 3.55, 1.48, "#ECFDF5", "#2A9D8F",
         "2. RQ2 物理知识层设计（Δ-ML）",
         "• 4 曲线 (Cp, S°, Φ, ΔH)：闭式 RRHO 基线 y = b + g\n"
-        "• 简并度阶梯：g0=1 → 奇偶 g0_par → g0_true + 壳层\n"
+        "• 电子简并度取 1、按奇偶赋值或查表\n"
         "• B 为解析基线，F 为学习的配分函数基线",
         body_fs=7.4)
 
     box(7.65, 4.45, 3.40, 1.48, "#FFF1F2", "#C44536",
-        "3. 独立外部验证：Burcat-40 (零重拟合)",
+        "3. RQ3 跨库迁移与失效边界",
         "• 40 非 JANAF 气相分子（2470 行，0/40 化学计量重叠）\n"
         "• 37 已见元素分子，3 含 Ge，10 带 G3B3 标记\n"
-        "• 21 维输入，模型族与超参数由 JANAF 确定",
+        "• 主分析 21 维，扩展实验 23、27、28 维",
         body_fs=7.3)
 
     # Middle row: 4 Protocols (RQ1)
@@ -157,11 +158,11 @@ def make_fig01_workflow_panorama(out_dirs: list[Path]) -> None:
     p_bot = FancyBboxPatch((0.15, 0.22), 10.90, 1.50, boxstyle="round,pad=0.05,rounding_size=0.10",
                            facecolor="#F8FAFC", edgecolor="#475569", linewidth=1.3)
     ax.add_patch(p_bot)
-    ax.text(5.60, 1.58, "统计口径与结果解读",
+    ax.text(5.60, 1.58, "误差比较与物理诊断",
             ha="center", va="top", fontsize=9.2, fontweight="bold", color="#334155")
     ax.text(0.32, 1.24,
             "• 表 2 与图 3：先汇总每轮折外预测，再比较五轮 RMSE 均值。按分子配对重采样 2000 次，保留同一分子全部温点。\n"
-            "• 图 4：分别替换训练扣除项和预测加回项，固定二阶段输入与学习器。图 6：报告固定测试集的实测区间覆盖率。\n"
+            "• 图 4：比较简并度修正与基线替换。表 S24 分解训练和预测的影响。图 6：报告固定测试集的实测区间覆盖率。\n"
             "• 图 5：按文献标记、元素覆盖与几何来源分层。按热容误差划分的子集用于事后诊断。",
             ha="left", va="top", fontsize=7.8, color="#1E293B", linespacing=1.42)
 
@@ -311,7 +312,7 @@ def _matrix(ax, values, columns, labels, title, ref=0):
     ax.imshow(score, aspect="auto", cmap=cmap, vmin=-1,vmax=1)
     for i,row in enumerate(values):
         for k,x in enumerate(row):
-            ax.text(k,i,f"{x:.3f}" if x<10 else f"{x:.2f}",ha="center",va="center",
+            ax.text(k,i,f"{x:.3f}",ha="center",va="center",
                     fontsize=10,color=INK,fontweight="bold" if x==min(row) else "normal")
     ax.set_xticks(range(len(columns)),columns,fontsize=9.5)
     ax.set_yticks(range(len(labels)),labels,fontsize=10)
@@ -328,7 +329,7 @@ def _matrix(ax, values, columns, labels, title, ref=0):
 
 def make_fig03_rq1_protocols(out_dirs):
     d=pd.read_csv(REVIEW/"budget_summary.csv").set_index(["model","target"])
-    fig,axes=plt.subplots(1,4,figsize=(11,4.45),sharey=True,sharex=True)
+    fig,axes=plt.subplots(1,4,figsize=(11,8.15),sharey=True,sharex=True)
     for ax,m in zip(axes,["RF","HGB","XGB","NN"]):
         a=d.loc[m].loc[TGT]
         ax.axvline(1,color="#60748a",ls="--")
@@ -346,38 +347,99 @@ def make_fig03_rq1_protocols(out_dirs):
     axes[0].set_yticks(range(7),LAB,fontsize=11)
     axes[0].set_ylim(6.5,-.7)
     axes[0].set_xlim(min(.37,d.lo.min()*.7),max(60,d.hi.max()*1.2))
-    fig.subplots_adjust(wspace=.13,bottom=.19)
-    fig.text(.52,.045,"整分子 / 随机行 RMSE 倍数（对数轴）    ·    虚线为 1    ·    线段为配对分子重采样 95% 区间",ha="center",fontsize=10,color=INK)
+    fig.subplots_adjust(wspace=.13,bottom=.54,top=.94)
+    fig.text(.52,.477,"整分子 / 随机行 RMSE 倍数（对数轴）    ·    虚线为 1    ·    线段为配对分子重采样 95% 区间",ha="center",fontsize=10,color=INK)
+    # Rank unrounded within-target RMSE separately for each protocol.
+    models = ["RF", "HGB", "XGB", "NN"]
+    ink, teal = "#173650", "#087669"
+    for k,(p,title) in enumerate(zip(['row','group','strict','refit'],['随机行','整分子','严格温区','重拟合'])):
+        ax=fig.add_axes([.125+k*.199,.032,.178,.303])
+        ax.set(xlim=(0,4),ylim=(7,0))
+        ax.set_title(title,fontsize=11,weight='bold',color=ink,pad=7)
+        ax.set_xticks(np.arange(4)+.5,models,fontsize=9);ax.xaxis.tick_top()
+        ax.set_yticks(np.arange(7)+.5,LAB if k==0 else ['']*7,fontsize=10)
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():spine.set_visible(False)
+        for i,t in enumerate(TGT):
+            r=d.xs(t,level=1)[p].rank().astype(int)
+            for j,m in enumerate(models):
+                z=r[m]
+                ax.add_patch(mpatches.Rectangle((j,i),1,1,fc=['',teal,'#BDE2DA','#E0EFED','#F0F3F7'][z],ec='white',lw=1.2))
+                ax.text(j+.5,i+.5,str(z),ha='center',va='center',color='white' if z==1 else ink,fontsize=9,weight='bold' if z==1 else 'normal')
     save_both(fig,"fig03_rq1_protocols_perm",out_dirs)
 
 
 def make_fig04_rq2_physics_injection(out_dirs):
-    d=pd.read_csv(REVIEW/"replacement_summary.csv").set_index(["protocol","base","target"]).sort_index()
-    fig,axes=plt.subplots(2,2,figsize=(10,5.55))
-    for i,(p,title) in enumerate([("molecule3","整分子留出"),("temperature3_strict3000","严格温区外推")]):
-        for j,m in enumerate(["rf","nn"]):
-            cols=["BB","BF","FB","FF"]
-            a=d.loc[(p,m)].loc[TGT[:4],cols]
-            _matrix(axes[i,j],a.to_numpy(),cols,LAB[:4],f"({'abcd'[i*2+j]})  {title}  ·  {m.upper()}")
-    fig.subplots_adjust(wspace=.22,hspace=.70,bottom=.13,top=.86)
-    fig.text(.5,.025,"首字母为训练扣除项，次字母为预测加回项。相对 BB，青色表示误差下降，橙色表示上升。",ha="center",color=INK,fontsize=10)
+    """Use the same II/IV run as Table 4. The crossed run is reported in S24."""
+    dat = C.OUT_SPLIT3
+    protos = ["molecule3", "temperature3_strict3000", "temperature3_refit5000"]
+    ink, teal, orange = "#173650", "#087669", "#AA491F"
+    a = pd.read_csv(dat / "ablation_injection_multibase" / "injection_multibase_summary.csv")
+    a = a.set_index(["base", "protocol", "target", "mode"])
+    if not a.index.is_unique:
+        raise ValueError("Duplicate five-mode rows")
+    j=pd.read_csv(dat/'public_benchmarks/public_methods/public_methods_summary.csv').set_index(['method','target'])
+    b=pd.read_csv(dat/'controlled_review/external_summary.csv').query("group=='all'").set_index(['method','target'])
+    x=pd.read_csv(dat/'public_benchmarks/leakage_curation/g0_parity_ml_ablation.csv').set_index(['subset','baseline_mode','target'])
+    opt=['RRHO (g0=1)','RRHO + parity g0']
+    analytic, fitted = [], []
+    for t in TGT[1:3]:
+        analytic.append((t, "JANAF", *(j.at[(m, t), "rmse"] for m in opt)))
+        analytic.append((t, "Burcat", *(b.at[(m, t), "rmse"] for m in ["unit", "parity"])))
+        for subset in ["all_159", "odd_43_open_shell"]:
+            fitted.append((t, subset, *(x.at[(subset, m, t), "rmse_ml"] for m in opt)))
+    fig=plt.figure(figsize=(11.35,6.7))
+    for k in [0,1]:
+        left=.107+k*.494
+        ax=fig.add_axes([left,.594,.365,.291])
+        ax.set_title(['(a)  解析 RRHO','(b)  JANAF 残差回归 · XGB'][k],loc='left',fontsize=12,weight='bold',color=ink,pad=13)
+        ax.set_xlim(2.6,9.2);ax.set_ylim(3.55,-.55)
+        ax.set_xticks(range(3,10));ax.grid(axis='x',lw=.6,color='#DBE6EB')
+        lab=[]
+        for i, (t, name, v, u) in enumerate((analytic, fitted)[k]):
+            lab.append(LAB[TGT.index(t)]+'   '+{'all_159':'全库 159','odd_43_open_shell':'奇电子 43'}.get(name,name))
+            ax.plot([u,v],[i,i],color='#92B1BF',lw=2.6,zorder=2)
+            for val,align,col,marker,off in [(u,'right',teal,'o',-.14),(v,'left',ink,'s',.14)]:
+                ax.plot(val,i,marker=marker,color=col,ms=6,zorder=3)
+                ax.text(val+off,i,f'{val:.3f}',ha=align,va='center',color=col,fontsize=10)
+        ax.set_yticks(range(4),lab,fontsize=10)
+        ax.tick_params(length=0,pad=5,labelcolor=ink)
+        for sp in ax.spines.values():sp.set_visible(False)
+        ax.axhline(1.5,color='#C8D7DF',lw=.8)
+        ax=fig.add_axes([left,.087,.365,.256]);ax.set(xlim=(0,6),ylim=(4,0))
+        ax.set_title(['(c)  随机森林 · RF','(d)  神经网络 · NN'][k],loc='left',fontsize=12,weight='bold',color=ink,pad=40)
+        for r,p in enumerate(protos):
+            ax.text(2*r+1,-.92,['整分子','严格温区','重拟合'][r],ha='center',va='center',color=ink,fontsize=10.5)
+            for i,t in enumerate(TGT[:4]):
+                v,u=[a.loc[(['rf','nn'][k],p,t,m),'rmse_mean'] for m in ['residual','both']]
+                for z,val in enumerate([v,u]):
+                    h=2*r+z
+                    if i==0:ax.text(h+.5,-.33,['II','IV'][z],ha='center',va='center',color=ink,fontsize=10,weight='bold')
+                    col=ink if not z else (orange if u>v else teal)
+                    ax.add_patch(mpatches.Rectangle((h,i),1,1,fc='#EDF3F7' if not z else ('#FBE9DD' if u>v else '#CBEBE5'),ec='white',lw=1.8))
+                    ax.text(h+.5,i+.5,f'{val:.3f}',fontsize=10,color=col,ha='center',va='center',weight='bold' if u<v and z else 'normal')
+        ax.set_yticks(np.arange(4)+.5,LAB[:4],fontsize=11);ax.set_xticks([]);ax.tick_params(length=0)
+        for sp in ax.spines.values():sp.set_visible(False)
+    fig.legend(handles=[plt.Line2D([],[],color=c,marker=m,ls='',label=l) for c,m,l in [(ink,'s',r'单位简并度 $g_0=1$'),(teal,'o',r'电子奇偶修正 $g_0^{\rm par}$')]],loc='upper center',bbox_to_anchor=(.52,1.016),frameon=False,ncol=2,fontsize=11)
+    fig.text(.53,.017,'II  解析基线残差      IV  学习基线残差         橙色表示 RMSE 上升，青色表示下降',ha='center',color=ink,fontsize=10)
     save_both(fig,"fig04_rq2_physics_injection",out_dirs)
 
 
 def make_fig05_rq3_burcat_stratified(out_dirs):
     d=pd.read_csv(REVIEW/"external_summary.csv")
-    fig=plt.figure(figsize=(11,7.6))
-    grid=fig.add_gridspec(2,4,height_ratios=[1,1.38],hspace=.42,wspace=.32)
+    fig=plt.figure(figsize=(11,8.23))
+    grid=fig.add_gridspec(2,4,height_ratios=[1,1.70],hspace=.39,wspace=.32)
     methods=["parity","unit","recorded","Ridge","direct","parity_Ridge","parity_ML","recorded_ML"]
     vals=d[d.group=="all"].pivot(index="target",columns="method",values="rmse").loc[TGT[:4],methods]
     _matrix(fig.add_subplot(grid[0,:]),vals.to_numpy(),
-            ["奇偶 B","单位 B","查表 B","岭回归","直接 ML","奇偶+岭","奇偶+ML","查表+ML"],LAB[:4],
-            "(a)  Burcat 全库 RMSE   ·   以奇偶 RRHO 为参照，青色较低，橙色较高")
-    order=["all","G3B3","other_source","seen","Ge","seen_other","exp_geometry","other_geometry"]
-    labels=["全库","含 G3B3 标记","其余来源","已见元素","含 Ge","已见且无标记","实验几何","其他几何"]
+            ["奇偶基线","单位基线","查表基线","岭回归","直接 ML","奇偶+岭","奇偶+ML","查表+ML"],LAB[:4],
+            "(a)  Burcat-40 全库 RMSE（21 维）   ·   以奇偶 RRHO 为参照，青色较低，橙色较高")
+    order=["all","G3B3","other_source","seen","Ge","seen_other","exp_geometry","other_geometry","post_lt0.25","post_ge0.25"]
+    labels=["全库","含 G3B3 标记","无标记","已见元素","含 Ge","已见且无标记","实验几何","其他几何","事后 < 0.25","事后 ≥ 0.25"]
     for k,t in enumerate(TGT[:4]):
         ax=fig.add_subplot(grid[1,k])
         a=d[(d.method=="parity_ML")&(d.target==t)].set_index("group").loc[order]
+        ax.axhspan(7.53,9.6,color="#F0F4F7",zorder=-5)
         ax.axvline(0,color="#60748a",ls="--",lw=1)
         for i,r in enumerate(a.itertuples()):
             color=RED if r.diff>0 else TEAL
@@ -385,7 +447,7 @@ def make_fig05_rq3_burcat_stratified(out_dirs):
             ax.plot(r.diff,i,"o",color=color,ms=5)
         ax.set_title(f"({'bcde'[k]})  "+LAB[k],fontsize=11,weight="bold",color=INK)
         ax.set_yticks(range(len(labels)),[f"{l} ({n})" for l,n in zip(labels,a.n_mol)] if k==0 else [],fontsize=9)
-        ax.set_ylim(7.6,-.6)
+        ax.set_ylim(9.6,-.6)
         clean_ax(ax,"y")
         ax.locator_params(axis="x",nbins=5)
     fig.text(.53,.036,"奇偶基线加残差模型 − 奇偶基线的 RMSE 差及配对 95% 区间    ·    负值表示改善，各面板独立刻度",ha="center",color=INK,fontsize=10)
