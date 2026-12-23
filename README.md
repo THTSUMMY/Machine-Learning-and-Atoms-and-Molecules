@@ -9,7 +9,7 @@
 | **温区外推三段划分（双上限，159 分子聚类 CI）** | $<3000$ / $3000\le T<5000$ / $\ge5000$ K（5198 / 3180 / 1749 行） | 同步报告**严格 $<3000$ K（5198 行，无重拟合）**与**重拟合 $<5000$ K（8378 行）**在 159 分子聚类 CI 下的精度落差 | `outputs_split3/`、`nested_cv/temperature_dual/` |
 | 同预算随机行与整分子 | 5 轮 5 折，逐折匹配行数和种子，每族固定同一组参数 | 表 2 与图 3 的同族误差比 | `outputs_split3/controlled_review/` |
 | Burcat-40 | 锁定 JANAF 模型族和超参数，全目标去除两项解离能 | 按文献标记、元素和几何来源分层，与解析、线性和直接回归对照 | `outputs_split3/controlled_review/` |
-| A–E 扩展实验 | 从含解离能的 23 维出发，A–C 为 23 维，D 为 27 维，E 为 28 维 | 表 S18 和图 S9，生成量仅用于敏感性分析 | `outputs_split3/external_validation/` |
+| A–E 扩展实验 | 从含解离能的 23 维出发，A–C 为 23 维，D 为 27 维，E 为 28 维 | 表 S18 和正文图 6，生成量仅用于敏感性分析 | `outputs_split3/external_validation/` |
 
 ---
 
@@ -28,7 +28,7 @@
 
 ### 23 维输入特征与七项热力学目标
 
-- **23 维输入特征与 21 维外部输入** = 22 项光谱与组成常数 + 温度 $T$：`De/eV, D0/eV, Ves, Vea, Veb, Be_A, Be_B, Be_C, re1, re2, angle, M, EleX, number1–3, M1–3, Ele1–3, T/K`。由于 Burcat-40 中 $\{D_0,D_e\}$ 由 NASA-7 298 K 绝对焓 $h_{298}$ 经热化学循环推出，表 5 与图 5 的外部主分析对七项目标均使用删除这两列的 21 维输入。
+- **23 维输入特征与 21 维外部输入** = 22 项光谱与组成常数 + 温度 $T$：`De/eV, D0/eV, Ves, Vea, Veb, Be_A, Be_B, Be_C, re1, re2, angle, M, EleX, number1–3, M1–3, Ele1–3, T/K`。JANAF 中 $D_0$ 来源于 NIST-JANAF 数据表；由于 Burcat-40 中 $D_0$ 由 NASA-7 298 K 绝对焓 $h_{298}$ 经热化学循环推出，表 5 与图 5 的外部主分析对七项目标均使用删除 $D_0, D_e$ 两列的 21 维输入。
 - **物理基线与特征严格隔离**：所有统计热力学解析配分函数派生量（`cp_harmonic`、`s_harmonic`、`phi_rrho`、`H_rrho` 及奇偶电子简并度修正/一阶非谐扰动基线）**一律保留在特征矩阵之外**，专用于四条解析曲线的闭式 RRHO $\Delta$-ML 残差学习、物理对照与敏感性分解。
 - **七项预测目标与恒等式耦合**：
   - 四条可解析曲线（统一启用闭式 RRHO $\Delta$-ML，$\hat{y}=b+g$）：定压摩尔热容 $C_p$（`Cp`）、标准摩尔熵 $S^\circ$（`S`）、自由能函数 $\Phi=-[G-H(T_r)]/T$（`-[G-H(Tr)]/T`，三者单位均为 J·mol⁻¹·K⁻¹）及相对焓增量 $\Delta H=H(T)-H(T_r)$（`H-H(Tr)`，kJ·mol⁻¹）。
@@ -54,7 +54,7 @@ python run_pipeline.py baselines --force
 python run_pipeline.py diagnostics --force
 python run_pipeline.py uq --force
 
-# 3. 5×5 重复分组嵌套交叉验证、统一四协议、学习曲线、LOFO/LOEO、双上限温区与嵌套 CV+
+# 3. 5×5 重复分组嵌套交叉验证、统一四协议、学习曲线、LOFO/LOEO、双上限温区与 5×5 折外留一折校准
 python run_pipeline.py nested_cv --force
 
 # 4. 17+1 行公开/经典方法 2×2 析因对标（3 轮 × 5 折）、奇偶 g0 消融、特征关联核查、五模式注入消融与四曲线敏感性分解
@@ -99,7 +99,7 @@ python tools/verify_manuscript_numbers.py --paper-dir "path/to/paper"
 
 Git 仓库未包含大体积折外预测、模型和图片。重新计算置信区间前须先运行相应的预测阶段。以下为历史运行耗时，硬件和搜索预算会影响总时间。
 
-表 5 的 XGB 固定使用 CPU 单线程。表 S17 中的 CUDA 对照需要支持 CUDA 的 XGBoost。运行扩展实验脚本前，在独立 PowerShell 会话中设置 `$env:TRIATOMIC_XGB_GPU="1"` 可请求 CUDA。核对已发布的后端差异可单独运行 `python tools/review_external.py --audit-xgb`，结果写入 [xgb_backend_audit.csv](outputs_split3/controlled_review/xgb_backend_audit.csv)，不改写主表。
+表 5 的 XGB 固定使用 CPU 单线程。表 S19 中的 CUDA 对照需要支持 CUDA 的 XGBoost。运行扩展实验脚本前，在独立 PowerShell 会话中设置 `$env:TRIATOMIC_XGB_GPU="1"` 可请求 CUDA。核对已发布的后端差异可单独运行 `python tools/review_external.py --audit-xgb`，结果写入 [xgb_backend_audit.csv](outputs_split3/controlled_review/xgb_backend_audit.csv)，不改写主表。
 
 ---
 
@@ -107,15 +107,15 @@ Git 仓库未包含大体积折外预测、模型和图片。重新计算置信�
 
 **划分协议**　固定每族首组候选配置，随机行与整分子每轮都有 10127 个折外预测。28 组同族误差比为 1.70–19.77，按 159 个分子配对重采样 2000 次。温区测试集相同，逐种子计分后平均。另做嵌套调参。五个核心目标的分子块置换 p 为 0.2614，加入 Φ 与 lg Kf 后为 0.0001。
 
-**物理知识注入**　图 4a、b 比较单位简并度与电子奇偶修正。表 4、图 4c、d 和表 S19 统一使用 [RF 与 NN 五模式实验](outputs_split3/ablation_injection_multibase/summary.md)。模式 II 的平均 RMSE 在 24 组中均低于直接回归，模式 IV 在 23 组中高于 II。例外是严格温区 RF 焓增量，II → IV 为 7.930 → 3.521 kJ/mol。表 S24 的[独立交叉替换](outputs_split3/controlled_review/replacement_summary.csv)为 BB → FF 7.929 → 3.520，训练扣除项固定时复用二阶段预测。两次独立拟合分别汇总。
+**物理知识注入**　图 4a、b 比较单位简并度与电子奇偶修正。表 4、图 4c、d 和表 S15 统一使用 [RF 与 NN 五模式实验](outputs_split3/ablation_injection_multibase/summary.md)。模式 II 的平均 RMSE 在 24 组中均低于直接回归，模式 IV 在 23 组中高于 II。例外是严格温区 RF 焓增量，II → IV 为 7.930 → 3.521 kJ/mol。表 S16 的[独立交叉替换](outputs_split3/controlled_review/replacement_summary.csv)为 BB → FF 7.929 → 3.520，训练扣除项固定时复用二阶段预测。两次独立拟合分别汇总。
 
-**基线差值**　表 S25 在每个种子计算 RMS(B−F_OOF)/RMS(y−B) 再取均值，训练折外 24 组为 44%–97%。[种子 42 的 RF 测试诊断](outputs_split3/ablation_injection/summary.md)使用重拟合的 F，分子与严格温区分别为 62.7%–71.5% 和 80.1%–90.4%。两项可以相关，该比值不代表方差贡献。
+**基线差值**　表 S17 在每个种子计算 RMS(B−F_OOF)/RMS(y−B) 再取均值，训练折外 24 组为 44%–97%。[种子 42 的 RF 测试诊断](outputs_split3/ablation_injection/summary.md)使用重拟合的 F，分子与严格温区分别为 62.7%–71.5% 和 80.1%–90.4%。两项可以相关，该比值不代表方差贡献。
 
 **外部基线**　表 5 与图 5 只取 [review_external.py](tools/review_external.py) 生成的 [external_summary.csv](outputs_split3/controlled_review/external_summary.csv)。四条曲线相对奇偶 RRHO 的 RMSE 差依次为 +0.007、+1.340、+1.850 和 +0.179，只有 Φ 的逐项配对区间不含零。文献含 G3B3 标记的 10 个分子都在热容误差低于 0.25 的 23 个分子中，详见[交叉计数](docs/data_audit.md)。
 
-生成量按 ΔfH、ΔfG、lg Kf 排列。21 维直接 XGB 使用 JANAF 各族 25 个外折最优配置的众数、种子 42、CPU 单线程，得到 **239.001 / 211.109 / 16.895**。同参数 CUDA 得到 **216.970 / 211.240 / 16.280**，列入表 S17。23 维含解离能的 CUDA 扩展结果为 238.657 / 197.332 / 17.014。详见[后端复核及分层说明](outputs_split3/external_validation/report_external_burcat40.md)。
+生成量按 ΔfH、ΔfG、lg Kf 排列。21 维直接 XGB 使用 JANAF 各族 25 个外折最优配置的众数、种子 42、CPU 单线程，得到 **239.001 / 211.109 / 16.895**。同参数 CUDA 得到 **216.970 / 211.240 / 16.280**，列入表 S19。23 维含解离能的 CUDA 扩展结果为 238.657 / 197.332 / 17.014。详见[后端复核及分层说明](outputs_split3/external_validation/report_external_burcat40.md)。
 
-**失效边界**　名义 90% 区间在整分子与严格温区的实测覆盖率分别为 0.866–0.922 和 0.578–0.823。图 S9 展示 MoBr₂、C₂O、GeCl₂ 和 BrOBr 的热容或熵曲线。
+**失效边界**　名义 90% 区间在整分子与严格温区的实测覆盖率分别为 0.866–0.922 和 0.578–0.823（正文图 7）。正文图 6 展示 MoBr₂、C₂O、GeCl₂ 和 BrOBr 的热容或熵曲线。
 
 
 ## 4. 代码与目录结构
@@ -132,7 +132,7 @@ src/triatomic_thermo/
   data_splitter.py                   # 随机 8:2、整分子分组、分子/温区三段切分
   model_zoo.py / tuning.py           # RF/HGB/XGB/NN 与 30 组确定性随机超参数搜索
   residual.py / trainer.py           # 四曲线统一闭式 RRHO Δ-ML 与评估落盘
-  nested_cv.py                       # 5×5 重复分组嵌套交叉验证、Wilcoxon/Friedman、LOFO/LOEO、双上限温区与 CV+
+  nested_cv.py                       # 5×5 重复分组嵌套交叉验证、Wilcoxon/Friedman、LOFO/LOEO、双上限温区与折外留一折校准
   public_benchmarks.py               # 17+1 行公开方法 2×2 析因对标、特征关联消融、五模式注入消融与四曲线敏感性分解
   baselines.py / uplift.py           # RRHO / 元素锚 / NASA-7 物理基线与增益统计
   diagnostics.py / uq.py             # 误差分解、同模型分裂保形校准、分布外距离与风险—覆盖曲线

@@ -162,7 +162,7 @@ def make_fig01_workflow_panorama(out_dirs: list[Path]) -> None:
             ha="center", va="top", fontsize=9.2, fontweight="bold", color="#334155")
     ax.text(0.32, 1.24,
             "• 表 2 与图 3：先汇总每轮折外预测，再比较五轮 RMSE 均值。按分子配对重采样 2000 次，保留同一分子全部温点。\n"
-            "• 图 4：比较简并度修正与基线替换。表 S24 分解训练和预测的影响。图 6：报告固定测试集的实测区间覆盖率。\n"
+            "• 图 4：比较简并度修正与基线替换。表 S16 分解训练和预测的影响。图 7：报告固定测试集的实测区间覆盖率。\n"
             "• 图 5：按文献标记、元素覆盖与几何来源分层。按热容误差划分的子集用于事后诊断。",
             ha="left", va="top", fontsize=7.8, color="#1E293B", linespacing=1.42)
 

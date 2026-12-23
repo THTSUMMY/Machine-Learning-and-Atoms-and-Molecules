@@ -2,12 +2,12 @@
 
 | 位置 | 样本与计算方式 | 来源 |
 |---|---|---|
-| 表 4、图 4c、d、表 S19 | RF 与 NN，三种划分，五模式，种子 42–46 | [完整 RMSE 表](../ablation_injection_multibase/summary.md) |
-| 表 S24 | BB、BF、FB、FF 四种训练扣除与预测加回组合 | [独立交叉替换](../controlled_review/replacement_summary.csv) |
-| 表 S25 训练列 | RF 与 NN 的训练折外预测，每个种子先求比再平均 | [交叉替换逐种子数据](../controlled_review/replacement_raw.csv) |
-| 表 S25 测试列 | 种子 42 的 RF 测试曲线，整分子与严格温区 | [测试集基线差值](pseudo_offset_summary.csv) |
+| 表 4、图 4c、d、表 S15 | RF 与 NN，三种划分，五模式，种子 42–46 | [完整 RMSE 表](../ablation_injection_multibase/summary.md) |
+| 表 S16 | BB、BF、FB、FF 四种训练扣除与预测加回组合 | [独立交叉替换](../controlled_review/replacement_summary.csv) |
+| 表 S17 训练列 | RF 与 NN 的训练折外预测，每个种子先求比再平均 | [交叉替换逐种子数据](../controlled_review/replacement_raw.csv) |
+| 表 S17 测试列 | 种子 42 的 RF 测试曲线，整分子与严格温区 | [测试集基线差值](pseudo_offset_summary.csv) |
 
-五模式以标准 RRHO 为 B，配分函数回归曲线为 F。严格温区 RF 焓增量的 II → IV 为 7.930 → 3.521 kJ/mol。表 S24 在独立运行内复用相同扣除项下的二阶段预测，BB → FF 为 7.929 → 3.520。两组结果都按五种子平均并保留三位小数。
+五模式以标准 RRHO 为 B，配分函数回归曲线为 F。严格温区 RF 焓增量的 II → IV 为 7.930 → 3.521 kJ/mol。表 S16 在独立运行内复用相同扣除项下的二阶段预测，BB → FF 为 7.929 → 3.520。两组结果都按五种子平均并保留三位小数。
 
 ## 训练折外的基线差值
 
@@ -45,4 +45,4 @@
 
 两个分量存在相关性，均方根比值不表示方差贡献。严格温区 RF 的焓增量是学习基线带来改善的实例。
 
-本目录的 [RF 五种子汇总](injection_multi_summary.csv) 和 [逐种子记录](injection_multi_raw.csv) 属于另一批单基学习器实验。正文及表 S19 统一读取同批 RF/NN 数据。单种子四模式脚本单独写出 summary_single_seed.md。
+本目录的 [RF 五种子汇总](injection_multi_summary.csv) 和 [逐种子记录](injection_multi_raw.csv) 属于另一批单基学习器实验。正文及表 S15 统一读取同批 RF/NN 数据。单种子四模式脚本单独写出 summary_single_seed.md。

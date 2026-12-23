@@ -10,21 +10,21 @@
 | fG | 238.381 | 211.109 | -27.272 [-50.622, -8.642] |
 | logKf | 26.547 | 16.895 | -9.652 [-13.077, -6.746] |
 
-## 表 S17 的计算后端与输入敏感性
+## 表 S19 的计算后端与输入敏感性
 
 运行 `python tools/review_external.py --audit-xgb` 可单独生成[逐目标复核记录](../controlled_review/xgb_backend_audit.csv)。使用 XGBoost 3.4.1、hist、种子 42 和同一组嵌套验证众数参数。为隔离训练和推理的影响，另将同一组树切回 CPU 单线程预测。前两项 RMSE 的单位为 kJ/mol，lg Kf 无量纲。
 
 | 输入维数 | 训练设备 | n_jobs | ΔfH | ΔfG | lg Kf | 用途 |
 |---:|---|---:|---:|---:|---:|---|
-| 21 | cpu | 1 | 239.001 | 211.109 | 16.895 | 表 5、S17 |
+| 21 | cpu | 1 | 239.001 | 211.109 | 16.895 | 表 5、S19 |
 | 21 | cpu | -1 | 246.153 | 214.676 | 16.979 | 本机 CPU 线程对照 |
 | 21 | cuda:0 | 1 | 216.970 | 211.240 | 16.280 | 同线程数对照 |
-| 21 | cuda:0 | -1 | 216.970 | 211.240 | 16.280 | 表 S17 的 CUDA 对照 |
+| 21 | cuda:0 | -1 | 216.970 | 211.240 | 16.280 | 表 S19 的 CUDA 对照 |
 | 23 | cuda:0 | -1 | 238.657 | 197.332 | 17.014 | 含解离能的扩展对照 |
 
 主分析与 CUDA 对照在相同输入和 n_jobs=1 下的生成焓 RMSE 相差 22.031 kJ/mol。把同一组 CUDA 训练的树切换到 CPU 单线程预测，21 维生成焓的最大逐行绝对变化仅 0.00104 kJ/mol。差异主要来自训练得到的树。CPU 设为 n_jobs=-1 时，生成焓 RMSE 变为 246.153 kJ/mol。三项目标的众数配置分别在 25 折中出现 11、9、8 次，均为 400 棵树、深度 3、学习率 0.1、行抽样比例 0.9、列抽样比例 0.7、min_child_weight=1、reg_lambda=0.1，本实验未单独识别每个底层数值过程的贡献。不同设备的结果均未用于外部选模。
 
-[扩展结果](burcat40_formation_no_d0de.csv)按 `eval_dataset=burcat_all_40`、`model=xgboost`、`hparam_regime=nested_25fold_mode` 和维度筛选。21 维 CUDA 对应表 S17，23 维 CUDA 对应表 S18 的 A–C 档生成量。固定参考参数 `canonical` 是另一组实验。复算扩展脚本时须记录实际设备，未指定 CUDA 时默认 CPU，不能据文件名判断后端。
+[扩展结果](burcat40_formation_no_d0de.csv)按 `eval_dataset=burcat_all_40`、`model=xgboost`、`hparam_regime=nested_25fold_mode` 和维度筛选。21 维 CUDA 对应表 S19，23 维 CUDA 对应表 S18 的 A–C 档生成量。固定参考参数 `canonical` 是另一组实验。复算扩展脚本时须记录实际设备，未指定 CUDA 时默认 CPU，不能据文件名判断后端。
 
 ## 1. 补充对照，23 维曲线与 21 维 CUDA 生成量
 

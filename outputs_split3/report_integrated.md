@@ -23,11 +23,11 @@
 
 随机行与整分子之间有 4/7 个目标更换首位模型族，整分子与严格温区之间有 7/7 个。
 
-表 4、图 4c、d 与表 S19 共用 [RF 与 NN 五模式](ablation_injection_multibase/summary.md)。IV 的平均 RMSE 在 23/24 组高于 II。严格温区 RF 焓增量 II → IV 为 7.930 → 3.521 kJ/mol。
+表 4、图 4c、d 与表 S15 共用 [RF 与 NN 五模式](ablation_injection_multibase/summary.md)。IV 的平均 RMSE 在 23/24 组高于 II。严格温区 RF 焓增量 II → IV 为 7.930 → 3.521 kJ/mol。
 
-表 S24 [独立交叉替换](controlled_review/replacement_summary.csv)中，FF 在 23/24 组高于 BB。严格温区 RF 焓增量 BB → FF 为 7.929 → 3.520 kJ/mol。
+表 S16 [独立交叉替换](controlled_review/replacement_summary.csv)中，FF 在 23/24 组高于 BB。严格温区 RF 焓增量 BB → FF 为 7.929 → 3.520 kJ/mol。
 
-表 S25 训练折外 RMS(B−F_OOF)/RMS(y−B) 的五种子均值为 44%–97%。另列[种子 42 的 RF 测试诊断](ablation_injection/summary.md)。均方根之比不代表方差贡献。
+表 S17 训练折外 RMS(B−F_OOF)/RMS(y−B) 的五种子均值为 44%–97%。另列[种子 42 的 RF 测试诊断](ablation_injection/summary.md)。均方根之比不代表方差贡献。
 
 ## 1b. JANAF 光谱定值组（94 分子）与估算常数敏感性（65 分子）
 
@@ -45,7 +45,7 @@
 
 表 5 与图 5 取 [review_external.py](../tools/review_external.py) 的 [external_summary.csv](controlled_review/external_summary.csv)。全库取 group=all。训练与外部矩阵均去除 D0、De。XGB 使用 JANAF 25 个外折最优配置的众数，种子 42，CPU 单线程。配对区间以分子为单位重采样 2000 次。
 
-表 S17 单列 [CUDA 与 CPU 对照](external_validation/report_external_burcat40.md)。表 S18 以含解离能的 23 维为起点，A–C 为 23 维，D 为 27 维，E 为 28 维。
+表 S19 单列 [CUDA 与 CPU 对照](external_validation/report_external_burcat40.md)。表 S18 以含解离能的 23 维为起点，A–C 为 23 维，D 为 27 维，E 为 28 维。
 
 四曲线比较奇偶 RRHO 加残差与奇偶 RRHO，生成量比较直接 XGB 与标准化岭回归。差值小于零表示模型改善。
 
@@ -140,10 +140,10 @@
 - [5×5 重复分组嵌套交叉验证（3×30内层选模与四协议对照）](nested_cv)
 - [94 光谱定值主口径与 65 估算敏感性分层](nested_cv/nested_cv_provenance_stratified.csv)
 - [17+1 行公开/经典方法与 2×2 析因对标（3 轮 × 5 折）](public_benchmarks)
-- [Burcat-40 主分析与后端复核（表 5、表 S17）](external_validation/report_external_burcat40.md)
+- [Burcat-40 主分析与后端复核（表 5、表 S19）](external_validation/report_external_burcat40.md)
 - [电子简并与周期表壳层扩展对照（A–E）](external_validation/report_breakthrough_control.md)
-- [RF 与 NN 五模式（表 4、图 4c、d、表 S19）](ablation_injection_multibase/summary.md)
-- [训练与测试基线差值（表 S25）](ablation_injection/summary.md)
+- [RF 与 NN 五模式（表 4、图 4c、d、表 S15）](ablation_injection_multibase/summary.md)
+- [训练与测试基线差值（表 S17）](ablation_injection/summary.md)
 - [两套三段划分与选模明细](report_split3.md)
 - [物理基线对照](baselines)
 - [误差分解诊断](diagnostics)

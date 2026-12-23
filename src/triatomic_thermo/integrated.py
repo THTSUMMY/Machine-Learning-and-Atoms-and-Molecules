@@ -142,10 +142,10 @@ def _subreport_links() -> list[str]:
         ("5×5 重复分组嵌套交叉验证（3×30内层选模与四协议对照）", "nested_cv"),
         ("94 光谱定值主口径与 65 估算敏感性分层", "nested_cv/nested_cv_provenance_stratified.csv"),
         ("17+1 行公开/经典方法与 2×2 析因对标（3 轮 × 5 折）", "public_benchmarks"),
-        ("Burcat-40 主分析与后端复核（表 5、表 S17）", "external_validation/report_external_burcat40.md"),
+        ("Burcat-40 主分析与后端复核（表 5、表 S19）", "external_validation/report_external_burcat40.md"),
         ("电子简并与周期表壳层扩展对照（A–E）", "external_validation/report_breakthrough_control.md"),
-        ("RF 与 NN 五模式（表 4、图 4c、d、表 S19）", "ablation_injection_multibase/summary.md"),
-        ("训练与测试基线差值（表 S25）", "ablation_injection/summary.md"),
+        ("RF 与 NN 五模式（表 4、图 4c、d、表 S15）", "ablation_injection_multibase/summary.md"),
+        ("训练与测试基线差值（表 S17）", "ablation_injection/summary.md"),
         ("两套三段划分与选模明细", "report_split3.md"),
         ("物理基线对照", "baselines"),
         ("误差分解诊断", "diagnostics"),
@@ -250,7 +250,7 @@ def _stratified_external_section() -> list[str]:
                       "[external_summary.csv](controlled_review/external_summary.csv)。全库取 group=all。"
                       "训练与外部矩阵均去除 D0、De。XGB 使用 JANAF 25 个外折最优配置的众数，种子 42，CPU 单线程。"
                       "配对区间以分子为单位重采样 2000 次。", "",
-                      "表 S17 单列 [CUDA 与 CPU 对照](external_validation/report_external_burcat40.md)。"
+                      "表 S19 单列 [CUDA 与 CPU 对照](external_validation/report_external_burcat40.md)。"
                       "表 S18 以含解离能的 23 维为起点，A–C 为 23 维，D 为 27 维，E 为 28 维。", "",
                       "四曲线比较奇偶 RRHO 加残差与奇偶 RRHO，生成量比较直接 XGB 与标准化岭回归。差值小于零表示模型改善。", ""])
         a = d[d.group == "all"].set_index(["target", "method"])
@@ -292,18 +292,18 @@ def _controlled_results() -> list[str]:
     if modes is not None:
         m = modes.pivot(index=idx, columns="mode", values="rmse_mean")
         x = m.loc[key]
-        lines += ["表 4、图 4c、d 与表 S19 共用 [RF 与 NN 五模式](ablation_injection_multibase/summary.md)。"
+        lines += ["表 4、图 4c、d 与表 S15 共用 [RF 与 NN 五模式](ablation_injection_multibase/summary.md)。"
                   f"IV 的平均 RMSE 在 {(m.both > m.residual).sum()}/{len(m)} 组高于 II。"
                   f"严格温区 RF 焓增量 II → IV 为 {x.residual:.3f} → {x.both:.3f} kJ/mol。", ""]
     x = r.set_index(idx).loc[key]
-    lines += ["表 S24 [独立交叉替换](controlled_review/replacement_summary.csv)中，"
+    lines += ["表 S16 [独立交叉替换](controlled_review/replacement_summary.csv)中，"
               f"FF 在 {(r.FF > r.BB).sum()}/{len(r)} 组高于 BB。严格温区 RF 焓增量 "
               f"BB → FF 为 {x.BB:.3f} → {x.FF:.3f} kJ/mol。", ""]
     raw = _read_csv(base / "replacement_raw.csv")
     if raw is not None:
         one = raw.query("subtract == 'B' and add == 'B'")
         q = (one.train_offset_rms / one.train_residual_rms).groupby([one[c] for c in idx]).mean()
-        lines += [f"表 S25 训练折外 RMS(B−F_OOF)/RMS(y−B) 的五种子均值为 {q.min():.0%}–{q.max():.0%}。"
+        lines += [f"表 S17 训练折外 RMS(B−F_OOF)/RMS(y−B) 的五种子均值为 {q.min():.0%}–{q.max():.0%}。"
                   "另列[种子 42 的 RF 测试诊断](ablation_injection/summary.md)。均方根之比不代表方差贡献。", ""]
     return lines
 
@@ -355,12 +355,12 @@ def build() -> dict:
     idx = [
         "# outputs_split3 结果索引",
         "",
-        "- 表 2 与图 3 同预算、表 S24 交叉替换、表 5 与图 5 外部评估：[controlled_review/](controlled_review/)",
+        "- 表 2 与图 3 同预算、表 S16 交叉替换、表 5 与图 5 外部评估：[controlled_review/](controlled_review/)",
         "- 综合总报告：[report_integrated.md](report_integrated.md)",
         "- 5×5 重复分组嵌套交叉验证（3×30 内层选模、四协议 159 分子 CI、94/65 光谱分层、159 分子块置换检验与学习曲线）：[nested_cv/](nested_cv/)",
         "- 17+1 行公开/经典方法 2×2 析因对标（3 轮 × 5 折）、特征关联消融与四曲线敏感性分解：[public_benchmarks/](public_benchmarks/)",
         "- Burcat-40 跨库零重拟合外部验证（扩展实验与 A–E 对照）：[external_validation/report_external_burcat40.md](external_validation/report_external_burcat40.md) ｜ [external_validation/report_breakthrough_control.md](external_validation/report_breakthrough_control.md)",
-        "- 表 4、图 4c、d 和表 S19 [五模式消融](ablation_injection_multibase/summary.md) · 表 S25 [基线差值](ablation_injection/summary.md)",
+        "- 表 4、图 4c、d 和表 S15 [五模式消融](ablation_injection_multibase/summary.md) · 表 S17 [基线差值](ablation_injection/summary.md)",
         "- 两套三段划分主结果：[report_split3.md](report_split3.md)",
         "- 物理基线对照：[baselines/](baselines/) ｜ [report_ml_vs_baseline.md](report_ml_vs_baseline.md)",
         "- 族/元素/温度/逐分子误差诊断：[diagnostics/](diagnostics/)",

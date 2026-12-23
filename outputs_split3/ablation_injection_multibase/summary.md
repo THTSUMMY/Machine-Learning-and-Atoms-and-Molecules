@@ -1,6 +1,6 @@
 # 五模式物理注入消融：RF / NN 两种基学习器（split3 口径）
 
-正文表 4、图 4c、d 与表 S19 共用 [injection_multibase_summary.csv](injection_multibase_summary.csv)。表 S24 使用[独立交叉替换](../controlled_review/replacement_summary.csv)。基线差值与相关性见[表 S25 对应的训练和测试诊断](../ablation_injection/summary.md)。
+正文表 4、图 4c、d 与表 S15 共用 [injection_multibase_summary.csv](injection_multibase_summary.csv)。表 S16 使用[独立交叉替换](../controlled_review/replacement_summary.csv)。基线差值与相关性见[表 S17 对应的训练和测试诊断](../ablation_injection/summary.md)。
 
 三协议（molecule3 / temperature3_strict3000 / temperature3_refit5000）、5 个随机种子（42–46）；表中为测试集 RMSE 的均值 ± 标准差（n=5）。
 模式：direct（直接回归）、residual（解析基线残差）、lnq_head（输出层固定系数模型）、lnq_head_tuned（输出层内层验证调优系数模型）、both（学习基线残差）。
